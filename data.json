@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T00:07:49.933Z",
+    "generated_at": "2026-12-03T00:08:29.757Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 153,
-      "current": 149,
+      "events": 154,
+      "current": 150,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -5661,6 +5661,42 @@
           "url": "https://higgsfield.ai/creator-hub/changelog"
         }
       ]
+    },
+    {
+      "id": "c851f110c865633b",
+      "product_id": "google-shopping-ai",
+      "field": "business",
+      "field_label": "经营与规模",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-03",
+      "date": "2026-11-30",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Google于11月30日公布2026年黑五购物趋势：Gemini中询问“这算好价吗”的提示词同比增长190%，明确美元价格上限的提示词同比增长98%；超过一半的礼物建议提问包含收礼人、兴趣或预算等额外信息。文章未披露各项基数、独立用户数、统计地区或购物成交增量。",
+      "context": [
+        {
+          "label": "产品线",
+          "value": "Gemini购物研究"
+        },
+        {
+          "label": "周期",
+          "value": "2026黑色星期五"
+        },
+        {
+          "label": "地区",
+          "value": "官方文章未明确列出统计地区"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google 2026黑五购物研究行为趋势",
+          "url": "https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/"
+        }
+      ]
     }
   ],
   "current": [
@@ -9459,6 +9495,34 @@
         {
           "title": "Higgsfield 官方更新日志",
           "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "google-shopping-ai",
+      "field": "business",
+      "field_label": "经营与规模",
+      "value": "Google于11月30日公布2026年黑五购物趋势：Gemini中询问“这算好价吗”的提示词同比增长190%，明确美元价格上限的提示词同比增长98%；超过一半的礼物建议提问包含收礼人、兴趣或预算等额外信息。文章未披露各项基数、独立用户数、统计地区或购物成交增量。",
+      "context": [
+        {
+          "label": "产品线",
+          "value": "Gemini购物研究"
+        },
+        {
+          "label": "周期",
+          "value": "2026黑色星期五"
+        },
+        {
+          "label": "地区",
+          "value": "官方文章未明确列出统计地区"
+        }
+      ],
+      "published_at": "2026-11-30",
+      "last_verified": "2026-12-03",
+      "sources": [
+        {
+          "title": "Google 2026黑五购物研究行为趋势",
+          "url": "https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/"
         }
       ]
     }
