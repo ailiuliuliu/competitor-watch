@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T00:08:29.757Z",
+    "generated_at": "2026-12-04T00:11:22.014Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 154,
-      "current": 150,
+      "events": 155,
+      "current": 151,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -5697,6 +5697,42 @@
           "url": "https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/"
         }
       ]
+    },
+    {
+      "id": "41c3aba2c525ca36",
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-04",
+      "date": "2026-12-04",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield个人订阅的未用积分不结转；年付计划每30天重置一次订阅积分。充值包和自动充值积分按各自规则处理。",
+      "context": [
+        {
+          "label": "套餐",
+          "value": "individual"
+        },
+        {
+          "label": "计费方式",
+          "value": "annual"
+        },
+        {
+          "label": "渠道",
+          "value": "official_help"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 套餐与免费访问说明",
+          "url": "https://higgsfield.ai/creator-hub/help-center/plans/how-do-higgsfield-plans-work"
+        }
+      ]
     }
   ],
   "current": [
@@ -9523,6 +9559,34 @@
         {
           "title": "Google 2026黑五购物研究行为趋势",
           "url": "https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Higgsfield个人订阅的未用积分不结转；年付计划每30天重置一次订阅积分。充值包和自动充值积分按各自规则处理。",
+      "context": [
+        {
+          "label": "套餐",
+          "value": "individual"
+        },
+        {
+          "label": "计费方式",
+          "value": "annual"
+        },
+        {
+          "label": "渠道",
+          "value": "official_help"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-04",
+      "sources": [
+        {
+          "title": "Higgsfield 套餐与免费访问说明",
+          "url": "https://higgsfield.ai/creator-hub/help-center/plans/how-do-higgsfield-plans-work"
         }
       ]
     }
