@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T00:11:22.014Z",
+    "generated_at": "2026-12-05T00:05:46.765Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 155,
-      "current": 151,
+      "events": 158,
+      "current": 154,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -5733,6 +5733,122 @@
           "url": "https://higgsfield.ai/creator-hub/help-center/plans/how-do-higgsfield-plans-work"
         }
       ]
+    },
+    {
+      "id": "869b0339d86f7ef4",
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-05",
+      "date": "2026-12-02",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "OpenAI于12月2日宣布dots向全球ChatGPT Plus用户开放，并扩展至欧洲经济区、英国和瑞士；官方同时称dots可经合作服务寻找商品、补货、订杂货，并在用户逐笔批准后通过ChatGPT Wallet完成结账。Wallet仅对美国Plus及Pro用户开放，不能把dots全球可用等同于Wallet全球可用。",
+      "context": [
+        {
+          "label": "产品线",
+          "value": "ChatGPT dots购物执行/Wallet结账"
+        },
+        {
+          "label": "地区",
+          "value": "dots全球；Wallet仅美国"
+        },
+        {
+          "label": "套餐",
+          "value": "dots Plus/Pro/Business Standard/Business Premium及Enterprise；Wallet Plus/Pro"
+        },
+        {
+          "label": "渠道",
+          "value": "ChatGPT dots"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OpenAI dots 扩大套餐地区与购物结账资格",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        }
+      ]
+    },
+    {
+      "id": "451c404e8c7ecc2e",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-05",
+      "date": "2026-12-03",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield于12月3日介绍Isekai：可用人物照片套入预设场景，或上传4–30秒参考动画制作卡通短片；自定义参考模式单次最多10张人物/场景图。官方示例10秒需27.5积分，具体生成成本随视频时长变化。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Isekai"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Video网页/MCP"
+        },
+        {
+          "label": "地区",
+          "value": "官方未细分地区"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield Isekai 照片生成卡通短片",
+          "url": "https://higgsfield.ai/blog/meet-higgsfield-isekai"
+        }
+      ]
+    },
+    {
+      "id": "97c390ad53dccb49",
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-05",
+      "date": "2026-12-03",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Meta于12月3日宣布Muse Charm在美国Meta Lab门店限量销售，售价299美元；设备配前后摄像头，用户可让Muse识别眼前物品并加入购物清单。公告称此前可通过Muse购买，未宣布Charm专属的新结账能力。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Muse Charm"
+        },
+        {
+          "label": "渠道",
+          "value": "专用随身硬件"
+        },
+        {
+          "label": "地区",
+          "value": "US"
+        },
+        {
+          "label": "可用性",
+          "value": "首批限量"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Meta Muse Charm 随身设备公告",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+        }
+      ]
     }
   ],
   "current": [
@@ -9587,6 +9703,98 @@
         {
           "title": "Higgsfield 套餐与免费访问说明",
           "url": "https://higgsfield.ai/creator-hub/help-center/plans/how-do-higgsfield-plans-work"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "OpenAI于12月2日宣布dots向全球ChatGPT Plus用户开放，并扩展至欧洲经济区、英国和瑞士；官方同时称dots可经合作服务寻找商品、补货、订杂货，并在用户逐笔批准后通过ChatGPT Wallet完成结账。Wallet仅对美国Plus及Pro用户开放，不能把dots全球可用等同于Wallet全球可用。",
+      "context": [
+        {
+          "label": "产品线",
+          "value": "ChatGPT dots购物执行/Wallet结账"
+        },
+        {
+          "label": "地区",
+          "value": "dots全球；Wallet仅美国"
+        },
+        {
+          "label": "套餐",
+          "value": "dots Plus/Pro/Business Standard/Business Premium及Enterprise；Wallet Plus/Pro"
+        },
+        {
+          "label": "渠道",
+          "value": "ChatGPT dots"
+        }
+      ],
+      "published_at": "2026-12-02",
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "title": "OpenAI dots 扩大套餐地区与购物结账资格",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield于12月3日介绍Isekai：可用人物照片套入预设场景，或上传4–30秒参考动画制作卡通短片；自定义参考模式单次最多10张人物/场景图。官方示例10秒需27.5积分，具体生成成本随视频时长变化。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Isekai"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Video网页/MCP"
+        },
+        {
+          "label": "地区",
+          "value": "官方未细分地区"
+        }
+      ],
+      "published_at": "2026-12-03",
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "title": "Higgsfield Isekai 照片生成卡通短片",
+          "url": "https://higgsfield.ai/blog/meet-higgsfield-isekai"
+        }
+      ]
+    },
+    {
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Meta于12月3日宣布Muse Charm在美国Meta Lab门店限量销售，售价299美元；设备配前后摄像头，用户可让Muse识别眼前物品并加入购物清单。公告称此前可通过Muse购买，未宣布Charm专属的新结账能力。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Muse Charm"
+        },
+        {
+          "label": "渠道",
+          "value": "专用随身硬件"
+        },
+        {
+          "label": "地区",
+          "value": "US"
+        },
+        {
+          "label": "可用性",
+          "value": "首批限量"
+        }
+      ],
+      "published_at": "2026-12-03",
+      "last_verified": "2026-12-05",
+      "sources": [
+        {
+          "title": "Meta Muse Charm 随身设备公告",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
         }
       ]
     }
