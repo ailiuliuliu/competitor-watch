@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T00:05:46.765Z",
+    "generated_at": "2026-12-06T00:09:34.630Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 158,
-      "current": 154,
+      "events": 161,
+      "current": 157,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -5849,6 +5849,114 @@
           "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
         }
       ]
+    },
+    {
+      "id": "07f3b98e87430409",
+      "product_id": "manus",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-06",
+      "date": "2026-12-04",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Manus 12月4日活动页显示，墨西哥线上活动在12月4日15:00至12月7日15:00（UTC）期间提供100,000额外免费积分。页面未说明每人领取资格与常驻免费额度，不应外推至其他地区或长期免费规则。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "墨西哥"
+        },
+        {
+          "label": "渠道",
+          "value": "Manus Mexico App of the Day活动页"
+        },
+        {
+          "label": "周期",
+          "value": "2026-12-04 15:00至2026-12-07 15:00 UTC"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manus Mexico App of the Day 额外免费积分活动",
+          "url": "https://manus.im/events/mexico-app-of-the-day-202612"
+        }
+      ]
+    },
+    {
+      "id": "abca7d233679d7ce",
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-06",
+      "date": "2026-12-04",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12月4日教程说明，经Claude调用MCP的常规生成按积分收费，无限和免费生成仅适用于higgsfield.ai；示例中10秒1080p Seedance 2.5广告报价160积分，另做3条4秒开头估算192积分，合计352积分，按示例积分包折算约17.31美元。这是具体示例估价，不是统一价格。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Claude调用Higgsfield MCP"
+        },
+        {
+          "label": "模型",
+          "value": "Seedance 2.5"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield Claude MCP 视频广告积分示例",
+          "url": "https://higgsfield.ai/blog/full-ad-campaign-inside-claude"
+        }
+      ]
+    },
+    {
+      "id": "32e73cb4c863612f",
+      "product_id": "higgsfield",
+      "field": "business",
+      "field_label": "经营与规模",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-06",
+      "date": "2026-12-04",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12月4日发布客户案例：The Spanish Sandal Company创始人称，使用Supercomputer制作的全价凉鞋视频广告，在2026年8月的15天内，获客成本约比同期另一条提供25%折扣的广告低25%。这是单一客户自述的两条广告比较，未披露完整花费、样本量或归因方法。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Higgsfield Supercomputer/Meta广告"
+        },
+        {
+          "label": "周期",
+          "value": "2026年8月前15天"
+        },
+        {
+          "label": "地区",
+          "value": "美国加州品牌"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield Spanish Sandal Company 客户案例",
+          "url": "https://higgsfield.ai/creator-hub/case-studies/spanish-sandal-company-higgsfield"
+        }
+      ]
     }
   ],
   "current": [
@@ -9795,6 +9903,90 @@
         {
           "title": "Meta Muse Charm 随身设备公告",
           "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+        }
+      ]
+    },
+    {
+      "product_id": "manus",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Manus 12月4日活动页显示，墨西哥线上活动在12月4日15:00至12月7日15:00（UTC）期间提供100,000额外免费积分。页面未说明每人领取资格与常驻免费额度，不应外推至其他地区或长期免费规则。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "墨西哥"
+        },
+        {
+          "label": "渠道",
+          "value": "Manus Mexico App of the Day活动页"
+        },
+        {
+          "label": "周期",
+          "value": "2026-12-04 15:00至2026-12-07 15:00 UTC"
+        }
+      ],
+      "published_at": "2026-12-04",
+      "last_verified": "2026-12-06",
+      "sources": [
+        {
+          "title": "Manus Mexico App of the Day 额外免费积分活动",
+          "url": "https://manus.im/events/mexico-app-of-the-day-202612"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Higgsfield 12月4日教程说明，经Claude调用MCP的常规生成按积分收费，无限和免费生成仅适用于higgsfield.ai；示例中10秒1080p Seedance 2.5广告报价160积分，另做3条4秒开头估算192积分，合计352积分，按示例积分包折算约17.31美元。这是具体示例估价，不是统一价格。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Claude调用Higgsfield MCP"
+        },
+        {
+          "label": "模型",
+          "value": "Seedance 2.5"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        }
+      ],
+      "published_at": "2026-12-04",
+      "last_verified": "2026-12-06",
+      "sources": [
+        {
+          "title": "Higgsfield Claude MCP 视频广告积分示例",
+          "url": "https://higgsfield.ai/blog/full-ad-campaign-inside-claude"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "business",
+      "field_label": "经营与规模",
+      "value": "Higgsfield 12月4日发布客户案例：The Spanish Sandal Company创始人称，使用Supercomputer制作的全价凉鞋视频广告，在2026年8月的15天内，获客成本约比同期另一条提供25%折扣的广告低25%。这是单一客户自述的两条广告比较，未披露完整花费、样本量或归因方法。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Higgsfield Supercomputer/Meta广告"
+        },
+        {
+          "label": "周期",
+          "value": "2026年8月前15天"
+        },
+        {
+          "label": "地区",
+          "value": "美国加州品牌"
+        }
+      ],
+      "published_at": "2026-12-04",
+      "last_verified": "2026-12-06",
+      "sources": [
+        {
+          "title": "Higgsfield Spanish Sandal Company 客户案例",
+          "url": "https://higgsfield.ai/creator-hub/case-studies/spanish-sandal-company-higgsfield"
         }
       ]
     }
