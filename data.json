@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T00:09:34.630Z",
+    "generated_at": "2026-12-07T02:36:23.918Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 161,
-      "current": 157,
+      "events": 166,
+      "current": 162,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -5957,6 +5957,170 @@
           "url": "https://higgsfield.ai/creator-hub/case-studies/spanish-sandal-company-higgsfield"
         }
       ]
+    },
+    {
+      "id": "5a1068940dabf8b9",
+      "product_id": "muse",
+      "field": "regions",
+      "field_label": "上线地区",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-07",
+      "date": "2026-12-03",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Meta于2026年12月3日宣布Muse在巴西可用，支持iOS、Android和网页；官方将Shopee列为巴西购物连接器，Muse可检索Shopee商品并帮助比较选项，购买决定仍由用户作出。连接器体验分批开放，公告未证明所有用户已可用或Shopee订单可在Muse内完成。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "巴西"
+        },
+        {
+          "label": "渠道",
+          "value": "Muse iOS/Android/Web及购物连接器"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Meta Muse 巴西上线及 Shopee 购物连接器公告",
+          "url": "https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/"
+        }
+      ]
+    },
+    {
+      "id": "343afdb61174e103",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 2,
+      "recorded_at": "2026-12-07",
+      "date": "2026-12-03",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield于2026年12月3日将Black Forest Labs的FLUX 3.1 Image接入图像生成与编辑：支持局部遮罩/多处修改/移动对象、多张参考图、Fast与Quality模式，并可输出1K、2K或4K的JPEG/PNG。官网引用的生成速度来自模型提供方，未作独立实测。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "FLUX 3.1 Image"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Image网页"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "0f577b4644db2f0b",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-07",
+      "date": "2026-12-05",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield于2026年12月5日发布Arena视频模型公开排名，由内部创作评审对同一提示词和参考素材生成的视频做匿名两两比较，展示总体评分及镜头、表演、光效等维度胜率；图像、语言和音频排名尚为未来计划。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Higgsfield Arena"
+        },
+        {
+          "label": "渠道",
+          "value": "网页公开榜单"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "e9ff2b353b19411c",
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-07",
+      "date": "2026-12-04",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield于2026年12月4日开放Talent创作者项目申请。获选者在六个月独家协议下可获50,000至100,000积分的启动资助、月度积分及另行约定的费用/试播预算；要求每月制作1至3部至少1分钟的原创影片。该项目限获选创作者，不是普通订阅者的免费积分额度。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Higgsfield Talent"
+        },
+        {
+          "label": "渠道",
+          "value": "创作者申请项目"
+        },
+        {
+          "label": "用户批次",
+          "value": "获选且年满18岁的创作者"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "b7e081231baf1d22",
+      "product_id": "genspark",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-07",
+      "date": "2026-12-07",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Genspark官方Super App帮助页标注2026年12月3日更新：桌面端将Super Agent、GenMail、GenTeam和GenCode集中在同一应用，Super Agent可处理本机文件，账户及云任务与网页端同步。文档只给更新日，未确认Super App首次上线日或本日新增功能。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Super App"
+        },
+        {
+          "label": "渠道",
+          "value": "macOS/Windows/Linux桌面端"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Genspark Super App 官方帮助页",
+          "url": "https://www.genspark.ai/helpcenter/super-app"
+        }
+      ]
     }
   ],
   "current": [
@@ -9987,6 +10151,130 @@
         {
           "title": "Higgsfield Spanish Sandal Company 客户案例",
           "url": "https://higgsfield.ai/creator-hub/case-studies/spanish-sandal-company-higgsfield"
+        }
+      ]
+    },
+    {
+      "product_id": "muse",
+      "field": "regions",
+      "field_label": "上线地区",
+      "value": "Meta于2026年12月3日宣布Muse在巴西可用，支持iOS、Android和网页；官方将Shopee列为巴西购物连接器，Muse可检索Shopee商品并帮助比较选项，购买决定仍由用户作出。连接器体验分批开放，公告未证明所有用户已可用或Shopee订单可在Muse内完成。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "巴西"
+        },
+        {
+          "label": "渠道",
+          "value": "Muse iOS/Android/Web及购物连接器"
+        }
+      ],
+      "published_at": "2026-12-03",
+      "last_verified": "2026-12-07",
+      "sources": [
+        {
+          "title": "Meta Muse 巴西上线及 Shopee 购物连接器公告",
+          "url": "https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield于2026年12月3日将Black Forest Labs的FLUX 3.1 Image接入图像生成与编辑：支持局部遮罩/多处修改/移动对象、多张参考图、Fast与Quality模式，并可输出1K、2K或4K的JPEG/PNG。官网引用的生成速度来自模型提供方，未作独立实测。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "FLUX 3.1 Image"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Image网页"
+        }
+      ],
+      "published_at": "2026-12-03",
+      "last_verified": "2026-12-07",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield于2026年12月5日发布Arena视频模型公开排名，由内部创作评审对同一提示词和参考素材生成的视频做匿名两两比较，展示总体评分及镜头、表演、光效等维度胜率；图像、语言和音频排名尚为未来计划。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Higgsfield Arena"
+        },
+        {
+          "label": "渠道",
+          "value": "网页公开榜单"
+        }
+      ],
+      "published_at": "2026-12-05",
+      "last_verified": "2026-12-07",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Higgsfield于2026年12月4日开放Talent创作者项目申请。获选者在六个月独家协议下可获50,000至100,000积分的启动资助、月度积分及另行约定的费用/试播预算；要求每月制作1至3部至少1分钟的原创影片。该项目限获选创作者，不是普通订阅者的免费积分额度。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Higgsfield Talent"
+        },
+        {
+          "label": "渠道",
+          "value": "创作者申请项目"
+        },
+        {
+          "label": "用户批次",
+          "value": "获选且年满18岁的创作者"
+        }
+      ],
+      "published_at": "2026-12-04",
+      "last_verified": "2026-12-07",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "genspark",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Genspark官方Super App帮助页标注2026年12月3日更新：桌面端将Super Agent、GenMail、GenTeam和GenCode集中在同一应用，Super Agent可处理本机文件，账户及云任务与网页端同步。文档只给更新日，未确认Super App首次上线日或本日新增功能。",
+      "context": [
+        {
+          "label": "场景",
+          "value": "Super App"
+        },
+        {
+          "label": "渠道",
+          "value": "macOS/Windows/Linux桌面端"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-07",
+      "sources": [
+        {
+          "title": "Genspark Super App 官方帮助页",
+          "url": "https://www.genspark.ai/helpcenter/super-app"
         }
       ]
     }
