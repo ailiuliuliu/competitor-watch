@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-08T00:38:05.030Z",
+    "generated_at": "2026-12-09T01:24:29.461Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 172,
-      "current": 168,
+      "events": 176,
+      "current": 172,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -6333,6 +6333,154 @@
           "url": "https://manus.im/blog/manus-design-arena-slides"
         }
       ]
+    },
+    {
+      "id": "70910b34b0639a6c",
+      "product_id": "amazon",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-09",
+      "date": "2026-12-07",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Amazon于2026年12月7日公告：英国、德国、法国、意大利和西班牙客户可向Alexa for Shopping询问短信、邮件或来电是否来自Amazon；助手将发送者、时间和内容与Amazon通信记录比对，给出确认为官方、不匹配或无法确认三种结果。其他国家的推广时间尚未公布。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "英国、德国、法国、意大利、西班牙"
+        },
+        {
+          "label": "渠道",
+          "value": "Amazon网站与Amazon Shopping App"
+        },
+        {
+          "label": "能力",
+          "value": "通信真实性核验"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Amazon英国官方：Alexa欧洲五国通信核验公告（12月7日）",
+          "url": "https://www.aboutamazon.co.uk/news/devices/verify-alexa-for-shopping"
+        }
+      ]
+    },
+    {
+      "id": "d90f87e01174274b",
+      "product_id": "higgsfield",
+      "field": "business",
+      "field_label": "经营与规模",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 2,
+      "recorded_at": "2026-12-09",
+      "date": "2026-12-07",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Bloomberg于2026年12月7日援引知情人士报道，Higgsfield正准备完成一笔新融资，拟议估值约150亿美元；该融资被描述为8月已宣布4亿美元B轮的扩展，若完成将使该轮融资总额超过15亿美元。公司发言人拒绝置评，报道未确认交易已完成；估值及融资额均不代表收入或利润。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "公司层面"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "Bloomberg原始报道，非公司公告"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Bloomberg原始报道：Higgsfield拟融资估值（非公司公告）",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-07/ai-video-startup-higgsfield-nears-15-billion-valuation"
+        }
+      ]
+    },
+    {
+      "id": "cb4639d6292f35bb",
+      "product_id": "amazon",
+      "field": "business",
+      "field_label": "经营与规模",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 3,
+      "recorded_at": "2026-12-09",
+      "date": "2026-12-08",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Bloomberg于2026年12月8日报道CIRP对7月和10月共1000名Amazon购物者的调查：16%表示使用AI工具；在使用AI工具寻找商品的人群中，ChatGPT和Gemini的使用倾向约为Alexa for Shopping的两倍。该报道的公开正文未给出各工具完整分项和抽样代表性，不能外推为Amazon全体用户渗透率、成交贡献或转化增量。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Bloomberg转述CIRP调查"
+        },
+        {
+          "label": "用户批次",
+          "value": "7月和10月调查的1000名Amazon购物者"
+        },
+        {
+          "label": "周期",
+          "value": "2026年7月及10月"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Bloomberg原始报道：CIRP购物AI使用调查（非官方业绩）",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/amazon-shoppers-bypass-alexa-ai-in-favor-of-chatgpt-gemini"
+        }
+      ]
+    },
+    {
+      "id": "bc9ea327e9c6dd5c",
+      "product_id": "oiioii",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-09",
+      "date": "2026-12-09",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "2026年12月9日查看OiiOii英文价格页，横幅展示HappyWan上线推广及720p视频生成起价0.0129美元/秒，套餐卡另列不同档位优惠。页面未给首次上线日及横幅起价对应的完整套餐、积分来源与活动资格，不能将起价作为全部用户常规单秒价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网价格页"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        },
+        {
+          "label": "促销",
+          "value": "限时推广"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
     }
   ],
   "current": [
@@ -10651,6 +10799,122 @@
         {
           "title": "Manus 12 月 7 日 Slides 榜单说明",
           "url": "https://manus.im/blog/manus-design-arena-slides"
+        }
+      ]
+    },
+    {
+      "product_id": "amazon",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Amazon于2026年12月7日公告：英国、德国、法国、意大利和西班牙客户可向Alexa for Shopping询问短信、邮件或来电是否来自Amazon；助手将发送者、时间和内容与Amazon通信记录比对，给出确认为官方、不匹配或无法确认三种结果。其他国家的推广时间尚未公布。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "英国、德国、法国、意大利、西班牙"
+        },
+        {
+          "label": "渠道",
+          "value": "Amazon网站与Amazon Shopping App"
+        },
+        {
+          "label": "能力",
+          "value": "通信真实性核验"
+        }
+      ],
+      "published_at": "2026-12-07",
+      "last_verified": "2026-12-09",
+      "sources": [
+        {
+          "title": "Amazon英国官方：Alexa欧洲五国通信核验公告（12月7日）",
+          "url": "https://www.aboutamazon.co.uk/news/devices/verify-alexa-for-shopping"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "business",
+      "field_label": "经营与规模",
+      "value": "Bloomberg于2026年12月7日援引知情人士报道，Higgsfield正准备完成一笔新融资，拟议估值约150亿美元；该融资被描述为8月已宣布4亿美元B轮的扩展，若完成将使该轮融资总额超过15亿美元。公司发言人拒绝置评，报道未确认交易已完成；估值及融资额均不代表收入或利润。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "公司层面"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "Bloomberg原始报道，非公司公告"
+        }
+      ],
+      "published_at": "2026-12-07",
+      "last_verified": "2026-12-09",
+      "sources": [
+        {
+          "title": "Bloomberg原始报道：Higgsfield拟融资估值（非公司公告）",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-07/ai-video-startup-higgsfield-nears-15-billion-valuation"
+        }
+      ]
+    },
+    {
+      "product_id": "amazon",
+      "field": "business",
+      "field_label": "经营与规模",
+      "value": "Bloomberg于2026年12月8日报道CIRP对7月和10月共1000名Amazon购物者的调查：16%表示使用AI工具；在使用AI工具寻找商品的人群中，ChatGPT和Gemini的使用倾向约为Alexa for Shopping的两倍。该报道的公开正文未给出各工具完整分项和抽样代表性，不能外推为Amazon全体用户渗透率、成交贡献或转化增量。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Bloomberg转述CIRP调查"
+        },
+        {
+          "label": "用户批次",
+          "value": "7月和10月调查的1000名Amazon购物者"
+        },
+        {
+          "label": "周期",
+          "value": "2026年7月及10月"
+        }
+      ],
+      "published_at": "2026-12-08",
+      "last_verified": "2026-12-09",
+      "sources": [
+        {
+          "title": "Bloomberg原始报道：CIRP购物AI使用调查（非官方业绩）",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/amazon-shoppers-bypass-alexa-ai-in-favor-of-chatgpt-gemini"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "2026年12月9日查看OiiOii英文价格页，横幅展示HappyWan上线推广及720p视频生成起价0.0129美元/秒，套餐卡另列不同档位优惠。页面未给首次上线日及横幅起价对应的完整套餐、积分来源与活动资格，不能将起价作为全部用户常规单秒价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网价格页"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        },
+        {
+          "label": "促销",
+          "value": "限时推广"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-09",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
         }
       ]
     }
