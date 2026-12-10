@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-09T01:24:29.461Z",
+    "generated_at": "2026-12-10T00:15:12.095Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 176,
-      "current": 172,
+      "events": 184,
+      "current": 180,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -6481,6 +6481,310 @@
           "url": "https://www.oiioii.ai/price"
         }
       ]
+    },
+    {
+      "id": "6f4a25c45de84b86",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-10",
+      "date": "2026-12-08",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield于2026年12月8日宣布接入Nano Banana 3：支持1K/2K/4K/8K图片，PNG/JPG/WEBP/SVG输出、PNG/WEBP透明背景和每次1至4张生成；可基于参考图编辑对象与文字。功能按账号逐步开放；该模型在Higgsfield直接返回成图，分层须另用Higgsfield Layers，不等于模型直接输出可编辑图层。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Nano Banana 3"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Image及MCP"
+        },
+        {
+          "label": "地区",
+          "value": "按账号逐步开放"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield：Nano Banana 3接入公告",
+          "url": "https://higgsfield.ai/blog/nano-banana-3-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "id": "94ba39b79b313e44",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-10",
+      "date": "2026-12-08",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield官方12月8日Nano Banana 3指南列单张1K/2K/4K/8K分别1.25/1.75/3.5/11积分，示例设置为3:4、Thinking Medium、PNG；实际消耗以Generate按钮为准。指南美元估算使用Plus月付59美元、1200积分，不代表全部套餐的统一现金单价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Nano Banana 3"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Image"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield：Nano Banana 3接入公告",
+          "url": "https://higgsfield.ai/blog/nano-banana-3-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "id": "1d013c4ff383a370",
+      "product_id": "manus",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-10",
+      "date": "2026-12-09",
+      "date_role": "effective",
+      "effective_at": "2026-12-09",
+      "old": null,
+      "fact": "Manus Slides限时活动为北京时间2026年12月9日20:00至12月12日20:00：已登录个人、Team及Enterprise账号每天可免费生成一份完整演示文稿，Team按成员计；免费账号限Lite，付费账号可用Lite、Standard、Max Medium/High，Extra/Ultra除外。须从Slides主页新建任务；首次完整生成含合理调研和澄清，单任务上限3000积分；交付后的AI修改及额外生成正常扣分，手动编辑免费。每日额度按活动开始时间每24小时重置。",
+      "context": [
+        {
+          "label": "促销",
+          "value": "72小时Slides活动"
+        },
+        {
+          "label": "渠道",
+          "value": "Slides主页新任务；网页/桌面/手机"
+        },
+        {
+          "label": "地区",
+          "value": "英文版帮助页未逐国列名单"
+        },
+        {
+          "label": "计费方式",
+          "value": "每日首次完整生成免积分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manus：72小时Slides免费活动规则",
+          "url": "https://help.manus.im/en/articles/18947375-how-does-the-limited-time-free-slides-offer-work"
+        }
+      ]
+    },
+    {
+      "id": "e1853129f2ded831",
+      "product_id": "amazon",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 2,
+      "recorded_at": "2026-12-10",
+      "date": "2026-12-08",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Amazon于2026年12月8日的生鲜购物更新中介绍Alexa for Shopping集成：用户可请求晚餐菜谱并把食材加入清单或购物车、补购常用品、添加单品和查价，也可上传手写购物清单或菜谱照片以匹配商品并加入清单或购物车。公告同时称生鲜当日达覆盖美国3000多个城镇；配送覆盖不等于这些助手能力在每个地区同日首次上线。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国Amazon生鲜购物场景"
+        },
+        {
+          "label": "渠道",
+          "value": "Amazon Shopping App及Amazon.com"
+        },
+        {
+          "label": "能力",
+          "value": "生鲜清单/菜谱到购物车"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Amazon：生鲜购物与Alexa集成公告",
+          "url": "https://www.aboutamazon.com/news/retail/amazon-same-day-grocery-delivery-expansion"
+        }
+      ]
+    },
+    {
+      "id": "fddd28a4e67494fa",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-10",
+      "date": "2026-12-10",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月10日，美国官网USD报价：Starter月付19美元/270积分；Plus月付59美元/1200积分，年付优惠折45美元/月、540美元/年（页面原价59美元/月）；Ultra 3000/6000/9000积分的年付优惠分别折90/162/220美元/月、1080/1944/2640美元/年（页面原价129/258/387美元/月），月付分别129美元、首月220美元后250美元、首月310美元后375美元。Team每席月付首月69美元后79美元、年付优惠780.01美元/年（折65美元/月，原价79美元/月）；Scale每席月付优惠169.01美元（原价215美元/月）、年付优惠1800.07美元/年（折150.01美元/月，原价215美元/月）。与12月9日网页快照相比多档优惠报价上调；具体调整生效日及逐账号资格未列明。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "官网pricing.md"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付与年付分列"
+        },
+        {
+          "label": "促销",
+          "value": "页面列优惠价与原价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "712c7d855b58c879",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-10",
+      "date": "2026-12-10",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月10日，OiiOii英文价格页新增Nano Banana 3按张积分表：1K/2K/4K/8K分别4/6/13/39积分，会员与非会员两列显示相同数值；页面未给该模型首次上线日及单独活动资格，不将本次发现当作当天公告。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Nano Banana 3"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网价格页"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "0f32766a6ee2f6ad",
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-10",
+      "date": "2026-12-10",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "ChatGPT官方商品目录广告帮助页说明，零售广告主可通过CSV/TXT、托管URL或SFTP导入商品Feed，按目录批量创建广告；广告可自动采用单商品卡或多商品轮播。该beta的Feed商品仅用于广告，不进入自然对话商品结果；新建商品Feed广告仅支持国家级地理定向和排除。原文未给首次上线日期或完整国家名单。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "ChatGPT Ads Manager"
+        },
+        {
+          "label": "能力",
+          "value": "商品目录广告"
+        },
+        {
+          "label": "地区",
+          "value": "原文未逐国列明"
+        },
+        {
+          "label": "用户批次",
+          "value": "合资格零售广告主beta"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ChatGPT商品目录广告接入帮助",
+          "url": "https://help.openai.com/en/articles/20001268-creating-campaigns-from-product-feeds-in-ads-manager"
+        }
+      ]
+    },
+    {
+      "id": "6e8f2e97eb18134d",
+      "product_id": "chatgpt-shopping",
+      "field": "regions",
+      "field_label": "上线地区",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-10",
+      "date": "2026-12-10",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "ChatGPT Business Hub官方帮助页现说明，合资格电商和线上服务商家可在ChatGPT及所需认证可用的地区认领或添加档案，部分美国以外商家也可设置Business Agent；是否可用取决于商家类型、地点及验证方式。认领档案不要求Ads账号或Enterprise合同，商家代理须单独发布并通过所需认证；原文未给地区扩展公告日和完整国家名单。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "ChatGPT Business Hub"
+        },
+        {
+          "label": "能力",
+          "value": "商家认证及Business Agent"
+        },
+        {
+          "label": "地区",
+          "value": "合资格美国以外商家；未逐国列明"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ChatGPT商家及Business Agent接入帮助",
+          "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
+        }
+      ]
     }
   ],
   "current": [
@@ -10915,6 +11219,246 @@
         {
           "title": "OiiOii 价格与积分 FAQ",
           "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield于2026年12月8日宣布接入Nano Banana 3：支持1K/2K/4K/8K图片，PNG/JPG/WEBP/SVG输出、PNG/WEBP透明背景和每次1至4张生成；可基于参考图编辑对象与文字。功能按账号逐步开放；该模型在Higgsfield直接返回成图，分层须另用Higgsfield Layers，不等于模型直接输出可编辑图层。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Nano Banana 3"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Image及MCP"
+        },
+        {
+          "label": "地区",
+          "value": "按账号逐步开放"
+        }
+      ],
+      "published_at": "2026-12-08",
+      "last_verified": "2026-12-10",
+      "sources": [
+        {
+          "title": "Higgsfield：Nano Banana 3接入公告",
+          "url": "https://higgsfield.ai/blog/nano-banana-3-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "Higgsfield官方12月8日Nano Banana 3指南列单张1K/2K/4K/8K分别1.25/1.75/3.5/11积分，示例设置为3:4、Thinking Medium、PNG；实际消耗以Generate按钮为准。指南美元估算使用Plus月付59美元、1200积分，不代表全部套餐的统一现金单价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Nano Banana 3"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Image"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        }
+      ],
+      "published_at": "2026-12-08",
+      "last_verified": "2026-12-10",
+      "sources": [
+        {
+          "title": "Higgsfield：Nano Banana 3接入公告",
+          "url": "https://higgsfield.ai/blog/nano-banana-3-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "product_id": "manus",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "Manus Slides限时活动为北京时间2026年12月9日20:00至12月12日20:00：已登录个人、Team及Enterprise账号每天可免费生成一份完整演示文稿，Team按成员计；免费账号限Lite，付费账号可用Lite、Standard、Max Medium/High，Extra/Ultra除外。须从Slides主页新建任务；首次完整生成含合理调研和澄清，单任务上限3000积分；交付后的AI修改及额外生成正常扣分，手动编辑免费。每日额度按活动开始时间每24小时重置。",
+      "context": [
+        {
+          "label": "促销",
+          "value": "72小时Slides活动"
+        },
+        {
+          "label": "渠道",
+          "value": "Slides主页新任务；网页/桌面/手机"
+        },
+        {
+          "label": "地区",
+          "value": "英文版帮助页未逐国列名单"
+        },
+        {
+          "label": "计费方式",
+          "value": "每日首次完整生成免积分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-10",
+      "sources": [
+        {
+          "title": "Manus：72小时Slides免费活动规则",
+          "url": "https://help.manus.im/en/articles/18947375-how-does-the-limited-time-free-slides-offer-work"
+        }
+      ]
+    },
+    {
+      "product_id": "amazon",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Amazon于2026年12月8日的生鲜购物更新中介绍Alexa for Shopping集成：用户可请求晚餐菜谱并把食材加入清单或购物车、补购常用品、添加单品和查价，也可上传手写购物清单或菜谱照片以匹配商品并加入清单或购物车。公告同时称生鲜当日达覆盖美国3000多个城镇；配送覆盖不等于这些助手能力在每个地区同日首次上线。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国Amazon生鲜购物场景"
+        },
+        {
+          "label": "渠道",
+          "value": "Amazon Shopping App及Amazon.com"
+        },
+        {
+          "label": "能力",
+          "value": "生鲜清单/菜谱到购物车"
+        }
+      ],
+      "published_at": "2026-12-08",
+      "last_verified": "2026-12-10",
+      "sources": [
+        {
+          "title": "Amazon：生鲜购物与Alexa集成公告",
+          "url": "https://www.aboutamazon.com/news/retail/amazon-same-day-grocery-delivery-expansion"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "截至2026年12月10日，美国官网USD报价：Starter月付19美元/270积分；Plus月付59美元/1200积分，年付优惠折45美元/月、540美元/年（页面原价59美元/月）；Ultra 3000/6000/9000积分的年付优惠分别折90/162/220美元/月、1080/1944/2640美元/年（页面原价129/258/387美元/月），月付分别129美元、首月220美元后250美元、首月310美元后375美元。Team每席月付首月69美元后79美元、年付优惠780.01美元/年（折65美元/月，原价79美元/月）；Scale每席月付优惠169.01美元（原价215美元/月）、年付优惠1800.07美元/年（折150.01美元/月，原价215美元/月）。与12月9日网页快照相比多档优惠报价上调；具体调整生效日及逐账号资格未列明。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "官网pricing.md"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付与年付分列"
+        },
+        {
+          "label": "促销",
+          "value": "页面列优惠价与原价"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-10",
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "截至2026年12月10日，OiiOii英文价格页新增Nano Banana 3按张积分表：1K/2K/4K/8K分别4/6/13/39积分，会员与非会员两列显示相同数值；页面未给该模型首次上线日及单独活动资格，不将本次发现当作当天公告。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Nano Banana 3"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网价格页"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-10",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "ChatGPT官方商品目录广告帮助页说明，零售广告主可通过CSV/TXT、托管URL或SFTP导入商品Feed，按目录批量创建广告；广告可自动采用单商品卡或多商品轮播。该beta的Feed商品仅用于广告，不进入自然对话商品结果；新建商品Feed广告仅支持国家级地理定向和排除。原文未给首次上线日期或完整国家名单。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "ChatGPT Ads Manager"
+        },
+        {
+          "label": "能力",
+          "value": "商品目录广告"
+        },
+        {
+          "label": "地区",
+          "value": "原文未逐国列明"
+        },
+        {
+          "label": "用户批次",
+          "value": "合资格零售广告主beta"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-10",
+      "sources": [
+        {
+          "title": "ChatGPT商品目录广告接入帮助",
+          "url": "https://help.openai.com/en/articles/20001268-creating-campaigns-from-product-feeds-in-ads-manager"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "regions",
+      "field_label": "上线地区",
+      "value": "ChatGPT Business Hub官方帮助页现说明，合资格电商和线上服务商家可在ChatGPT及所需认证可用的地区认领或添加档案，部分美国以外商家也可设置Business Agent；是否可用取决于商家类型、地点及验证方式。认领档案不要求Ads账号或Enterprise合同，商家代理须单独发布并通过所需认证；原文未给地区扩展公告日和完整国家名单。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "ChatGPT Business Hub"
+        },
+        {
+          "label": "能力",
+          "value": "商家认证及Business Agent"
+        },
+        {
+          "label": "地区",
+          "value": "合资格美国以外商家；未逐国列明"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-10",
+      "sources": [
+        {
+          "title": "ChatGPT商家及Business Agent接入帮助",
+          "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
         }
       ]
     }
