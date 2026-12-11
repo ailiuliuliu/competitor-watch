@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-10T00:15:12.095Z",
+    "generated_at": "2026-12-11T00:10:51.780Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 184,
-      "current": 180,
+      "events": 195,
+      "current": 190,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -6785,6 +6785,422 @@
           "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
         }
       ]
+    },
+    {
+      "id": "3a83be160226e881",
+      "product_id": "google-shopping-ai",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-10",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Google于2026年12月10日宣布，UCP驱动的YouTube广告结账从本周起在美国手机和电视端逐步全面开放，支持Google Pay，商品来自Merchant Center Feed。BigCommerce、Salesforce及Stripe相关商家接入正推出，PayPal和WooCommerce仍为后续计划；Shopify把Google上的UCP结账接入扩至美国、加拿大和澳大利亚全部合资格商家。商家仍为交易主体；商家所在国名单不代表各国消费者所有结账路径均已开放。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Google购物及YouTube Ads"
+        },
+        {
+          "label": "地区",
+          "value": "美国结账；美国/加拿大/澳大利亚合资格Shopify商家接入"
+        },
+        {
+          "label": "能力",
+          "value": "UCP直接结账"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google UCP购物结账与商家平台扩展",
+          "url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/"
+        }
+      ]
+    },
+    {
+      "id": "b702a894e23ff5e7",
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 3,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-10",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Meta于2026年12月10日在澳大利亚推出Muse for Small Business，并在巴西宣布面向中小企业的新技能与连接器：可通过Business Manager一次连接Instagram专业账号、Facebook主页和Meta广告账户，把内容、受众及广告结果与业务工具结合，用于品牌内容草拟、评论回复和广告分析。澳洲新增Xero、Adobe、Hootsuite、HubSpot、Gusto、Zendesk；巴西列Adobe、Airtable、Hootsuite、HubSpot、Xero、Zendesk。发布、发送和花费前须用户批准；各市场和账号的连接器可用性不同。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "澳大利亚与巴西分别公告"
+        },
+        {
+          "label": "渠道",
+          "value": "Muse for Small Business/PMEs"
+        },
+        {
+          "label": "能力",
+          "value": "商家工具、内容与Meta账户连接"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Muse澳大利亚小企业版公告",
+          "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/"
+        },
+        {
+          "title": "Muse巴西中小企业连接器公告",
+          "url": "https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/"
+        }
+      ]
+    },
+    {
+      "id": "28282e49ee8b6a1a",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 2,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-09",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield更新日志标注2026年12月9日接入FLUX 3.1 Video：可用文字、首帧或最多8份图像/视频/音频混合参考生成带声音视频，也能按提示编辑已有视频；提供Quality和成本更低的Fast模式，输出5至20秒、720p/1080p/2K/4K及八种画幅。带参考生成费率高于纯文字；具体积分和地区未在日志列明。该条在12月10日保存的目录中未见，12月11日首次核实。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "FLUX 3.1 Video"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield网页及MCP"
+        },
+        {
+          "label": "地区",
+          "value": "官方未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "571e7560e3e57289",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-10",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield于2026年12月10日推出Musical Cards：输入姓名、人物照片和个人信息可生成原创歌曲与卡通贺卡视频，时长20至120秒、9:16，可选音乐类型、场合及歌词字幕，网页和MCP均有入口。官方指南示例30秒估约95积分、预留105积分，最终按复杂度结算且不超过预留额，未用完预留积分返还；不是统一固定每秒收费。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Musical Cards"
+        },
+        {
+          "label": "渠道",
+          "value": "网页及Higgsfield MCP"
+        },
+        {
+          "label": "地区",
+          "value": "官方未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield Musical Cards发布及计费指南",
+          "url": "https://higgsfield.ai/blog/higgsfield-musical-cards"
+        },
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "210a17b509d78845",
+      "product_id": "google-shopping-ai",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-10",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Google于2026年12月10日宣布Gemini推出新一批Connected Apps，其中Cost Plus Drugs可用于查询药品价格并比较本地药房选项；公告未逐国列明该连接器可用范围，也未宣称此入口已能完成购药支付。该条仅记录购物比价相关能力。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Cost Plus Drugs连接器"
+        },
+        {
+          "label": "渠道",
+          "value": "Gemini Connected Apps"
+        },
+        {
+          "label": "地区",
+          "value": "原文未逐国列明"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Gemini新增连接器及药品比价",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/"
+        }
+      ]
+    },
+    {
+      "id": "95884db32e5c6d13",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-11",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "截至2026年12月10日，美国官网USD报价：Starter月付19美元/270积分；Plus月付59美元/1200积分，年付优惠折45美元/月、540美元/年（页面原价59美元/月）；Ultra 3000/6000/9000积分的年付优惠分别折90/162/220美元/月、1080/1944/2640美元/年（页面原价129/258/387美元/月），月付分别129美元、首月220美元后250美元、首月310美元后375美元。Team每席月付首月69美元后79美元、年付优惠780.01美元/年（折65美元/月，原价79美元/月）；Scale每席月付优惠169.01美元（原价215美元/月）、年付优惠1800.07美元/年（折150.01美元/月，原价215美元/月）。与12月9日网页快照相比多档优惠报价上调；具体调整生效日及逐账号资格未列明。",
+      "fact": "截至2026年12月11日，美国官网USD优惠报价：Plus年付折35美元/月、420美元/年（原价59美元/月）；Ultra 3000/6000/9000积分年付分别折59/110/150美元/月、708/1320/1800美元/年（原价129/258/387美元/月）。月付Plus仍59美元，Ultra分别首月89/160/229美元，随后129/250/375美元/月。Team每席月付优惠60美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付优惠119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月10日同来源快照相比多档优惠金额降低；具体调价生效日与账号资格未列明，其他地区以当地页面为准。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "官网pricing.md"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付与年付分列"
+        },
+        {
+          "label": "促销",
+          "value": "页面列优惠价与原价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "7d5df46991838275",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-11",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月11日，OiiOii英文价格页PRO套餐的HappyWan优惠角标由前轮40% OFF变为50% OFF；页面一处PRO卡片的720p起价由0.047美元/秒变为0.04美元/秒。不同周期卡片及套餐的起价不同，页面未给本次变更的明确生效日和完整优惠资格，不能外推为所有用户统一单秒价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "套餐",
+          "value": "PRO"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网价格页"
+        },
+        {
+          "label": "促销",
+          "value": "限时优惠"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "b046a35bf8be8914",
+      "product_id": "pippit",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-11",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月11日，Pippit国际英文价格页恢复可读，页面返回SGD年付优惠：Starter 129新加坡元/年（划线原价215），每月1575积分；Plus 315新加坡元/年（原价525），每月3885积分；Pro当前选中35500积分/月档为2811新加坡元/年（原价4685），另有其他积分档可选。此为新加坡元页面快照，不等于美元旧快照的同SKU调价；优惠截止及续费实付未列明。",
+      "context": [
+        {
+          "label": "币种",
+          "value": "SGD"
+        },
+        {
+          "label": "计费方式",
+          "value": "annual billed price; monthly credit allocation"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网公开价格页"
+        },
+        {
+          "label": "地区",
+          "value": "页面返回新加坡元；未据此认定所有用户地域"
+        },
+        {
+          "label": "促销",
+          "value": "显示优惠价及划线原价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pippit 套餐与积分",
+          "url": "https://www.pippit.ai/pricing"
+        }
+      ]
+    },
+    {
+      "id": "5933f4792507dac7",
+      "product_id": "jogg",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-10",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "JoggAI于2026年12月10日发布PDF转视频播客指南：可上传PDF/DOCX/TXT资料生成双人对话脚本，或上传已写好的脚本，再编辑对话、主持人形象和声音并渲染；文件上限20MB，列出Deep Dive、Storytelling、Debate三种对话风格。该日期是指南发布日期，不证明播客功能当天首次上线。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "JoggAI官方操作指南"
+        },
+        {
+          "label": "能力",
+          "value": "PDF到视频播客"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JoggAI PDF转视频播客操作指南",
+          "url": "https://www.jogg.ai/blog/how-to-convert-a-pdf-to-a-podcast/"
+        }
+      ]
+    },
+    {
+      "id": "f82664c5e2c006d0",
+      "product_id": "jogg",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-10",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "JoggAI于2026年12月10日发布微短剧广告制作指南，展示把产品、冲突、转折和行动号召组织成剧情广告的提示词及制作流程。原文为使用教程和示例，未公告独立新工具首次上线，也未提供可用于推断实际广告转化增量的对照实验。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "JoggAI官方操作指南"
+        },
+        {
+          "label": "能力",
+          "value": "Micro Drama Ads"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JoggAI微短剧广告操作指南",
+          "url": "https://www.jogg.ai/blog/micro-drama-ads/"
+        }
+      ]
+    },
+    {
+      "id": "aafb9fe7c36af07b",
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-11",
+      "date": "2026-12-11",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OpenAI购物支付接入文档现将经用户同意传递的风险信号说明为User-Signals HTTP头，列出asn、ip-country、ip-prefix、user-agent及ip、locale、tz拟议扩展，全部字段可选；要求验证代理身份和HTTP头完整性，签名请求应覆盖user-signals。与12月10日快照中的Forwarded说明不同；原文未给该文档修改的公告日或全站完成推出时间。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "OpenAI购物支付接入文档"
+        },
+        {
+          "label": "能力",
+          "value": "User-Signals HTTP header"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ChatGPT 购物与获批商家结账机制",
+          "url": "https://developers.openai.com/commerce/guides/key-concepts"
+        }
+      ]
     }
   ],
   "current": [
@@ -11342,7 +11758,7 @@
       "product_id": "higgsfield",
       "field": "pricing",
       "field_label": "定价",
-      "value": "截至2026年12月10日，美国官网USD报价：Starter月付19美元/270积分；Plus月付59美元/1200积分，年付优惠折45美元/月、540美元/年（页面原价59美元/月）；Ultra 3000/6000/9000积分的年付优惠分别折90/162/220美元/月、1080/1944/2640美元/年（页面原价129/258/387美元/月），月付分别129美元、首月220美元后250美元、首月310美元后375美元。Team每席月付首月69美元后79美元、年付优惠780.01美元/年（折65美元/月，原价79美元/月）；Scale每席月付优惠169.01美元（原价215美元/月）、年付优惠1800.07美元/年（折150.01美元/月，原价215美元/月）。与12月9日网页快照相比多档优惠报价上调；具体调整生效日及逐账号资格未列明。",
+      "value": "截至2026年12月11日，美国官网USD优惠报价：Plus年付折35美元/月、420美元/年（原价59美元/月）；Ultra 3000/6000/9000积分年付分别折59/110/150美元/月、708/1320/1800美元/年（原价129/258/387美元/月）。月付Plus仍59美元，Ultra分别首月89/160/229美元，随后129/250/375美元/月。Team每席月付优惠60美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付优惠119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月10日同来源快照相比多档优惠金额降低；具体调价生效日与账号资格未列明，其他地区以当地页面为准。",
       "context": [
         {
           "label": "地区",
@@ -11366,7 +11782,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-11",
       "sources": [
         {
           "title": "Higgsfield官方美国美元Markdown价格页",
@@ -11459,6 +11875,298 @@
         {
           "title": "ChatGPT商家及Business Agent接入帮助",
           "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
+        }
+      ]
+    },
+    {
+      "product_id": "google-shopping-ai",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Google于2026年12月10日宣布，UCP驱动的YouTube广告结账从本周起在美国手机和电视端逐步全面开放，支持Google Pay，商品来自Merchant Center Feed。BigCommerce、Salesforce及Stripe相关商家接入正推出，PayPal和WooCommerce仍为后续计划；Shopify把Google上的UCP结账接入扩至美国、加拿大和澳大利亚全部合资格商家。商家仍为交易主体；商家所在国名单不代表各国消费者所有结账路径均已开放。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Google购物及YouTube Ads"
+        },
+        {
+          "label": "地区",
+          "value": "美国结账；美国/加拿大/澳大利亚合资格Shopify商家接入"
+        },
+        {
+          "label": "能力",
+          "value": "UCP直接结账"
+        }
+      ],
+      "published_at": "2026-12-10",
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "Google UCP购物结账与商家平台扩展",
+          "url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/"
+        }
+      ]
+    },
+    {
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Meta于2026年12月10日在澳大利亚推出Muse for Small Business，并在巴西宣布面向中小企业的新技能与连接器：可通过Business Manager一次连接Instagram专业账号、Facebook主页和Meta广告账户，把内容、受众及广告结果与业务工具结合，用于品牌内容草拟、评论回复和广告分析。澳洲新增Xero、Adobe、Hootsuite、HubSpot、Gusto、Zendesk；巴西列Adobe、Airtable、Hootsuite、HubSpot、Xero、Zendesk。发布、发送和花费前须用户批准；各市场和账号的连接器可用性不同。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "澳大利亚与巴西分别公告"
+        },
+        {
+          "label": "渠道",
+          "value": "Muse for Small Business/PMEs"
+        },
+        {
+          "label": "能力",
+          "value": "商家工具、内容与Meta账户连接"
+        }
+      ],
+      "published_at": "2026-12-10",
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "Muse澳大利亚小企业版公告",
+          "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/"
+        },
+        {
+          "title": "Muse巴西中小企业连接器公告",
+          "url": "https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield更新日志标注2026年12月9日接入FLUX 3.1 Video：可用文字、首帧或最多8份图像/视频/音频混合参考生成带声音视频，也能按提示编辑已有视频；提供Quality和成本更低的Fast模式，输出5至20秒、720p/1080p/2K/4K及八种画幅。带参考生成费率高于纯文字；具体积分和地区未在日志列明。该条在12月10日保存的目录中未见，12月11日首次核实。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "FLUX 3.1 Video"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield网页及MCP"
+        },
+        {
+          "label": "地区",
+          "value": "官方未细分"
+        }
+      ],
+      "published_at": "2026-12-09",
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield于2026年12月10日推出Musical Cards：输入姓名、人物照片和个人信息可生成原创歌曲与卡通贺卡视频，时长20至120秒、9:16，可选音乐类型、场合及歌词字幕，网页和MCP均有入口。官方指南示例30秒估约95积分、预留105积分，最终按复杂度结算且不超过预留额，未用完预留积分返还；不是统一固定每秒收费。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Musical Cards"
+        },
+        {
+          "label": "渠道",
+          "value": "网页及Higgsfield MCP"
+        },
+        {
+          "label": "地区",
+          "value": "官方未细分"
+        }
+      ],
+      "published_at": "2026-12-10",
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "Higgsfield Musical Cards发布及计费指南",
+          "url": "https://higgsfield.ai/blog/higgsfield-musical-cards"
+        },
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "google-shopping-ai",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Google于2026年12月10日宣布Gemini推出新一批Connected Apps，其中Cost Plus Drugs可用于查询药品价格并比较本地药房选项；公告未逐国列明该连接器可用范围，也未宣称此入口已能完成购药支付。该条仅记录购物比价相关能力。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Cost Plus Drugs连接器"
+        },
+        {
+          "label": "渠道",
+          "value": "Gemini Connected Apps"
+        },
+        {
+          "label": "地区",
+          "value": "原文未逐国列明"
+        }
+      ],
+      "published_at": "2026-12-10",
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "Gemini新增连接器及药品比价",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "截至2026年12月11日，OiiOii英文价格页PRO套餐的HappyWan优惠角标由前轮40% OFF变为50% OFF；页面一处PRO卡片的720p起价由0.047美元/秒变为0.04美元/秒。不同周期卡片及套餐的起价不同，页面未给本次变更的明确生效日和完整优惠资格，不能外推为所有用户统一单秒价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "套餐",
+          "value": "PRO"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网价格页"
+        },
+        {
+          "label": "促销",
+          "value": "限时优惠"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "pippit",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "截至2026年12月11日，Pippit国际英文价格页恢复可读，页面返回SGD年付优惠：Starter 129新加坡元/年（划线原价215），每月1575积分；Plus 315新加坡元/年（原价525），每月3885积分；Pro当前选中35500积分/月档为2811新加坡元/年（原价4685），另有其他积分档可选。此为新加坡元页面快照，不等于美元旧快照的同SKU调价；优惠截止及续费实付未列明。",
+      "context": [
+        {
+          "label": "币种",
+          "value": "SGD"
+        },
+        {
+          "label": "计费方式",
+          "value": "annual billed price; monthly credit allocation"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网公开价格页"
+        },
+        {
+          "label": "地区",
+          "value": "页面返回新加坡元；未据此认定所有用户地域"
+        },
+        {
+          "label": "促销",
+          "value": "显示优惠价及划线原价"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "Pippit 套餐与积分",
+          "url": "https://www.pippit.ai/pricing"
+        }
+      ]
+    },
+    {
+      "product_id": "jogg",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "JoggAI于2026年12月10日发布PDF转视频播客指南：可上传PDF/DOCX/TXT资料生成双人对话脚本，或上传已写好的脚本，再编辑对话、主持人形象和声音并渲染；文件上限20MB，列出Deep Dive、Storytelling、Debate三种对话风格。该日期是指南发布日期，不证明播客功能当天首次上线。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "JoggAI官方操作指南"
+        },
+        {
+          "label": "能力",
+          "value": "PDF到视频播客"
+        }
+      ],
+      "published_at": "2026-12-10",
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "JoggAI PDF转视频播客操作指南",
+          "url": "https://www.jogg.ai/blog/how-to-convert-a-pdf-to-a-podcast/"
+        }
+      ]
+    },
+    {
+      "product_id": "jogg",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "JoggAI于2026年12月10日发布微短剧广告制作指南，展示把产品、冲突、转折和行动号召组织成剧情广告的提示词及制作流程。原文为使用教程和示例，未公告独立新工具首次上线，也未提供可用于推断实际广告转化增量的对照实验。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "JoggAI官方操作指南"
+        },
+        {
+          "label": "能力",
+          "value": "Micro Drama Ads"
+        }
+      ],
+      "published_at": "2026-12-10",
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "JoggAI微短剧广告操作指南",
+          "url": "https://www.jogg.ai/blog/micro-drama-ads/"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "OpenAI购物支付接入文档现将经用户同意传递的风险信号说明为User-Signals HTTP头，列出asn、ip-country、ip-prefix、user-agent及ip、locale、tz拟议扩展，全部字段可选；要求验证代理身份和HTTP头完整性，签名请求应覆盖user-signals。与12月10日快照中的Forwarded说明不同；原文未给该文档修改的公告日或全站完成推出时间。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "OpenAI购物支付接入文档"
+        },
+        {
+          "label": "能力",
+          "value": "User-Signals HTTP header"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-11",
+      "sources": [
+        {
+          "title": "ChatGPT 购物与获批商家结账机制",
+          "url": "https://developers.openai.com/commerce/guides/key-concepts"
         }
       ]
     }
