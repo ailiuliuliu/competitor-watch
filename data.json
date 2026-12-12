@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-11T00:10:51.780Z",
+    "generated_at": "2026-12-12T00:14:55.403Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 195,
-      "current": 190,
+      "events": 202,
+      "current": 197,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -7201,6 +7201,278 @@
           "url": "https://developers.openai.com/commerce/guides/key-concepts"
         }
       ]
+    },
+    {
+      "id": "94911288c1d1761d",
+      "product_id": "oiioii",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-12",
+      "date": "2026-12-12",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月12日，OiiOii英文价格页出现Christmas Bonus活动：指定套餐可获最长30天Seedream 5.5零积分生成及最多20000 HappyWan专用赠送积分。当前个人年付卡中，STAR列1000、PRO列5000、APEX列20000 HappyWan赠送积分；PRO与APEX的Seedream 5.5零积分期分别7天和30天。季度与月付权益不同，零积分期从订阅后计算；活动未给可核对的绝对起止日期，赠送积分不等于全部模型通用积分，也不是永久免费。",
+      "context": [
+        {
+          "label": "促销",
+          "value": "Christmas Bonus"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网价格页"
+        },
+        {
+          "label": "套餐",
+          "value": "指定个人套餐与周期分别适用"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "5830b19bb93b2ecd",
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-12",
+      "date": "2026-12-12",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月12日，OiiOii英文官网基础计费表列出FLUX Video 3.1会员报价：720p每秒12积分、1080p每秒23积分、1440p每秒30积分、4K每秒44积分，非会员列标为Members only。表格未进一步拆分音频、参考输入及速度模式，也未注明模型首次接入日期；这是本轮首次取得的公开扣费表。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "FLUX Video 3.1"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "套餐",
+          "value": "会员；非会员标Members only"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "fca064518878aa2c",
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-12",
+      "date": "2026-12-12",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月12日，OiiOii英文官网基础计费表列出Midjourney v9的Default档：会员每张7积分、非会员每张11积分。页面未注明首次接入日期，也未列该档更细分的分辨率、速度或授权条件；本条仅记录公开计费。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Midjourney v9"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "567a8b7872a36f3f",
+      "product_id": "jogg",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-12",
+      "date": "2026-12-12",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月12日，JoggAI提供AI Santa Video圣诞问候活动：登录后每个账号在本次活动可免费生成一条个性化视频，四种主持人可选，消息支持包括中英日在内的11种语言，通过邮件提供私有观看与下载链接，可用于客户、伙伴或团队节日问候。原文未给绝对活动起止或首次上线日期；一次免费不等于每日免费。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "AI Santa Video"
+        },
+        {
+          "label": "渠道",
+          "value": "JoggAI官方活动页"
+        },
+        {
+          "label": "用户批次",
+          "value": "登录账号；本次活动一次"
+        },
+        {
+          "label": "地区",
+          "value": "原文未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JoggAI圣诞个性化视频活动",
+          "url": "https://www.jogg.ai/features/ai-santa-video/"
+        }
+      ]
+    },
+    {
+      "id": "f163d12004b31b9f",
+      "product_id": "manus",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-12",
+      "date": "2026-12-12",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Manus官方AI Video Clipper工具页介绍，可从上传的播客、网络研讨会或长视频中选取可独立理解的片段，按要求输出带字幕的9:16、1:1或16:9视频，并为各段生成标题、开头文案和分平台发布说明，还可交付发布计划CSV。任务消耗套餐积分，长视频消耗更多；原文未列统一单价或首次上线日期，本轮按首次收录的功能说明记录。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "AI Video Clipper"
+        },
+        {
+          "label": "渠道",
+          "value": "官方工具说明页"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manus长视频自动剪辑官方说明",
+          "url": "https://manus.im/tools/ai-video-clipper"
+        }
+      ]
+    },
+    {
+      "id": "d12152a41adf6861",
+      "product_id": "chatgpt-shopping",
+      "field": "regions",
+      "field_label": "上线地区",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-12",
+      "date": "2026-12-12",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月12日，OpenAI Wallet帮助页说明：美国拥有dot的合资格ChatGPT Plus或Pro用户可使用Wallet，dots正向Plus逐步推出。用户须年满18岁、居住美国并持美国账单地址和合资格美国发行卡；购买前逐笔审批并在支持设备上生物验证。Wallet不适用于普通Chat、Work或独立Codex线程。原文只给相对更新时间，未给Plus扩展的绝对公告或生效日；不等于所有Plus用户已可用。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "ChatGPT Wallet"
+        },
+        {
+          "label": "渠道",
+          "value": "dots；非普通Chat/Work/独立Codex"
+        },
+        {
+          "label": "地区",
+          "value": "US"
+        },
+        {
+          "label": "套餐",
+          "value": "eligible Plus/Pro"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ChatGPT Wallet使用资格及购买帮助",
+          "url": "https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet"
+        }
+      ]
+    },
+    {
+      "id": "5e446ea7cd9dcf92",
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-12",
+      "date": "2026-10-30",
+      "date_role": "effective",
+      "effective_at": "2026-10-30",
+      "old": null,
+      "fact": "OpenAI创意增强帮助页说明，可基于对话语境和广告落地页调整标题、描述、语言、图片尺寸及目标网址，并可在启用后无需逐条预览批准即投放；从2026年10月30日起面向新增和既有self-serve及BPO广告系列默认开启，保留已有退出设置，sales-managed账号不适用，广告主可自行关闭。商品广告和自然回答分开，不能据此推断广告改变自然推荐或带来已验证转化提升。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "商品广告Creative Enhancements"
+        },
+        {
+          "label": "渠道",
+          "value": "ChatGPT Ads Manager"
+        },
+        {
+          "label": "用户批次",
+          "value": "self-serve/BPO；sales-managed排除"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ChatGPT商品广告创意增强说明",
+          "url": "https://help.openai.com/en/articles/20001614-creative-enhancements-for-chatgpt-ads"
+        }
+      ]
     }
   ],
   "current": [
@@ -12167,6 +12439,222 @@
         {
           "title": "ChatGPT 购物与获批商家结账机制",
           "url": "https://developers.openai.com/commerce/guides/key-concepts"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "截至2026年12月12日，OiiOii英文价格页出现Christmas Bonus活动：指定套餐可获最长30天Seedream 5.5零积分生成及最多20000 HappyWan专用赠送积分。当前个人年付卡中，STAR列1000、PRO列5000、APEX列20000 HappyWan赠送积分；PRO与APEX的Seedream 5.5零积分期分别7天和30天。季度与月付权益不同，零积分期从订阅后计算；活动未给可核对的绝对起止日期，赠送积分不等于全部模型通用积分，也不是永久免费。",
+      "context": [
+        {
+          "label": "促销",
+          "value": "Christmas Bonus"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网价格页"
+        },
+        {
+          "label": "套餐",
+          "value": "指定个人套餐与周期分别适用"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "截至2026年12月12日，OiiOii英文官网基础计费表列出FLUX Video 3.1会员报价：720p每秒12积分、1080p每秒23积分、1440p每秒30积分、4K每秒44积分，非会员列标为Members only。表格未进一步拆分音频、参考输入及速度模式，也未注明模型首次接入日期；这是本轮首次取得的公开扣费表。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "FLUX Video 3.1"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "套餐",
+          "value": "会员；非会员标Members only"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "截至2026年12月12日，OiiOii英文官网基础计费表列出Midjourney v9的Default档：会员每张7积分、非会员每张11积分。页面未注明首次接入日期，也未列该档更细分的分辨率、速度或授权条件；本条仅记录公开计费。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Midjourney v9"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "jogg",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "截至2026年12月12日，JoggAI提供AI Santa Video圣诞问候活动：登录后每个账号在本次活动可免费生成一条个性化视频，四种主持人可选，消息支持包括中英日在内的11种语言，通过邮件提供私有观看与下载链接，可用于客户、伙伴或团队节日问候。原文未给绝对活动起止或首次上线日期；一次免费不等于每日免费。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "AI Santa Video"
+        },
+        {
+          "label": "渠道",
+          "value": "JoggAI官方活动页"
+        },
+        {
+          "label": "用户批次",
+          "value": "登录账号；本次活动一次"
+        },
+        {
+          "label": "地区",
+          "value": "原文未细分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "title": "JoggAI圣诞个性化视频活动",
+          "url": "https://www.jogg.ai/features/ai-santa-video/"
+        }
+      ]
+    },
+    {
+      "product_id": "manus",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Manus官方AI Video Clipper工具页介绍，可从上传的播客、网络研讨会或长视频中选取可独立理解的片段，按要求输出带字幕的9:16、1:1或16:9视频，并为各段生成标题、开头文案和分平台发布说明，还可交付发布计划CSV。任务消耗套餐积分，长视频消耗更多；原文未列统一单价或首次上线日期，本轮按首次收录的功能说明记录。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "AI Video Clipper"
+        },
+        {
+          "label": "渠道",
+          "value": "官方工具说明页"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "title": "Manus长视频自动剪辑官方说明",
+          "url": "https://manus.im/tools/ai-video-clipper"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "regions",
+      "field_label": "上线地区",
+      "value": "截至2026年12月12日，OpenAI Wallet帮助页说明：美国拥有dot的合资格ChatGPT Plus或Pro用户可使用Wallet，dots正向Plus逐步推出。用户须年满18岁、居住美国并持美国账单地址和合资格美国发行卡；购买前逐笔审批并在支持设备上生物验证。Wallet不适用于普通Chat、Work或独立Codex线程。原文只给相对更新时间，未给Plus扩展的绝对公告或生效日；不等于所有Plus用户已可用。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "ChatGPT Wallet"
+        },
+        {
+          "label": "渠道",
+          "value": "dots；非普通Chat/Work/独立Codex"
+        },
+        {
+          "label": "地区",
+          "value": "US"
+        },
+        {
+          "label": "套餐",
+          "value": "eligible Plus/Pro"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "title": "ChatGPT Wallet使用资格及购买帮助",
+          "url": "https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "OpenAI创意增强帮助页说明，可基于对话语境和广告落地页调整标题、描述、语言、图片尺寸及目标网址，并可在启用后无需逐条预览批准即投放；从2026年10月30日起面向新增和既有self-serve及BPO广告系列默认开启，保留已有退出设置，sales-managed账号不适用，广告主可自行关闭。商品广告和自然回答分开，不能据此推断广告改变自然推荐或带来已验证转化提升。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "商品广告Creative Enhancements"
+        },
+        {
+          "label": "渠道",
+          "value": "ChatGPT Ads Manager"
+        },
+        {
+          "label": "用户批次",
+          "value": "self-serve/BPO；sales-managed排除"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-12",
+      "sources": [
+        {
+          "title": "ChatGPT商品广告创意增强说明",
+          "url": "https://help.openai.com/en/articles/20001614-creative-enhancements-for-chatgpt-ads"
         }
       ]
     }
