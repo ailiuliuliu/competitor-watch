@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-12T00:14:55.403Z",
+    "generated_at": "2026-12-14T00:14:50.791Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 202,
-      "current": 197,
+      "events": 207,
+      "current": 201,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -7473,6 +7473,194 @@
           "url": "https://help.openai.com/en/articles/20001614-creative-enhancements-for-chatgpt-ads"
         }
       ]
+    },
+    {
+      "id": "9990e6307ba8f78f",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 2,
+      "recorded_at": "2026-12-14",
+      "date": "2026-12-11",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12月11日更新日志说明，Seedance 2.5的Draft Mode不再作为独立模型，而是并入Quality中的480p Draft选项，与720p、1080p、4K并列；草稿仍可放大到1080p。公告未列该档精确积分，也没有宣布新的地区覆盖。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Seedance 2.5"
+        },
+        {
+          "label": "能力",
+          "value": "480p Draft quality option"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Video"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "6dffdc8c2b477b74",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-14",
+      "date": "2026-12-11",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12月11日日志宣布在Supercomputer接入GPT-6.3 Astra，可选用于复杂长任务；日志援引OpenAI介绍其音视频理解、按描述编辑视频、跨文档分析和3D转2D图纸能力。模型供应商的能力描述不等于本轮实测结果，日志未列统一任务单价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "GPT-6.3 Astra"
+        },
+        {
+          "label": "渠道",
+          "value": "Supercomputer"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "b4a7b0e2986291a0",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 3,
+      "recorded_at": "2026-12-14",
+      "date": "2026-12-14",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "截至2026年12月11日，美国官网USD优惠报价：Plus年付折35美元/月、420美元/年（原价59美元/月）；Ultra 3000/6000/9000积分年付分别折59/110/150美元/月、708/1320/1800美元/年（原价129/258/387美元/月）。月付Plus仍59美元，Ultra分别首月89/160/229美元，随后129/250/375美元/月。Team每席月付优惠60美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付优惠119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月10日同来源快照相比多档优惠金额降低；具体调价生效日与账号资格未列明，其他地区以当地页面为准。",
+      "fact": "截至2026年12月14日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月12日同来源快照相比，多档首期优惠金额降低；绝对生效日与购买资格未列，税费另计，其他地区以当地页面为准。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "官网pricing.md"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付与年付分列"
+        },
+        {
+          "label": "促销",
+          "value": "页面列优惠价与原价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "ec2d5532af22cda7",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-14",
+      "date": "2026-12-14",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月14日，Higgsfield美国USD价格说明在Starter、Plus、Ultra的月付与年付权益中列Musical Cards两次免费生成、每次最长30秒，并标“Buy until Dec 31”。页面未说明这些次数按月刷新；免费生成只适用于higgsfield.ai，不适用于MCP/CLI、Canvas或Supercomputer。该权益的绝对上线日未列。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Musical Cards"
+        },
+        {
+          "label": "渠道",
+          "value": "higgsfield.ai；不含MCP/CLI/Canvas/Supercomputer"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter/Plus/Ultra，月付与年付"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "270c1c30b60ffe61",
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-14",
+      "date": "2026-12-11",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "American Express 12月11日宣布，符合条件的美国持卡人可在ChatGPT连接Amex插件，查询、查看并登记本人可用的Amex Offers；ChatGPT也可根据用户正在探索的购物内容主动呈现相关优惠。登记后仍需用合资格Amex卡在商家完成符合条件的购买才能兑换，具体优惠另有条款；这不等于在ChatGPT完成所有商家结算。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Amex Offers plugin"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "用户批次",
+          "value": "eligible U.S. American Express Card Members"
+        },
+        {
+          "label": "渠道",
+          "value": "ChatGPT内连接Amex插件"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Amex Offers在ChatGPT内发现与登记优惠官方公告",
+          "url": "https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-offers-chatgpt-integration/"
+        }
+      ]
     }
   ],
   "current": [
@@ -12030,7 +12218,7 @@
       "product_id": "higgsfield",
       "field": "pricing",
       "field_label": "定价",
-      "value": "截至2026年12月11日，美国官网USD优惠报价：Plus年付折35美元/月、420美元/年（原价59美元/月）；Ultra 3000/6000/9000积分年付分别折59/110/150美元/月、708/1320/1800美元/年（原价129/258/387美元/月）。月付Plus仍59美元，Ultra分别首月89/160/229美元，随后129/250/375美元/月。Team每席月付优惠60美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付优惠119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月10日同来源快照相比多档优惠金额降低；具体调价生效日与账号资格未列明，其他地区以当地页面为准。",
+      "value": "截至2026年12月14日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月12日同来源快照相比，多档首期优惠金额降低；绝对生效日与购买资格未列，税费另计，其他地区以当地页面为准。",
       "context": [
         {
           "label": "地区",
@@ -12054,7 +12242,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-14",
       "sources": [
         {
           "title": "Higgsfield官方美国美元Markdown价格页",
@@ -12655,6 +12843,118 @@
         {
           "title": "ChatGPT商品广告创意增强说明",
           "url": "https://help.openai.com/en/articles/20001614-creative-enhancements-for-chatgpt-ads"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield 12月11日更新日志说明，Seedance 2.5的Draft Mode不再作为独立模型，而是并入Quality中的480p Draft选项，与720p、1080p、4K并列；草稿仍可放大到1080p。公告未列该档精确积分，也没有宣布新的地区覆盖。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Seedance 2.5"
+        },
+        {
+          "label": "能力",
+          "value": "480p Draft quality option"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Video"
+        }
+      ],
+      "published_at": "2026-12-11",
+      "last_verified": "2026-12-14",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield 12月11日日志宣布在Supercomputer接入GPT-6.3 Astra，可选用于复杂长任务；日志援引OpenAI介绍其音视频理解、按描述编辑视频、跨文档分析和3D转2D图纸能力。模型供应商的能力描述不等于本轮实测结果，日志未列统一任务单价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "GPT-6.3 Astra"
+        },
+        {
+          "label": "渠道",
+          "value": "Supercomputer"
+        }
+      ],
+      "published_at": "2026-12-11",
+      "last_verified": "2026-12-14",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "截至2026年12月14日，Higgsfield美国USD价格说明在Starter、Plus、Ultra的月付与年付权益中列Musical Cards两次免费生成、每次最长30秒，并标“Buy until Dec 31”。页面未说明这些次数按月刷新；免费生成只适用于higgsfield.ai，不适用于MCP/CLI、Canvas或Supercomputer。该权益的绝对上线日未列。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Musical Cards"
+        },
+        {
+          "label": "渠道",
+          "value": "higgsfield.ai；不含MCP/CLI/Canvas/Supercomputer"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter/Plus/Ultra，月付与年付"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-14",
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "American Express 12月11日宣布，符合条件的美国持卡人可在ChatGPT连接Amex插件，查询、查看并登记本人可用的Amex Offers；ChatGPT也可根据用户正在探索的购物内容主动呈现相关优惠。登记后仍需用合资格Amex卡在商家完成符合条件的购买才能兑换，具体优惠另有条款；这不等于在ChatGPT完成所有商家结算。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Amex Offers plugin"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "用户批次",
+          "value": "eligible U.S. American Express Card Members"
+        },
+        {
+          "label": "渠道",
+          "value": "ChatGPT内连接Amex插件"
+        }
+      ],
+      "published_at": "2026-12-11",
+      "last_verified": "2026-12-14",
+      "sources": [
+        {
+          "title": "Amex Offers在ChatGPT内发现与登记优惠官方公告",
+          "url": "https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-offers-chatgpt-integration/"
         }
       ]
     }
