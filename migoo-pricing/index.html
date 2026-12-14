@@ -252,12 +252,12 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
       <span class="module-title">定价竞争力</span>
     </div>
     <div class="module-note">
-      上方矩阵按「模型系列 × 套餐档位」给出结论，点开后在下方看选中规格的全档位报价。
-      判定方法很直接：拿 Migoo 的每秒成本，和同版本、同分辨率里最便宜的有效竞品比——
-      比竞品便宜 $0.001/秒 以上，是<b style="color:var(--green-tx)">完全领先</b>；
-      和竞品相差不到 $0.001/秒，算<b style="color:var(--blue-tx)">与竞品持平领先</b>；
-      反过来有竞品比 Migoo 便宜 $0.001/秒 以上，就是<b style="color:var(--orange-tx)">竞品有明显更低报价</b>。
-      已经到期、又没重新核实的活动价不算数；缺数据或口径没法比的格子显示「—」，不做判定。
+      上方矩阵按「模型系列 × 套餐档位」呈现对比结论，点击单元格可在下方查看该规格的全档位报价。
+      判定口径：以 Migoo 的每秒生成成本为基准，与同版本、同分辨率下最低的有效竞品报价进行比较——
+      成本优势超过 $0.001/秒，判定为<b style="color:var(--green-tx)">完全领先</b>；
+      与竞品差异在 $0.001/秒以内（含），判定为<b style="color:var(--blue-tx)">与竞品持平领先</b>；
+      若竞品报价低于 Migoo 超过 $0.001/秒，判定为<b style="color:var(--orange-tx)">竞品有明显更低报价</b>。
+      已到期且未经重新核实的活动报价不纳入比较；数据缺失或口径不可比的规格以「—」标示，不参与判定。
     </div>
     <div class="legend">
       <span class="lg"><span class="dot dot-lead"></span>完全领先</span>
