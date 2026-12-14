@@ -47,10 +47,6 @@ a:hover{color:#bfdbfe}
 .header-avatar{width:46px;height:46px;background:linear-gradient(135deg,var(--green),var(--blue));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 4px 20px rgba(37,99,235,.35)}
 .header-title{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:900;
   background:linear-gradient(135deg,#6ee7b7 0%,#93c5fd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.header-sub{font-size:13px;color:var(--text-faint);margin-top:2px}
-.header-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 20px;margin-top:14px;font-size:12px;color:var(--text-dim)}
-.header-meta .pill{padding:3px 12px;border-radius:20px;background:var(--surface);border:1px solid var(--border);font-family:var(--mono);font-size:11.5px}
-.header-meta .pill b{color:var(--green-tx);font-weight:600}
 
 /* ── module shell ── */
 .module{margin-top:34px}
@@ -239,10 +235,8 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
       <div class="header-avatar">📊</div>
       <div style="text-align:left">
         <div class="header-title">Migoo AIGC 竞品定价追踪</div>
-        <div class="header-sub">定价团队内部工具 · 先看优势档位，再查报价与口径</div>
       </div>
     </div>
-    <div class="header-meta" id="headerMeta"></div>
   </header>
 
   <!-- ══════════ 模块一 ══════════ -->
@@ -1079,15 +1073,8 @@ function renderQuery(){
 }
 function clearModelFilter(){ state.modelFilter=''; renderQuery(); }
 
-/* ── 页头 / 页脚 ── */
+/* ── 页脚 ── */
 function renderMeta(){
-  const specCount = Object.keys(SPECS).length;
-  const platCount = Object.keys(PLATFORMS).length;
-  document.getElementById('headerMeta').innerHTML = `
-    <span class="pill">数据快照 <b>2026.12.08</b>（工作簿）</span>
-    <span class="pill">页面生成 <b>2026.12.14</b></span>
-    <span class="pill">${specCount} 个规格 · ${platCount} 个查询平台</span>
-    <span class="pill">Kling 未接入，暂不列入矩阵</span>`;
   document.getElementById('foot').innerHTML = `
     数据来源：Google Sheet「H3 与 MAGI-2 竞品价格对比（2026-12-08）」（<a href="${SHEET_URL}" target="_blank" rel="noopener noreferrer">工作簿</a>）+ Higgsfield 2026-12-11 美国区人工核实快照 + 官网 pricing.md（2026-12-14 读取）。<br>
     某条报价的核价日期与快照日期不同时，以该记录自身日期为准；不同日期、地区或优惠条件的报价保留各自来源，未静默合并。Higgsfield Plus 年付存在 12-11 快照（$420）与 pricing.md 12-14（$360）两个口径，已在模块二标注待复核。<br>
