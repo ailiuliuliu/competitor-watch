@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migoo AIGC 竞品定价追踪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d1a; --bg2:#0a1020; --bg3:#0d1520;
+  --surface:rgba(255,255,255,.04); --surface2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.09); --border2:rgba(255,255,255,.16);
+  --text:#c8d8e8; --text-dim:rgba(200,216,232,.55); --text-faint:rgba(200,216,232,.32);
+  --green:#16a34a; --green-bg:rgba(22,163,74,.16); --green-tx:#6ee7b7;
+  --blue:#2563eb; --blue-bg:rgba(37,99,235,.18); --blue-tx:#93c5fd;
+  --orange:#ea580c; --orange-bg:rgba(234,88,12,.16); --orange-tx:#fdba74;
+  --gray-bg:rgba(255,255,255,.05); --gray-tx:rgba(200,216,232,.38);
+  --purple:#7c3aed; --cyan:#0891b2; --yellow:#ca8a04; --red:#dc2626;
+  --migoo:#6ee7b7;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:'Noto Serif SC',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 50%,var(--bg3) 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:14px;line-height:1.65;min-height:100vh;
+}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 60% 40% at 85% 0%,rgba(37,99,235,.10),transparent 60%),
+             radial-gradient(ellipse 50% 35% at 10% 100%,rgba(22,163,74,.07),transparent 60%);}
+::-webkit-scrollbar{height:10px;width:10px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.03);border-radius:6px}
+::-webkit-scrollbar-thumb{background:rgba(147,197,253,.22);border-radius:6px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(147,197,253,.4);background-clip:content-box}
+a{color:var(--blue-tx);text-decoration:none;border-bottom:1px dotted rgba(147,197,253,.4)}
+a:hover{color:#bfdbfe}
+.wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 32px 80px}
+
+/* ── header ── */
+.site-header{padding:40px 0 22px;text-align:center}
+.header-kv{display:inline-flex;align-items:center;gap:12px;margin-bottom:10px}
+.header-avatar{width:46px;height:46px;background:linear-gradient(135deg,var(--green),var(--blue));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 4px 20px rgba(37,99,235,.35)}
+.header-title{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:900;
+  background:linear-gradient(135deg,#6ee7b7 0%,#93c5fd 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.header-sub{font-size:13px;color:var(--text-faint);margin-top:2px}
+.header-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 20px;margin-top:14px;font-size:12px;color:var(--text-dim)}
+.header-meta .pill{padding:3px 12px;border-radius:20px;background:var(--surface);border:1px solid var(--border);font-family:var(--mono);font-size:11.5px}
+.header-meta .pill b{color:var(--green-tx);font-weight:600}
+
+/* ── module shell ── */
+.module{margin-top:34px}
+.module-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+.module-no{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--blue-tx);letter-spacing:.1em}
+.module-title{font-family:var(--serif);font-size:21px;font-weight:700;color:#fff}
+.module-note{font-size:12px;color:var(--text-faint);margin-bottom:16px;max-width:980px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+
+/* ── legend ── */
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:11.5px;color:var(--text-dim)}
+.legend .lg{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:20px;border:1px solid var(--border);background:var(--surface)}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.dot-lead{background:var(--green)} .dot-tie{background:var(--blue)} .dot-lose{background:var(--orange)} .dot-na{background:rgba(200,216,232,.25)}
+
+/* ── matrix ── */
+.matrix-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+table.matrix{width:100%;border-collapse:collapse;min-width:720px}
+.matrix th{font-size:12px;font-weight:700;color:var(--text-dim);text-align:left;padding:11px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--border2);white-space:nowrap}
+.matrix th.colh{text-align:center;cursor:default}
+.matrix th.colh small{display:block;font-weight:400;font-size:10.5px;color:var(--text-faint)}
+.matrix td{padding:0;border-bottom:1px solid var(--border);vertical-align:middle;height:54px}
+.matrix tr:last-child td{border-bottom:none}
+.series-row td{background:rgba(255,255,255,.05)}
+.spec-row td{background:rgba(255,255,255,.018)}
+.matrix .series-cell{padding:10px 16px;cursor:pointer;user-select:none;white-space:nowrap}
+.matrix .series-cell:hover{background:rgba(255,255,255,.08)}
+.series-name{font-weight:700;color:#fff;font-size:13.5px}
+.series-vendor{font-size:11px;color:var(--text-faint);margin-left:8px}
+.caret{display:inline-block;width:16px;font-size:10px;color:var(--text-dim);transition:transform .18s;margin-right:4px}
+.caret.open{transform:rotate(90deg)}
+.matrix .spec-cell{padding:10px 16px 10px 60px;cursor:pointer;user-select:none;font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;position:relative}
+.matrix .spec-cell::before{content:'';position:absolute;left:36px;top:0;bottom:0;width:1px;background:rgba(147,197,253,.18)}
+.matrix .spec-cell:hover{background:rgba(255,255,255,.06)}
+.spec-cell .res{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-left:7px;font-weight:400}
+.spec-row.selected td{background:rgba(37,99,235,.10)}
+.spec-row.selected .spec-cell{color:#fff;background:rgba(37,99,235,.16);box-shadow:inset 3px 0 0 var(--blue)}
+.matrix .status-cell{padding:8px 12px;text-align:center;cursor:pointer;min-width:170px}
+.matrix .status-cell:hover{filter:brightness(1.2)}
+.st{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:5px 12px;border-radius:8px;font-size:12.5px;font-weight:700;line-height:1.4;border:1px solid transparent;transition:transform .15s}
+.status-cell:hover .st{transform:translateY(-1px)}
+.st-lead{background:var(--green-bg);color:var(--green-tx);border-color:rgba(22,163,74,.35)}
+.st-tie{background:var(--blue-bg);color:var(--blue-tx);border-color:rgba(37,99,235,.4)}
+.st-lose{background:var(--orange-bg);color:var(--orange-tx);border-color:rgba(234,88,12,.4)}
+.st-na{background:var(--gray-bg);color:var(--gray-tx);border-color:var(--border);font-weight:600}
+.st .why{font-family:var(--mono);font-size:10.5px;font-weight:400;opacity:.85}
+.st .promo-flag{font-size:10px;font-weight:700;padding:1px 7px;border-radius:5px;background:rgba(202,138,4,.22);color:#fde047;border:1px solid rgba(202,138,4,.4)}
+.summary-chips{display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:8px;line-height:1.4;white-space:nowrap;border:1px solid transparent}
+.chip-lead{background:var(--green-bg);color:var(--green-tx);border-color:rgba(22,163,74,.35)}
+.chip-tie{background:var(--blue-bg);color:var(--blue-tx);border-color:rgba(37,99,235,.4)}
+.chip-lose{background:var(--orange-bg);color:var(--orange-tx);border-color:rgba(234,88,12,.4)}
+.chip-na{background:var(--gray-bg);color:var(--gray-tx);border-color:var(--border)}
+.spec-row{display:none}
+.spec-row.show{display:table-row}
+.spec-row.selected .status-cell .st{outline:2px solid rgba(147,197,253,.55);outline-offset:1px}
+
+/* ── detail ── */
+.detail{margin-top:20px}
+.detail-head{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin-bottom:14px}
+.dh-spec{flex:1 1 260px;background:linear-gradient(135deg,rgba(37,99,235,.14),rgba(22,163,74,.08));border:1px solid rgba(37,99,235,.3);border-radius:12px;padding:14px 18px}
+.dh-spec .t{font-size:16px;font-weight:800;color:#fff}
+.dh-spec .s{font-size:11.5px;color:var(--text-dim);margin-top:3px}
+.dh-bench{flex:1 1 200px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+.dh-bench .lab{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--text-faint);text-transform:uppercase;margin-bottom:4px}
+.dh-bench .val{font-family:var(--mono);font-size:19px;font-weight:700;color:#fff}
+.dh-bench .val small{font-size:11px;color:var(--text-dim);font-weight:400}
+.dh-bench .src{font-size:10.5px;color:var(--text-faint);margin-top:3px}
+.dh-bench.migoo{border-color:rgba(110,231,183,.35)}
+.dh-bench.migoo .val{color:var(--migoo)}
+.col-switch{display:inline-flex;gap:6px;margin-left:auto;align-self:center}
+.col-btn{padding:6px 16px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;border:1.5px solid var(--border2);background:var(--surface);color:var(--text-dim);transition:all .15s}
+.col-btn:hover{color:#fff}
+.col-btn.on{background:rgba(37,99,235,.25);color:var(--blue-tx);border-color:rgba(37,99,235,.55)}
+.plat-scroll{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.plat-card{flex:0 0 360px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.plat-card.migoo{border-color:rgba(110,231,183,.4);box-shadow:0 0 24px rgba(22,163,74,.10);position:sticky;left:0;z-index:2;background:linear-gradient(180deg,rgba(22,163,74,.09),rgba(255,255,255,.04) 120px)}
+.plat-card.ref{opacity:.82;border-style:dashed}
+.pc-head{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pc-name{font-weight:800;font-size:13.5px;color:#fff}
+.plat-card.migoo .pc-name{color:var(--migoo)}
+.pc-tag{font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:5px;background:rgba(255,255,255,.08);color:var(--text-dim);border:1px solid var(--border)}
+.pc-tag.warn{background:rgba(202,138,4,.18);color:#fde047;border-color:rgba(202,138,4,.35)}
+.pc-tag.off{background:rgba(220,38,38,.14);color:#fca5a5;border-color:rgba(220,38,38,.3)}
+.pc-tag.info{background:var(--blue-bg);color:var(--blue-tx);border-color:rgba(37,99,235,.35)}
+.pc-note{font-size:10.5px;color:var(--text-faint);padding:7px 14px 0;line-height:1.6}
+table.tiers{width:100%;border-collapse:collapse;margin-top:6px;table-layout:fixed}
+.tiers th{font-size:10px;font-weight:700;color:var(--text-faint);text-align:left;padding:6px 10px;border-bottom:1px solid var(--border);letter-spacing:.04em;white-space:nowrap}
+.tiers th:nth-child(1),.tiers td:nth-child(1){width:42%}
+.tiers th:nth-child(2),.tiers td:nth-child(2){width:32%}
+.tiers th:nth-child(3),.tiers td:nth-child(3){width:26%}
+.tiers th.num,.tiers td.num{text-align:right}
+.tiers td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px;vertical-align:top;overflow-wrap:break-word}
+.tiers tr:last-child td{border-bottom:none}
+.tiers tr.tier{cursor:pointer}
+.tiers tr.tier:hover td{background:rgba(255,255,255,.045)}
+.tiers tr.hl td{background:rgba(37,99,235,.16);box-shadow:inset 3px 0 0 var(--blue)}
+.tiers tr.hl:hover td{background:rgba(37,99,235,.24)}
+.tiers tr.expired td{opacity:.5}
+.tier-name{font-weight:600;color:var(--text);font-size:11.5px;line-height:1.45}
+.tier-name .cyc{font-size:9.5px;font-weight:700;padding:0 5px;border-radius:4px;margin-left:4px;vertical-align:1px}
+.cyc-m{background:rgba(8,145,178,.2);color:#67e8f9}
+.cyc-y{background:rgba(124,58,237,.2);color:#c4b5fd}
+.cyc-q{background:rgba(202,138,4,.18);color:#fde047}
+.cyc-a{background:rgba(255,255,255,.09);color:var(--text-dim)}
+.tier-price{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);white-space:nowrap}
+.tier-price small{display:block;font-size:9.5px;color:var(--text-faint)}
+.tier-usd{font-family:var(--mono);font-size:12.5px;font-weight:700;color:#fff}
+.tier-usd .mini-tag{display:inline-block;font-size:8.5px;font-weight:700;padding:0 4px;border-radius:3px;margin-left:3px;vertical-align:1px;font-family:'Inter',sans-serif}
+.mini-tag.promo{background:rgba(202,138,4,.25);color:#fde047}
+.mini-tag.expired{background:rgba(220,38,38,.2);color:#fca5a5}
+.mini-tag.gift{background:rgba(124,58,237,.22);color:#c4b5fd}
+.pc-empty{padding:16px 14px;font-size:11.5px;color:var(--text-faint);font-style:italic}
+.detail-foot{font-size:11px;color:var(--text-faint);margin-top:10px;line-height:1.8}
+
+/* ── module 2 ── */
+.q-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.q-controls label{font-size:12px;font-weight:700;color:var(--text-dim)}
+select,input[type=text]{background:rgba(255,255,255,.06);border:1.5px solid var(--border2);color:#fff;border-radius:9px;padding:7px 13px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s}
+select:focus,input[type=text]:focus{border-color:rgba(37,99,235,.6)}
+select option{background:#0a1020;color:#fff}
+.q-section{margin-top:20px}
+.q-title{font-size:15px;font-weight:800;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.q-title .n{font-family:var(--mono);font-size:11px;color:var(--cyan);font-weight:700}
+.q-note{font-size:11.5px;color:var(--text-faint);margin-bottom:10px}
+.tbl-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+table.q{width:100%;border-collapse:collapse;min-width:760px}
+table.q th{font-size:11px;font-weight:700;color:var(--text-dim);text-align:left;padding:9px 13px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--border2);white-space:nowrap}
+table.q td{padding:8px 13px;border-bottom:1px solid rgba(255,255,255,.055);font-size:12.5px;vertical-align:top}
+table.q tr:last-child td{border-bottom:none}
+table.q tr:hover td{background:rgba(255,255,255,.03)}
+table.q .mono{font-family:var(--mono);font-size:12px;white-space:nowrap}
+table.q .dim{color:var(--text-dim)}
+table.q .todo{color:var(--text-faint);font-style:italic}
+table.q .src-cell{font-size:10.5px;color:var(--text-faint);white-space:nowrap}
+table.q .src-cell a{font-size:10.5px}
+.tag{display:inline-block;font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:5px;margin:1px 2px 1px 0;white-space:nowrap}
+.tag-y{background:rgba(202,138,4,.18);color:#fde047;border:1px solid rgba(202,138,4,.35)}
+.tag-b{background:var(--blue-bg);color:var(--blue-tx);border:1px solid rgba(37,99,235,.35)}
+.tag-g{background:var(--green-bg);color:var(--green-tx);border:1px solid rgba(22,163,74,.35)}
+.tag-r{background:rgba(220,38,38,.14);color:#fca5a5;border:1px solid rgba(220,38,38,.3)}
+.tag-p{background:rgba(124,58,237,.18);color:#c4b5fd;border:1px solid rgba(124,58,237,.35)}
+.tag-ghost{background:rgba(255,255,255,.07);color:var(--text-dim);border:1px solid var(--border)}
+details.free{margin-top:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);overflow:hidden}
+details.free summary{cursor:pointer;padding:11px 16px;font-size:13px;font-weight:700;color:var(--text);list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+details.free summary::-webkit-details-marker{display:none}
+details.free summary::before{content:'▸';font-size:11px;color:var(--text-dim);transition:transform .18s}
+details.free[open] summary::before{transform:rotate(90deg)}
+details.free summary:hover{background:rgba(255,255,255,.03)}
+details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)}
+.free-item{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:12px;line-height:1.75}
+.free-item:last-child{border-bottom:none}
+.free-item b{color:#fff}
+.free-item .meta{font-size:10.5px;color:var(--text-faint)}
+.model-filter{display:flex;align-items:center;gap:8px}
+.model-filter input{width:220px}
+.empty-q{padding:26px;text-align:center;font-size:12.5px;color:var(--text-faint);font-style:italic}
+
+/* ── popover ── */
+#pop{position:fixed;z-index:50;max-width:340px;background:#0c1424;border:1px solid rgba(147,197,253,.35);border-radius:12px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.55);font-size:12px;display:none;line-height:1.7}
+#pop.on{display:block}
+#pop .p-t{font-weight:800;color:#fff;font-size:13px;margin-bottom:6px}
+#pop .p-v{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--green-tx);margin-bottom:6px}
+#pop .p-v small{font-size:10.5px;color:var(--text-dim);font-weight:400}
+#pop .p-row{color:var(--text-dim);font-size:11.5px;margin-top:3px}
+#pop .p-row b{color:var(--text);font-weight:600}
+#pop .p-src{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px}
+#pop .p-close{position:absolute;top:8px;right:11px;cursor:pointer;color:var(--text-faint);font-size:14px;line-height:1}
+#pop .p-close:hover{color:#fff}
+
+.foot{margin-top:52px;padding-top:20px;border-top:1px solid var(--border);font-size:11px;line-height:1.9;color:var(--text-faint)}
+@media (max-width:760px){
+  .wrap{padding:0 14px 60px}
+  .site-header{padding:28px 0 16px}
+  .dh-bench .val{font-size:16px}
+  .plat-card{flex-basis:320px}
+  .col-switch{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <div class="header-kv">
+      <div class="header-avatar">📊</div>
+      <div style="text-align:left">
+        <div class="header-title">Migoo AIGC 竞品定价追踪</div>
+        <div class="header-sub">定价团队内部工具 · 先看优势档位，再查报价与口径</div>
+      </div>
+    </div>
+    <div class="header-meta" id="headerMeta"></div>
+  </header>
+
+  <!-- ══════════ 模块一 ══════════ -->
+  <section class="module" id="m1">
+    <div class="module-head">
+      <span class="module-no">MODULE 01</span>
+      <span class="module-title">定价竞争力</span>
+    </div>
+    <div class="module-note">
+      上方矩阵按「模型系列 × 套餐档位」给出结论，点开后在下方看选中规格的全档位报价。
+      判定方法很直接：拿 Migoo 的每秒成本，和同版本、同分辨率里最便宜的有效竞品比——
+      比竞品便宜 $0.001/秒 以上，是<b style="color:var(--green-tx)">完全领先</b>；
+      和竞品相差不到 $0.001/秒，算<b style="color:var(--blue-tx)">与竞品持平领先</b>；
+      反过来有竞品比 Migoo 便宜 $0.001/秒 以上，就是<b style="color:var(--orange-tx)">竞品有明显更低报价</b>。
+      已经到期、又没重新核实的活动价不算数；缺数据或口径没法比的格子显示「—」，不做判定。
+    </div>
+    <div class="legend">
+      <span class="lg"><span class="dot dot-lead"></span>完全领先</span>
+      <span class="lg"><span class="dot dot-tie"></span>与竞品持平领先</span>
+      <span class="lg"><span class="dot dot-lose"></span>竞品有明显更低报价</span>
+      <span class="lg"><span class="dot dot-na"></span>— 缺数据 / 不可比</span>
+      <span class="lg"><span class="tag tag-y" style="margin:0">活动价</span>最低价由限时活动决定</span>
+      <span style="margin-left:auto">点系列汇总格展开规格 · 点规格格刷新下方明细</span>
+    </div>
+    <div class="matrix-scroll">
+      <table class="matrix" id="matrix"></table>
+    </div>
+
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <!-- ══════════ 模块二 ══════════ -->
+  <section class="module" id="m2">
+    <div class="module-head">
+      <span class="module-no">MODULE 02</span>
+      <span class="module-title">竞品定价信息查询</span>
+    </div>
+    <div class="module-note">以平台为入口，查询套餐与积分规则、各模型计费规则。每条记录保留来源与核价日期；未核实字段标「待补」。</div>
+    <div class="q-controls">
+      <label for="platSelect">平台</label>
+      <select id="platSelect"></select>
+      <span id="platMeta" style="font-size:11.5px;color:var(--text-faint)"></span>
+    </div>
+    <div id="qBody"></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<div id="pop"></div>
+
+<script>
+'use strict';
+/* ════════════════════════════════════════════════════════════
+   数据快照（替换此处即可日更 / 周更）
+   来源：Google Sheet「H3 与 MAGI-2 竞品价格对比（2026-12-08）」
+   + Higgsfield 2026-12-11 美国区人工核实快照 + 官网 pricing.md（2026-12-14 读取）
+   usd 字段一律存来源原始值（未四舍五入）；总览状态由下方 computeStatus 实时计算。
+   ════════════════════════════════════════════════════════════ */
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1H015FNL_vDrKpfuGqLk7NDUAyYVT8zKdhSisAcybvDs/edit?gid=460506195#gid=460506195';
+const SRC = {
+  sheet:{label:'竞品对比工作簿', url:SHEET_URL},
+  hfPricing:{label:'Higgsfield pricing.md', url:'https://higgsfield.ai/pricing.md'},
+  hfGen:{label:'Higgsfield 生成页读数', url:'https://higgsfield.ai/minimax/h3'},
+  hfBlogMagi:{label:'Higgsfield MAGI-2 博客', url:'https://higgsfield.ai/blog/higgsfield-magi-2'},
+  hfBlogNb:{label:'Nano Banana 3 博客', url:'https://higgsfield.ai/blog/nano-banana-3-on-higgsfield'},
+  hfRefill:{label:'自动充值帮助页', url:'https://higgsfield.ai/creator-hub/help-center/credits/how-does-auto-refill-work'},
+  oiioii:{label:'OiiOii 价格页', url:'https://www.oiioii.ai/price'},
+  creatify:{label:'Creatify H3 博客', url:'https://creatify.ai/blog/minimax-h3-vs-veo-3-1'},
+  creatifyPricing:{label:'Creatify 价格页', url:'https://creatify.ai/pricing'},
+  libtv:{label:'LibTV 官网登录读数', url:'https://www.liblib.tv/lp/ai-video'},
+  libtvAct:{label:'LibTV 历史活动页', url:'https://www.liblib.tv/activity/65'},
+  jogg:{label:'JoggAI 积分说明', url:'https://www.jogg.ai/knowledge-base/how-to-use-joggai-credits/'},
+  runwayHelp:{label:'Runway H3 帮助页', url:'https://help.runwayml.com/hc/en-us/articles/54046029551379-Creating-with-Minimax-H3'},
+  runwayDev:{label:'Runway Dev API 价格', url:'https://dev.runwayml.com/pricing'},
+  runwayPricing:{label:'Runway 价格页', url:'https://runwayml.com/pricing'},
+  topview:{label:'Topview 价格页', url:'https://www.topview.ai/pricing'},
+  topviewApi:{label:'Topview Models API', url:'https://www.topview.ai/models-api-pricing'},
+  topviewMagi:{label:'Topview MAGI-2 API 页', url:'https://platform.topview.ai/models/sandai/magi-2/text-to-video'},
+  vidmuse:{label:'VidMuse 价格页', url:'https://vidmuse.ai/en/pricing'},
+  metaso:{label:'秘塔 pay/products 读数', url:'https://metaso.cn/api/pay/products'},
+  minimax:{label:'MiniMax 官方 API 定价', url:'https://platform.minimax.io/docs/pricing/overview'},
+  sandai:{label:'Sand.ai 模型定价', url:'https://platform.sand.ai/docs/model-pricing/'},
+  evolink:{label:'EvoLink MAGI-2 页', url:'https://evolink.ai/magi-2'},
+  ali:{label:'阿里 Model Studio 国际站（新加坡）官方 API 价', url:''},
+  userSnap:{label:'人工核实快照（美国区）', url:''}
+};
+const D08 = '2026-12-08', D09 = '2026-12-09', D10 = '2026-12-10', D11 = '2026-12-11', D14 = '2026-12-14';
+
+/* tier 构造：[档位名, 周期, 月均售价$, usd原始值, 附加] */
+function T(name, cycle, price, usd, x){ return Object.assign({name, cycle, price, usd}, x||{}); }
+const M = 'month', Y = 'year', Q = 'quarter', A = 'api', P = 'pack';
+
+/* Migoo 统一套餐阶梯（各规格 usd 不同） */
+const MIGOO_LADDER = [
+  ['basic(trial) 月付', M, 10], ['basic(trial) 年付', Y, 8],
+  ['plus(trial) 月付', M, 18], ['plus(trial) 年付', Y, 14],
+  ['pro 月付', M, 43], ['pro 年付', Y, 34],
+  ['max 月付', M, 94], ['max 年付', Y, 70],
+  ['ultra 月付', M, 216], ['ultra 年付', Y, 165]
+];
+function migooGroup(usds, specNote, exactOverride){
+  const tiers = MIGOO_LADDER.map((r,i)=>{
+    const t = T(r[0], r[1], r[2], usds[i], {src:SRC.sheet, date:D08});
+    if (r[1]===Y) t.annualTotal = r[2]*12;
+    if (exactOverride && exactOverride[r[0]]!=null){ t.usd = exactOverride[r[0]]; t.date = D14; t.src = SRC.userSnap; t.note = '用户核定原始值（未四舍五入）'; }
+    return t;
+  });
+  return {id:'migoo', name:'Migoo', role:'judge', tags:['本平台'],
+    note: specNote || '实扣 cost 口径，取「20261102-划线价」1.1 tab；折算价 = 档位售价 ÷ 档位积分可生成秒数（积分全部用完摊销）。',
+    base:'basic(trial) 月付', top:'ultra 年付', tiers};
+}
+/* Higgsfield 阶梯：credits 已知，usd 按 售价÷(积分÷积分/秒) 精确计算或取工作簿值 */
+function hfGroup(crs, usds, date, note, src){
+  const credits = [270,270,1200,1200,3000,3000,6000,6000,9000,9000];
+  const prices  = [19,19,59,30,129,45,250,80,375,115];
+  const names   = ['Starter 月付','Starter 年付','Plus 月付','Plus 年付','Ultra 3000 月付','Ultra 3000 年付','Ultra 6000 月付','Ultra 6000 年付','Ultra 9000 月付','Ultra 9000 年付'];
+  const annuals = [228,228,360,360,540,540,960,960,1380,1380];
+  const tiers = names.map((n,i)=>{
+    const u = usds ? usds[i] : prices[i]/(credits[i]/crs);
+    const t = T(n, i%2? Y:M, prices[i], u, {credits:credits[i], crs, src:src||SRC.hfPricing, date});
+    if (i%2){ t.annualTotal = annuals[i]; }
+    if (i===2) t.note = '月付首月 $47，续费 $59；此处取续费价';
+    if (i===4) t.note = '月付首月 $79，续费 $129；此处取续费价';
+    if (i===6) t.note = '月付首月 $150，续费 $250；此处取续费价';
+    if (i===8) t.note = '月付首月 $225，续费 $375；此处取续费价';
+    return t;
+  });
+  return {id:'higgsfield', name:'Higgsfield', role:'judge', tags:['美国区美元价'],
+    note: note || '套餐取 pricing.md 美国美元价；月付取续费价（首月活动价另列于模块二）。折算价 = 售价 ÷（月积分 ÷ 积分/秒）。',
+    base:'Starter 月付', top:'Ultra 9000 年付', tiers};
+}
+/* OiiOii 阶梯（仅即发积分口径） */
+function oiiGroup(crs, usdM, usdQ, usdY, opts){
+  opts = opts||{};
+  const rows = [
+    ['BASE 月付',M,20,usdM[0]], ['BASE 年付',Y,15.17,usdY[0]],
+    ['STAR 月付',M,46,usdM[1]], ['STAR 年付',Y,42.75,usdY[1]],
+    ['PRO 月付',M,156,usdM[2]], ['PRO 年付',Y,110,usdY[2]],
+    ['APEX 月付',M,363,usdM[3]], ['APEX 年付（实发15个月）',Y,258,usdY[3]]
+  ];
+  if (usdQ){
+    rows.splice(1,0,['BASE 季付折算',Q,16,usdQ[0]]);
+    rows.splice(4,0,['STAR 季付折算',Q,43,usdQ[1]]);
+    rows.splice(7,0,['PRO 季付折算',Q,139.67,usdQ[2]]);
+    rows.splice(10,0,['APEX 季付折算',Q,299.67,usdQ[3]]);
+  }
+  const tiers = rows.map(r=>T(r[0], r[1], r[2], r[3], {src:SRC.oiioii, date:D08}));
+  const crByTier = usdQ ? [1000,1000,1000,3000,3000,3000,12000,12000,12000,30000,30000,30000]
+                        : [1000,1000,3000,3000,12000,12000,30000,30000];
+  tiers.forEach((t,i)=>{
+    t.credits = crByTier[i]; t.crs = crs;
+    if (t.cycle===Y){ t.annualTotal = +(t.price*12).toFixed(2); }
+    if (t.name.startsWith('APEX 年付')){ t.months = 15; t.tags = ['赠月·实发15个月']; }
+    if (opts.promo){ t.promo = opts.promo; }
+  });
+  const g = {id:'oiioii', name:'OiiOii', role:'judge', tags:['仅即发积分口径'],
+    note:'不含签到赠送积分；APEX 年付买 1 年得 15 个月，按实发月数摊。' + (opts.note||''),
+    base:'BASE 月付', top:'APEX 年付（实发15个月）', tiers};
+  if (opts.promo && opts.promo.expired){ g.tags.push('活动已到期·未复核'); g.excludedNote = '全档限时 9 折已于 2026-12-11 11:59（北京时间）到期且未复核，不参与当前最低价判定。'; }
+  return g;
+}
+/* Creatify 阶梯 */
+function creatifyGroup(usdM, usdY, crs, modelNote){
+  const rows = [['Standard 月付',M,15,usdM[0]],['Standard 年付',Y,10,usdY[0]],['Pro 月付',M,55,usdM[1]],['Pro 年付',Y,38,usdY[1]],['Ultra 月付',M,95,usdM[2]],['Ultra 年付',Y,66,usdY[2]],['Business 月付',M,195,usdM[3]],['Business 年付',Y,136,usdY[3]]];
+  const cr = [55,55,280,280,730,730,1500,1500];
+  const tiers = rows.map((r,i)=>{ const t=T(r[0],r[1],r[2],r[3],{credits:cr[i],crs,src:SRC.creatify,date:D08}); if(r[1]===Y)t.annualTotal=r[2]*12; return t; });
+  return {id:'creatify', name:'Creatify', role:'judge', tags:['Standard 及以上可用'],
+    note:'按标称积分/秒测算，短片有整次扣分取整；套餐来自 creatify.ai/pricing。' + (modelNote||''),
+    base:'Standard 月付', top:'Business 年付', tiers};
+}
+/* LibTV 阶梯（人民币按 6.6788 换算） */
+function libtvGroup(usdM, usdY, crs, modelNote){
+  const rows = [
+    ['标准版 月付',M,10,usdM[0]],['标准版 年付',Y,7,usdY[0]],
+    ['进阶版 月付',M,30,usdM[1]],['进阶版 年付',Y,22,usdY[1]],
+    ['高级版-11700积分 月付',M,73,usdM[2]],['高级版-11700积分 年付',Y,47,usdY[2]],
+    ['高级版-16300积分 月付',M,100,usdM[3]],['高级版-16300积分 年付',Y,64,usdY[3]],
+    ['豪华版 月付',M,194,usdM[4]],['豪华版 年付',Y,92,usdY[4]],
+    ['至尊版-50500积分 月付',M,299,usdM[5]],['至尊版-50500积分 年付',Y,137,usdY[5]],
+    ['至尊版-66000积分 月付',M,389,usdM[6]],['至尊版-66000积分 年付（实发13个月）',Y,175,usdY[6]],
+    ['至尊版-92000积分 月付',M,534,usdM[7]],['至尊版-92000积分 年付（实发15个月）',Y,228,usdY[7]]
+  ];
+  const tiers = rows.map(r=>{
+    const t = T(r[0],r[1],r[2],r[3],{crs,src:SRC.libtv,date:D09});
+    if (r[1]===Y) t.annualTotal = r[2]*12;
+    const m = r[0].match(/(\d{4,6})积分/); if (m) t.credits = +m[1];
+    if (r[0].includes('实发13个月')){ t.months=13; t.tags=['赠月·实发13个月']; }
+    if (r[0].includes('实发15个月')){ t.months=15; t.tags=['赠月·实发15个月']; }
+    return t;
+  });
+  return {id:'libtv', name:'LibTV', role:'judge', tags:['人民币折算 @6.6788'],
+    note:'登录后生成框读数；人民币按实时汇率 6.6788 换算；至尊 66000/92000 年卡实发 13/15 个月，按实发月数摊。' + (modelNote||''),
+    base:'标准版 月付', top:'至尊版-92000积分 年付（实发15个月）', tiers};
+}
+/* Topview 仅年付阶梯 */
+function topviewGroup(usds, note, promo){
+  const rows = [['Plus 年付',Y,36,usds[0]],['Business 年付',Y,44,usds[1]],['Ultra 年付',Y,50,usds[2]],['Team（每席） 年付',Y,56,usds[3]]];
+  const tiers = rows.map(r=>{ const t=T(r[0],r[1],r[2],r[3],{src:SRC.topview,date:D08,annualTotal:r[2]*12,tags:['仅年付']}); if(promo)t.promo=promo; if(r[0].startsWith('Team'))t.tags=['仅年付','每席≥2席']; return t; });
+  return {id:'topview', name:'Topview', role:'judge', tags:['仅年付'],
+    note:'只披露年付积分，基础档取 Plus 年付、最高档取 Ultra 年付（Team 按席另计）。' + (note||''),
+    base:'Plus 年付', top:'Ultra 年付', tiers};
+}
+/* Runway 站内订阅阶梯 */
+function runwayGroup(usdM, usdY, crs, note){
+  const rows = [['Standard 月付',M,15,usdM[0]],['Standard 年付',Y,12,usdY[0]],['Pro 月付',M,35,usdM[1]],['Pro 年付',Y,28,usdY[1]],['Max 月付',M,95,usdM[2]],['Max 年付',Y,76,usdY[2]],['Team（每席≥2席） 月付',M,69,usdM[3]],['Team（每席≥2席） 年付',Y,55,usdY[3]]];
+  const cr = [625,625,2250,2250,9500,9500,6900,6900];
+  const tiers = rows.map((r,i)=>{ const t=T(r[0],r[1],r[2],r[3],{credits:cr[i],crs,src:SRC.runwayHelp,date:D08}); if(r[1]===Y)t.annualTotal=r[2]*12; if(r[0].startsWith('Team'))t.tags=['每席≥2席']; return t; });
+  return {id:'runway', name:'Runway（站内订阅）', role:'judge', tags:['站内积分'],
+    note:'仅输出基础价，参考图/视频另扣积分；按月积分全额用完测算；最高档取 Max（不含按席计费的 Team）。' + (note||''),
+    base:'Standard 月付', top:'Max 年付', tiers};
+}
+function refGroup(id, name, tags, note, tiers, src, date){
+  return {id, name, role:'ref', tags, note, base:null, top:null,
+    tiers: tiers.map(r=>T(r[0], r[1], r[2], r[3], Object.assign({src, date}, r[4]||{})))};
+}
+const PROMO = {
+  oiiHW:{label:'限时折扣：STAR 8折 / PRO 6折 / APEX 2折（BASE 无折扣，官网未写截止日）', active:true},
+  oiiMagi:{label:'MAGI-2 限时 5 折（官网未写截止日）', active:true},
+  oiiPrime:{label:'Prime 全档限时 9 折', end:'2026-12-11T11:59:00+08:00', expired:true},
+  topHW:{label:'积分消耗 50% off 活动价（未写截止日）', active:true},
+  topH3:{label:'H3 积分消耗 40% off 活动价（未写截止日）', active:true}
+};
+
+/* ── 规格明细数据 ── */
+const SPECS = {
+  'h3-max-480': {
+    series:'h3', name:'H3 Max 480p', res:'480p', version:'Max',
+    official:{usd:0.050, label:'MiniMax 官方 API 输出价', src:SRC.minimax, date:D08},
+    access:{usd:0.050, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'型号待核（用户截图），按 H3 Max 480p 口径列示'},
+    groups:[
+      migooGroup([0.050000,0.040,0.045,0.035,0.039,0.030,0.034,0.025,0.025,0.019250], null,
+        {'basic(trial) 月付':0.050000, 'ultra 年付':0.019250}),
+      hfGroup(1.5, null, D09, '生成页 5s = 7.5 积分，即 1.5 积分/秒（2026-12-09 登录读取）；套餐取 pricing.md 美国美元价，月付取续费价。'),
+      oiiGroup(6, [0.12000,0.09200,0.07800,0.07260], [0.09600,0.08600,0.06983,0.05993], [0.09100,0.08550,0.05500,0.04128]),
+      creatifyGroup([0.13636,0.09821,0.06507,0.06500],[0.09091,0.06786,0.04521,0.04533],0.5),
+      refGroup('runway-api','Runway Dev API',['API 按量','口径不同·仅参考'],'开发者 API 按量价，无套餐档位；与套餐折算口径不同，不参与总览判定。',[['Dev API 按量',A,null,0.050]],SRC.runwayDev,D08),
+      refGroup('metaso','秘塔（H3，未标 Max）',['自部署开源权重','版本不可比'],'官方未标 Max，自部署开源权重；按次购买积分包、无月付/年付；标准通道 480p 6.82 积分/秒，超 15s 部分及优先通道 ×2；人民币按 6.6788 换算。',[
+        ['¥10.8 包',P,2,0.007,{note:'一次性充值 ¥10.8'}],['¥99 包',P,15,0.006,{note:'一次性充值 ¥99'}],['¥960 包',P,144,0.005,{note:'一次性充值 ¥960'}],['¥4399 包',P,659,0.004,{note:'一次性充值 ¥4399'}],['企业 LV8 ¥50万',P,74864,0.001,{note:'官网展示的大客户档'}]
+      ],SRC.metaso,D10)
+    ]
+  },
+  'h3-max-768': {
+    series:'h3', name:'H3 Max 768p', res:'768p', version:'Max',
+    official:{usd:0.080, label:'MiniMax 官方 API 输出价（768p 档）', src:SRC.minimax, date:D08, note:'工作簿另列 $0.060 参考值（Migoo 768p 实扣成本口径）'},
+    access:{usd:0.060, label:'Migoo 接入价（basic 月付）', src:SRC.sheet, date:D08, note:'取「20261102-划线价」1.1 tab 第 226 行实扣 cost'},
+    groups:[
+      migooGroup([0.060,0.048,0.054,0.042,0.046,0.036,0.041,0.030,0.030,0.023]),
+      hfGroup(2.5, null, D09, '生成页 5s = 12.5 积分，即 2.5 积分/秒（2026-12-09 登录读取）；套餐取 pricing.md 美国美元价，月付取续费价。'),
+      oiiGroup(9, [0.18000,0.13800,0.11700,0.10890], [0.14400,0.12900,0.10475,0.08990], [0.13650,0.12825,0.08250,0.06192]),
+      creatifyGroup([0.21818,0.15714,0.10411,0.10400],[0.14545,0.10857,0.07233,0.07253],0.8),
+      refGroup('runway-api','Runway Dev API',['API 按量','口径不同·仅参考'],'开发者 API 按量价，与套餐折算口径不同，不参与总览判定。',[['Dev API 按量',A,null,0.080]],SRC.runwayDev,D08),
+      refGroup('metaso','秘塔（H3，未标 Max）',['自部署开源权重','版本不可比'],'标准通道 768p 10.2 积分/秒，超 15s 部分及优先通道 ×2；版本不可比，仅参考。',[
+        ['¥10.8 包',P,2,0.010],['¥99 包',P,15,0.009],['¥960 包',P,144,0.007],['¥4399 包',P,659,0.005],['企业 LV8 ¥50万',P,74864,0.001]
+      ],SRC.metaso,D10)
+    ]
+  },
+  'h3-std-768': {
+    series:'h3', name:'H3 标准 768p', res:'768p', version:'标准',
+    official:{usd:0.080, label:'MiniMax 官方 API（H3 标准 768p）', src:SRC.minimax, date:D08},
+    access:{usd:null, label:'Migoo 接入价', src:SRC.sheet, date:D08, note:'Migoo H3 型号待核，未确认接入标准版；暂不参与判定'},
+    groups:[
+      {id:'migoo', name:'Migoo', role:'judge', tags:['待补'], note:'Migoo H3 型号待核（用户截图），未确认接入标准版，报价待补。', base:null, top:null, tiers:[]},
+      libtvGroup([0.092,0.091,0.088,0.086,0.083,0.083,0.083,0.081],[0.070,0.068,0.057,0.055,0.039,0.038,0.034,0.028],14,'H3 标准 768p 5s = 70 积分，即 14 积分/秒。'),
+      oiiGroup(8, [0.16000,0.12267,0.10400,0.09680], [0.12800,0.11467,0.09311,0.07991], [0.12133,0.11400,0.07333,0.05504], {note:' H3 标准模式。'}),
+      {id:'joggai', name:'JoggAI（H3 标准）', role:'judge', tags:['H3 标准'], note:'H3 标准 768p 60 积分/秒；首尾帧 Fast 模式另计（见模块二）。', base:'Starter 月付', top:'Creator 5 年付',
+        tiers:[['Starter 月付',M,29,0.14500],['Starter 年付',Y,24,0.12000],['Creator 1 月付',M,49,0.13364],['Creator 1 年付',Y,40.66,0.11089],['Creator 2 月付',M,74,0.13455],['Creator 2 年付',Y,60.66,0.11029],['Creator 3 月付',M,98,0.13364],['Creator 3 年付',Y,80.66,0.10999],['Creator 4 月付',M,146,0.13273],['Creator 4 年付',Y,120.66,0.10969],['Creator 5 月付',M,238,0.12982],['Creator 5 年付',Y,199,0.10855]].map(r=>{const t=T(r[0],r[1],r[2],r[3],{crs:60,src:SRC.jogg,date:D08}); if(r[1]===Y)t.annualTotal=+(r[2]*12).toFixed(2); return t;})},
+      runwayGroup([0.24000,0.15556,0.10000,0.10000],[0.19200,0.12444,0.08000,0.07971],10,'H3 标准 768p 10 积分/秒。'),
+      creatifyGroup([0.21818,0.15714,0.10411,0.10400],[0.14545,0.10857,0.07233,0.07253],0.8,'H3 标准与 Max 同价（0.8 积分/秒）。'),
+      topviewGroup([0.10800,0.05280,0.03000,0.03360],'H3 积分消耗为 40% off 活动口径；Business 3,000 积分/年预发按 250/月摊；Ultra 年价 $599.90；无限模式另计。', PROMO.topH3)
+    ]
+  },
+  'magi2-1080': {
+    series:'magi2', name:'MAGI-2 1080p', res:'1080p', version:'MAGI-2',
+    official:{usd:0.080, label:'Sand.ai 模型方官方 API 价', src:SRC.sandai, date:D08},
+    access:{usd:0.080, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'取 1.2 新积分 tab month·basic(trial) 实扣 cost'},
+    groups:[
+      migooGroup([0.080,0.064,0.072,0.056,0.062,0.048,0.054,0.040,0.040,0.031]),
+      hfGroup(2.5, [0.17593,0.17593,0.12292,0.06250,0.10750,0.03750,0.10417,0.03333,0.10417,0.03194], D08, '网页 MAGI-2 2.5 积分/秒（10s 25 分）；月付取续费价，首月活动价另列于模块二。'),
+      libtvGroup([0.079,0.078,0.075,0.074,0.071,0.071,0.071,0.070],[0.060,0.059,0.049,0.047,0.034,0.033,0.029,0.023791],12,'MAGI-2 1080p 5s = 60 积分，即 12 积分/秒。'),
+      oiiGroup(8, [0.16000,0.12267,0.10400,0.09680], [0.12800,0.11467,0.09311,0.07991], [0.12133,0.11400,0.07333,0.05504], {promo:PROMO.oiiMagi, note:' MAGI-2 限时 5 折已含在折算价内。'}),
+      {id:'vidmuse', name:'VidMuse（Sand.ai 自家）', role:'judge', tags:['模型方自家'], note:'MAGI-2 官方积分表 8 积分/秒，4 秒起；未含限时 $0.01/秒活动（12/7–1/2 每日 11–18 PT）与 MAGI-2 专属积分包（另列）。', base:'Pro 月付', top:'Studio 年付',
+        tiers:[['Pro 月付',M,39,0.07800],['Pro 年付',Y,33,0.06600],['Ultra 月付',M,99,0.06600],['Ultra 年付',Y,83,0.05533],['Studio 月付',M,159,0.06360],['Studio 年付',Y,133,0.05320],['专属积分包 3400',P,30,0.07059,{note:'$30 购 3400 积分，需有效订阅，不含订阅费'}],['专属积分包 7200',P,60,0.06667,{note:'$60 购 7200 积分'}],['专属积分包 12800',P,100,0.06250,{note:'$100 购 12800 积分'}],['专属积分包 28000',P,200,0.05714,{note:'$200 购 28000 积分'}]].map(r=>{const t=T(r[0],r[1],r[2],r[3],Object.assign({crs:8,src:SRC.vidmuse,date:D08},r[4]||{})); if(r[1]===Y)t.annualTotal=r[2]*12; if(r[1]===P)t.tags=['一次性·需订阅']; return t;})},
+      refGroup('api-magi','API 按量（参考）',['API 按量','口径不同·仅参考'],'模型方与第三方 API 按量价，无套餐档位，不参与总览判定。',[
+        ['Sand.ai 官方 API',A,null,0.080,{src:SRC.sandai}],['Higgsfield API（企业）',A,null,0.080,{src:SRC.hfBlogMagi,note:'网页订阅积分不通用'}],['EvoLink API',A,null,0.080,{src:SRC.evolink}],['Topview API',A,null,0.07040,{src:SRC.topviewMagi,note:'页面标示 12% off，音频开关同价'}]
+      ],SRC.sheet,D08)
+    ]
+  },
+  'hw-480': {
+    series:'happywan', name:'HappyWan 480p', res:'480p', version:'普通版',
+    official:{usd:0.050, label:'阿里 Model Studio 国际站（新加坡）官方 API 价', src:SRC.ali, date:D08, note:'百炼国内 ¥0.3/0.6/1.2 每秒'},
+    access:{usd:0.050, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08},
+    groups:[
+      migooGroup([0.050,0.040,0.045,0.035,0.039,0.030,0.034,0.025,0.025,0.019]),
+      hfGroup(null, [0.123,0.123,0.086,0.044,0.075,0.026,0.073,0.023,0.073,0.022], D08, '积分取官方博客 12-07 实测（16:9、开音频、无参考）；套餐为 pricing.md 美国美元价。'),
+      libtvGroup([0.059,0.058,0.056,0.055,0.053,0.053,0.053,0.052],[0.045,0.044,0.036,0.035,0.025,0.024,0.022,0.017843],9,'480p 5s = 45 积分，即 9 积分/秒；首页角标“限时14积分/秒”与生成框不一致，以生成框为准。'),
+      oiiGroup(5, [0.100,0.061,0.039,0.012], null, [0.076,0.057,0.028,0.00688], {promo:PROMO.oiiHW, note:' HappyWan 限时折扣已含在折算价内；APEX 年付按 15 个月 × 2 折摊。'}),
+      topviewGroup([0.108,0.053,0.030,0.034],'积分消耗为 50% off 活动价；API 输入视频另计。', PROMO.topHW),
+      refGroup('runway-hw','Runway（站内订阅）',['仅披露 1080p'],'站内只披露 1080p（20 积分/秒），480p 报价未披露。',[],SRC.runwayPricing,D08),
+      refGroup('api-hw','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价，不参与总览判定。',[
+        ['阿里官方 Model Studio',A,null,0.050,{src:SRC.ali}],['Runway Dev API',A,null,0.050,{src:SRC.runwayDev}],['EvoLink API',A,null,0.048,{src:SRC.evolink}]
+      ],SRC.sheet,D08)
+    ]
+  },
+  'hw-720': {
+    series:'happywan', name:'HappyWan 720p', res:'720p', version:'普通版',
+    official:{usd:0.100, label:'阿里 Model Studio 国际站（新加坡）官方 API 价', src:SRC.ali, date:D08, note:'百炼国内 ¥0.3/0.6/1.2 每秒'},
+    access:{usd:0.100, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08},
+    groups:[
+      migooGroup([0.100,0.080,0.090,0.070,0.077,0.060,0.068,0.050,0.050,0.039]),
+      hfGroup(null, [0.246,0.246,0.172,0.088,0.151,0.053,0.146,0.047,0.146,0.045], D08, '积分取官方博客 12-07 实测（16:9、开音频、无参考）；套餐为 pricing.md 美国美元价。'),
+      libtvGroup([0.119,0.117,0.113,0.111,0.107,0.107,0.106,0.105],[0.090,0.088,0.073,0.070,0.051,0.049,0.044,0.035687],18,'720p 5s = 90 积分，即 18 积分/秒。'),
+      oiiGroup(10, [0.200,0.123,0.078,0.024], null, [0.152,0.114,0.055,0.01376], {promo:PROMO.oiiHW, note:' HappyWan 限时折扣已含在折算价内。'}),
+      topviewGroup([0.144,0.070,0.040,0.045],'积分消耗为 50% off 活动价；API 输入视频另计。', PROMO.topHW),
+      refGroup('runway-hw','Runway（站内订阅）',['仅披露 1080p'],'站内只披露 1080p，720p 报价未披露。',[],SRC.runwayPricing,D08),
+      refGroup('api-hw','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价，不参与总览判定。',[
+        ['阿里官方 Model Studio',A,null,0.100,{src:SRC.ali}],['Runway Dev API',A,null,0.100,{src:SRC.runwayDev}],['EvoLink API',A,null,0.095,{src:SRC.evolink}]
+      ],SRC.sheet,D08)
+    ]
+  },
+  'hw-1080': {
+    series:'happywan', name:'HappyWan 1080p', res:'1080p', version:'普通版',
+    official:{usd:0.200, label:'阿里 Model Studio 国际站（新加坡）官方 API 价', src:SRC.ali, date:D08, note:'百炼国内 ¥0.3/0.6/1.2 每秒'},
+    access:{usd:0.200, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08},
+    groups:[
+      migooGroup([0.200,0.160,0.180,0.140,0.155,0.121,0.135,0.101,0.101,0.077]),
+      hfGroup(null, [0.475,0.475,0.332,0.169,0.290,0.101,0.281,0.090,0.281,0.086], D08, '积分取官方博客 12-07 实测（16:9、开音频、无参考）；套餐为 pricing.md 美国美元价。'),
+      libtvGroup([0.237,0.233,0.225,0.221,0.213,0.213,0.212,0.209],[0.179,0.176,0.146,0.141,0.101,0.098,0.088,0.071373],36,'1080p 5s = 180 积分，即 36 积分/秒。'),
+      oiiGroup(20, [0.400,0.245,0.156,0.048], null, [0.303,0.228,0.110,0.02752], {promo:PROMO.oiiHW, note:' HappyWan 限时折扣已含在折算价内。'}),
+      topviewGroup([0.360,0.176,0.100,0.112],'积分消耗为 50% off 活动价；API 输入视频另计。', PROMO.topHW),
+      runwayGroup([0.480,0.311,0.200,0.200],[0.384,0.249,0.160,0.15943],20,'站内 1080p 100 积分/5s，即 20 积分/秒。'),
+      refGroup('api-hw','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价，不参与总览判定。',[
+        ['阿里官方 Model Studio',A,null,0.200,{src:SRC.ali}],['Runway Dev API',A,null,0.200,{src:SRC.runwayDev}],['EvoLink API',A,null,0.190,{src:SRC.evolink}]
+      ],SRC.sheet,D08)
+    ]
+  },
+  'hwp-480': {
+    series:'happywan', name:'HappyWan Prime 480p', res:'480p', version:'Prime',
+    official:{usd:0.068, label:'阿里 Model Studio 国际站（新加坡）官方 API 价（Prime）', src:SRC.ali, date:D08, note:'百炼国内 ¥0.45/0.9/1.8 每秒'},
+    access:{usd:0.068, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'其余档位按 H3 / MAGI-2 同一套折扣比例推算'},
+    groups:[
+      migooGroup([0.068,0.054,0.061,0.048,0.053,0.041,0.046,0.034,0.034,0.026], '接入价与 basic(trial) 月付按官方价，其余档位按 H3 / MAGI-2 同一套折扣比例。'),
+      {id:'higgsfield', name:'Higgsfield', role:'judge', tags:['未披露'], note:'官方博客只披露 720p / 1080p，480p 报价未披露。', base:null, top:null, tiers:[]},
+      libtvGroup([0.099,0.097,0.094,0.092,0.089,0.089,0.088,0.087],[0.075,0.073,0.061,0.059,0.042,0.041,0.037,0.029739],15,'Prime 480p 5s = 75 积分，即 15 积分/秒。'),
+      oiiGroup(8, [0.144,0.110,0.094,0.087], null, [0.109,0.103,0.066,0.050], {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折（至 12-11 11:59 北京时间）已到期且未复核，不参与当前最低价。'}),
+      topviewGroup([0.162,0.079,0.045,0.050],'Prime 积分为 1.8/3.6/7.2 每 4s；只披露年付。', null),
+      refGroup('runway-hwp','Runway（站内订阅）',['未披露'],'站内 Prime 积分价未披露。',[],SRC.runwayPricing,D08),
+      refGroup('api-hwp','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价（Prime），不参与总览判定。',[
+        ['阿里官方 Model Studio（Prime）',A,null,0.068,{src:SRC.ali}],['Runway Dev API（Prime）',A,null,0.068,{src:SRC.runwayDev}],['EvoLink API（Prime）',A,null,0.068,{src:SRC.evolink}]
+      ],SRC.sheet,D08)
+    ]
+  },
+  'hwp-720': {
+    series:'happywan', name:'HappyWan Prime 720p', res:'720p', version:'Prime',
+    official:{usd:0.140, label:'阿里 Model Studio 国际站（新加坡）官方 API 价（Prime）', src:SRC.ali, date:D08, note:'百炼国内 ¥0.45/0.9/1.8 每秒'},
+    access:{usd:0.140, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'其余档位按 H3 / MAGI-2 同一套折扣比例推算'},
+    groups:[
+      migooGroup([0.140,0.112,0.126,0.098,0.108,0.084,0.095,0.071,0.071,0.054], '接入价与 basic(trial) 月付按官方价，其余档位按 H3 / MAGI-2 同一套折扣比例。'),
+      hfGroup(null, [0.334,0.334,0.234,0.119,0.204,0.071,0.198,0.063,0.198,0.061], D08, '官方博客 12-07 实测：5s 720p 23.75 积分（4.75 积分/秒）；套餐为 pricing.md 美国美元价。'),
+      libtvGroup([0.198,0.194,0.188,0.184,0.178,0.178,0.177,0.174],[0.149,0.146,0.122,0.117,0.084,0.082,0.073,0.059478],30,'Prime 720p 5s = 150 积分，即 30 积分/秒。'),
+      oiiGroup(15, [0.270,0.207,0.176,0.163], null, [0.205,0.192,0.124,0.093], {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折已到期且未复核，不参与当前最低价。'}),
+      topviewGroup([0.324,0.158,0.090,0.101],'Prime 积分为 1.8/3.6/7.2 每 4s；只披露年付。', null),
+      refGroup('runway-hwp','Runway（站内订阅）',['未披露'],'站内 Prime 积分价未披露。',[],SRC.runwayPricing,D08),
+      refGroup('api-hwp','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价（Prime），不参与总览判定。',[
+        ['阿里官方 Model Studio（Prime）',A,null,0.140,{src:SRC.ali}],['Runway Dev API（Prime）',A,null,0.140,{src:SRC.runwayDev}],['EvoLink API（Prime）',A,null,0.140,{src:SRC.evolink}]
+      ],SRC.sheet,D08)
+    ]
+  },
+  'hwp-1080': {
+    series:'happywan', name:'HappyWan Prime 1080p', res:'1080p', version:'Prime',
+    official:{usd:0.280, label:'阿里 Model Studio 国际站（新加坡）官方 API 价（Prime）', src:SRC.ali, date:D08, note:'百炼国内 ¥0.45/0.9/1.8 每秒'},
+    access:{usd:0.280, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'其余档位按 H3 / MAGI-2 同一套折扣比例推算'},
+    groups:[
+      migooGroup([0.280,0.224,0.252,0.196,0.217,0.169,0.190,0.141,0.141,0.108], '接入价与 basic(trial) 月付按官方价，其余档位按 H3 / MAGI-2 同一套折扣比例。'),
+      hfGroup(null, [0.651,0.651,0.455,0.231,0.398,0.139,0.385,0.123,0.385,0.118], D08, '官方博客 12-07 实测：5s 1080p 46.25 积分（9.25 积分/秒）；套餐为 pricing.md 美国美元价。'),
+      libtvGroup([0.395,0.389,0.375,0.369,0.356,0.356,0.354,0.349],[0.299,0.293,0.243,0.234,0.169,0.163,0.147,0.118957],60,'Prime 1080p 5s = 300 积分，即 60 积分/秒。'),
+      oiiGroup(30, [0.540,0.414,0.351,0.327], null, [0.410,0.385,0.248,0.186], {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折已到期且未复核，不参与当前最低价。'}),
+      topviewGroup([0.648,0.317,0.180,0.202],'Prime 积分为 1.8/3.6/7.2 每 4s；只披露年付。', null),
+      refGroup('runway-hwp','Runway（站内订阅）',['未披露'],'站内 Prime 积分价未披露。',[],SRC.runwayPricing,D08),
+      refGroup('api-hwp','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价（Prime），不参与总览判定。',[
+        ['阿里官方 Model Studio（Prime）',A,null,0.280,{src:SRC.ali}],['Runway Dev API（Prime）',A,null,0.280,{src:SRC.runwayDev}],['EvoLink API（Prime）',A,null,0.280,{src:SRC.evolink}]
+      ],SRC.sheet,D08)
+    ]
+  }
+};
+/* Seedance：Migoo 已接入，竞品报价待补 */
+const SEEDANCE = [
+  {id:'seedance-25', name:'Seedance 2.5', access:{'480p':0.100,'720p':0.230,'1080p':0.570}},
+  {id:'seedance-20', name:'Seedance 2.0', access:{'480p':0.070,'720p':0.150,'1080p':0.370}},
+  {id:'seedance-25-flash', name:'Seedance 2.5 Flash', access:{'480p':0.070,'720p':0.150}},
+  {id:'seedance-20-fast', name:'Seedance 2.0 Fast', access:{'480p':0.020,'720p':0.041}},
+  {id:'seedance-20-mini', name:'Seedance 2.0 Mini', access:{'480p':0.010,'720p':0.019}}
+];
+SEEDANCE.forEach(s=>{
+  SPECS[s.id] = {series:'seedance', name:s.name, res:Object.keys(s.access).join(' / '), version:'Seedance',
+    official:{usd:null, label:'模型方官方 API 价', src:SRC.sheet, date:D08, note:'待补'},
+    access:{usd:null, label:'Migoo 接入价（按分辨率）', src:SRC.sheet, date:D09, note:Object.entries(s.access).map(([k,v])=>k+' $'+v.toFixed(3)+'/秒').join(' · ')},
+    seedance:s.access, groups:[]};
+});
+const SERIES = [
+  {id:'h3', name:'H3', vendor:'MiniMax', specs:['h3-max-480','h3-max-768','h3-std-768']},
+  {id:'magi2', name:'MAGI-2', vendor:'Sand.ai', specs:['magi2-1080']},
+  {id:'happywan', name:'HappyWan', vendor:'阿里 · 普通版 / Prime', specs:['hw-480','hw-720','hw-1080','hwp-480','hwp-720','hwp-1080']},
+  {id:'seedance', name:'Seedance', vendor:'字节 · 竞品报价待补', specs:SEEDANCE.map(s=>s.id)}
+];
+
+/* ════════════ 模块二：平台查询数据 ════════════ */
+const PLATFORMS = {
+  higgsfield:{
+    name:'Higgsfield', site:'https://higgsfield.ai', region:'美国区美元价',
+    meta:'快照 2026-12-11（人工核实）· pricing.md 2026-12-14 读取',
+    plans:[
+      {name:'Free', m:'$0', y:'—', credits:'0 / 周期', refill:'—', expiry:'—', roll:'—', note:'仅部分模型可用'},
+      {name:'Starter', m:'$19', y:'$228 / 年（月均 $19）', credits:'270 / 周期', refill:'自动充值 $1 = 18 分；一次性积分包价格以结账页为准', expiry:'订阅积分每周期末过期', roll:'不结转', src:SRC.userSnap, date:D11},
+      {name:'Plus', m:'$59（首月 $47）', y:'$420 / 年（12-11 快照）', credits:'1,200 / 周期', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', note:'⚠ pricing.md 2026-12-14 读取为 $360/年（月均 $30），与 12-11 快照不一致，待复核；模块一暂按工作簿 $30/月口径', src:SRC.userSnap, date:D11},
+      {name:'Ultra 3000', m:'$129（首月 $79）', y:'$540 / 年（月均 $45）', credits:'3,000 / 周期', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', src:SRC.hfPricing, date:D14},
+      {name:'Ultra 6000', m:'$250（首月 $150）', y:'$960 / 年（月均 $80）', credits:'6,000 / 周期', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', src:SRC.hfPricing, date:D14},
+      {name:'Ultra 9000', m:'$375（首月 $225）', y:'$1,380 / 年（月均 $115）', credits:'9,000 / 周期', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', src:SRC.hfPricing, date:D14},
+      {name:'Team（每席，2–9 席）', m:'$55 / 席（标价 $79）', y:'$539.98 / 席 / 年（月均 $45）', credits:'1,000 / 席 / 周期', refill:'Team 页手动充值 / 自动充值', expiry:'每周期末过期', roll:'不结转', src:SRC.hfPricing, date:D14},
+      {name:'Scale（每席，5–15 席）', m:'$119.99 / 席（标价 $215）', y:'$960.02 / 席 / 年（月均 $80）', credits:'2,500 / 席 / 周期', refill:'同上', expiry:'每周期末过期', roll:'首月未用完积分可结转至次月（Scale 奖励积分）', src:SRC.hfPricing, date:D14}
+    ],
+    planNote:'年付积分每 30 天刷新一次；月付按购买日每月同日刷新。自动充值 $1 = 18 分（帮助页）；一次性积分包价格以结账页为准，两者分别展示。',
+    free:[
+      {t:'Happy Wan 免费生成', d:'1080p 及以下、≤45s：月付套餐 2 次 / 年付套餐 4 次', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14},
+      {t:'Nano Banana 3 免费生成', d:'2K 及以下 5 次（各付费套餐）', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14},
+      {t:'Higgsfield Genjutsu', d:'720p：月付 1 次 / 年付 3 次', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14},
+      {t:'Musical Cards', d:'≤30s 2 次；购买截止 12-31', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14},
+      {t:'Soul 2.0 & Cinema', d:'Starter 300 次 / Plus 月付 3,000 次 / Plus 年付及 Ultra 月付 5,000 次 / Ultra 年付 10,000 次', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14},
+      {t:'365 天 Unlimited（订阅有效期内）', d:'Seedream 5.0 Lite 全套餐；Flux.2 Pro（Starter 1K / Plus 及以上 2K）；Nano Banana、Kling Image 4.0（2K）、Seedream 4.5 限 Plus 及以上', channel:'仅 higgsfield.ai 站内，MCP/CLI/Canvas/Supercomputer 不可用', src:SRC.hfPricing, date:D14},
+      {t:'Nano Banana 3 限时 Unlimited', d:'Plus 年付 / Ultra：2K 7 天无限（Plus 月付仅年付可享）；Seedream 5.0 Pro / GPT Image 2.6 2K 7 天无限（Plus 及以上）', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14},
+      {t:'Team / Scale 限时 Unlimited', d:'Team：Seedance 2.0 720p ≤15s，月付 7 天 / 年付 14 天；Scale：Seedance 2.5 720p ≤25s，月付 7 天 / 年付 30 天；Scale 年付另有 Kling 3.0 7 天无限', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14}
+    ],
+    rules:[
+      {model:'MAGI-2', type:'视频', res:'1080p', dur:'10s / 15s / 30s', cond:'—', cost:'25 分 / 37.5 分 / 75 分（2.5 积分/秒）', src:SRC.hfBlogMagi, date:D11},
+      {model:'Nano Banana 3', type:'图片', res:'1K / 2K / 4K / 8K', dur:'每张', cond:'Thinking Medium · PNG · 3:4', cost:'1.25 / 1.75 / 3.5 / 11 分每张', src:SRC.hfBlogNb, date:D11},
+      {model:'H3 Max', type:'视频', res:'480p', dur:'按秒', cond:'生成页读数', cost:'1.5 积分/秒（5s = 7.5 分）', src:SRC.hfGen, date:D09},
+      {model:'H3 Max', type:'视频', res:'768p', dur:'按秒', cond:'生成页读数', cost:'2.5 积分/秒（5s = 12.5 分）', src:SRC.hfGen, date:D09},
+      {model:'HappyWan Prime', type:'视频', res:'720p / 1080p', dur:'5s', cond:'博客 12-07 实测', cost:'23.75 分 / 46.25 分每 5s', src:SRC.sheet, date:D08},
+      {model:'HappyWan（普通版）', type:'视频', res:'480p / 720p / 1080p', dur:'—', cond:'博客 12-07 实测（16:9、开音频、无参考）', cost:'具体扣分数值待补（折算价见模块一）', src:SRC.sheet, date:D08},
+      {model:'Seedance 2.0 Fast / 2.0 Mini', type:'视频', res:'—', dur:'—', cond:'Starter 及以上可用', cost:'扣分待补', src:SRC.hfPricing, date:D14},
+      {model:'其他模型', type:'—', res:'—', dur:'—', cond:'官网提示以生成按钮报价为准', cost:'以生成按钮报价为准', src:SRC.hfPricing, date:D14}
+    ]
+  },
+  oiioii:{
+    name:'OiiOii', site:'https://www.oiioii.ai', region:'美元版',
+    meta:'核价 2026-12-08 · 仅即发积分口径',
+    plans:[
+      {name:'BASE', m:'$20', y:'月均 $15.17（年总额未披露）', credits:'即发 1,000 / 周期（含签到 1,310）', refill:'待补', expiry:'待补', roll:'待补', src:SRC.oiioii, date:D08},
+      {name:'STAR', m:'$46', y:'月均 $42.75', credits:'即发 3,000 / 周期（含签到 3,930）', refill:'待补', expiry:'待补', roll:'待补', src:SRC.oiioii, date:D08},
+      {name:'PRO', m:'$156', y:'月均 $110', credits:'即发 12,000 / 周期（含签到 13,550）', refill:'待补', expiry:'待补', roll:'待补', src:SRC.oiioii, date:D08},
+      {name:'APEX', m:'$363', y:'月均 $258（买 1 年得 15 个月）', credits:'即发 30,000 / 周期（含签到 31,860）', refill:'待补', expiry:'待补', roll:'待补', note:'季付折算：BASE $16 / STAR $43 / PRO $139.67 / APEX $299.67 每月', src:SRC.oiioii, date:D08}
+    ],
+    planNote:'模块一折算价仅按即发积分（不含签到赠送）；签到赠送 = 含签到月积分 − 即发积分（BASE 310 / STAR 930 / PRO 1,550 / APEX 1,860）。',
+    free:[
+      {t:'每日签到赠送积分', d:'BASE 310 / STAR 930 / PRO 1,550 / APEX 1,860 每月（含签到口径与即发口径之差）', channel:'站内签到', src:SRC.oiioii, date:D08},
+      {t:'HappyWan 限时折扣', d:'STAR 8 折 / PRO 6 折 / APEX 2 折（BASE 无折扣），官网未写截止日', channel:'会员限时', src:SRC.oiioii, date:D08},
+      {t:'MAGI-2 限时 5 折', d:'全档 5 折，官网未写截止日', channel:'会员限时', src:SRC.oiioii, date:D08},
+      {t:'Prime 全档限时 9 折（已到期）', d:'至 2026-12-11 11:59 北京时间；到期后未经复核，不参与当前最低价', channel:'会员限时', src:SRC.oiioii, date:D08}
+    ],
+    rules:[
+      {model:'H3 Max', type:'视频', res:'480p / 768p', dur:'按秒', cond:'会员价', cost:'6 积分/秒（480p）· 9 积分/秒（768p）', src:SRC.oiioii, date:D08},
+      {model:'H3 Max Turbo', type:'视频', res:'480p / 768p', dur:'按秒', cond:'会员价', cost:'3 积分/秒（480p）· 5 积分/秒（768p）', src:SRC.oiioii, date:D08},
+      {model:'H3 标准', type:'视频', res:'768p', dur:'按秒', cond:'会员价', cost:'8 积分/秒', src:SRC.oiioii, date:D08},
+      {model:'MAGI-2', type:'视频', res:'1080p', dur:'按秒', cond:'限时 5 折已含', cost:'8 积分/秒（折后口径）', src:SRC.oiioii, date:D08},
+      {model:'HappyWan / Prime', type:'视频', res:'480p–1080p', dur:'按秒', cond:'限时折扣见上', cost:'扣分数值待补（折算价见模块一）', src:SRC.sheet, date:D08}
+    ]
+  },
+  creatify:{
+    name:'Creatify', site:'https://creatify.ai', region:'美元价',
+    meta:'核价 2026-12-08 · 博客 + 价格页',
+    plans:[
+      {name:'Standard', m:'$15', y:'月均 $10（年付 $120）', credits:'55 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.creatifyPricing, date:D08},
+      {name:'Pro', m:'$55', y:'月均 $38（年付 $456）', credits:'280 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.creatifyPricing, date:D08},
+      {name:'Ultra', m:'$95', y:'月均 $66（年付 $792）', credits:'730 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.creatifyPricing, date:D08},
+      {name:'Business', m:'$195', y:'月均 $136（年付 $1,632）', credits:'1,500 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.creatifyPricing, date:D08}
+    ],
+    planNote:'官网确认 Standard 及以上可用 H3；按标称积分/秒测算，短片有整次扣分取整。',
+    free:[{t:'免费试用 / 限时免分', d:'待补', channel:'—', src:SRC.creatifyPricing, date:D08}],
+    rules:[
+      {model:'H3 Max / H3 标准', type:'视频', res:'480p', dur:'按秒', cond:'Standard 及以上', cost:'0.5 积分/秒', src:SRC.creatify, date:D08},
+      {model:'H3 Max / H3 标准', type:'视频', res:'768p', dur:'按秒', cond:'Standard 及以上', cost:'0.8 积分/秒', src:SRC.creatify, date:D08},
+      {model:'H3 标准', type:'视频', res:'2K/1440p', dur:'按秒', cond:'Standard 及以上', cost:'1.3 积分/秒', src:SRC.creatify, date:D08}
+    ]
+  },
+  libtv:{
+    name:'LibTV', site:'https://www.liblib.tv', region:'人民币价 · 按 6.6788 折算美元',
+    meta:'登录官网生成框读数 2026-12-09',
+    plans:[
+      {name:'标准版', m:'≈$10', y:'月均 ≈$7', credits:'待补', refill:'待补', expiry:'待补', roll:'待补', src:SRC.libtv, date:D09},
+      {name:'进阶版', m:'≈$30', y:'月均 ≈$22', credits:'待补', refill:'待补', expiry:'待补', roll:'待补', src:SRC.libtv, date:D09},
+      {name:'高级版-11700积分', m:'≈$73', y:'月均 ≈$47', credits:'11,700 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.libtv, date:D09},
+      {name:'高级版-16300积分', m:'≈$100', y:'月均 ≈$64', credits:'16,300 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.libtv, date:D09},
+      {name:'豪华版', m:'≈$194', y:'月均 ≈$92', credits:'待补', refill:'待补', expiry:'待补', roll:'待补', src:SRC.libtv, date:D09},
+      {name:'至尊版-50500积分', m:'≈$299', y:'月均 ≈$137', credits:'50,500 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.libtv, date:D09},
+      {name:'至尊版-66000积分', m:'≈$389', y:'月均 ≈$175（年卡实发 13 个月）', credits:'66,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.libtv, date:D09},
+      {name:'至尊版-92000积分', m:'≈$534', y:'月均 ≈$228（年卡实发 15 个月）', credits:'92,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.libtv, date:D09}
+    ],
+    planNote:'套餐价为人民币，按实时汇率 6.6788（GOOGLEFINANCE）换算；至尊 66000/92000 年卡实发 13/15 个月积分，单价按实发月数摊。',
+    free:[
+      {t:'首页角标“限时14积分/秒”', d:'与生成框读数不一致，以生成框为准（HappyWan 480p 实为 9 积分/秒）', channel:'站内', src:SRC.libtv, date:D09},
+      {t:'历史活动（非现价）', d:'MAGI-2 年卡最低 ¥0.05/秒、月卡 ¥0.24/秒；2026-12-08 原活动页已不显示，现价未核实', channel:'历史活动页', src:SRC.libtvAct, date:D08}
+    ],
+    rules:[
+      {model:'H3 标准', type:'视频', res:'768p', dur:'5s', cond:'生成框读数', cost:'70 分 / 5s（14 积分/秒）', src:SRC.libtv, date:D09},
+      {model:'MAGI-2', type:'视频', res:'1080p', dur:'5s', cond:'生成框读数', cost:'60 分 / 5s（12 积分/秒）', src:SRC.libtv, date:D09},
+      {model:'HappyWan', type:'视频', res:'480p / 720p / 1080p', dur:'5s', cond:'生成框读数', cost:'45 / 90 / 180 分每 5s（9 / 18 / 36 积分/秒）', src:SRC.libtv, date:D09},
+      {model:'HappyWan Prime', type:'视频', res:'480p / 720p / 1080p', dur:'5s', cond:'生成框读数', cost:'75 / 150 / 300 分每 5s（15 / 30 / 60 积分/秒）', src:SRC.libtv, date:D09}
+    ]
+  },
+  joggai:{
+    name:'JoggAI', site:'https://www.jogg.ai', region:'美元价',
+    meta:'核价 2026-12-08 · 积分说明页',
+    plans:[
+      {name:'Starter', m:'$29', y:'月均 $24', credits:'12,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.jogg, date:D08},
+      {name:'Creator 1', m:'$49', y:'月均 $40.66', credits:'22,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.jogg, date:D08},
+      {name:'Creator 2', m:'$74', y:'月均 $60.66', credits:'33,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.jogg, date:D08},
+      {name:'Creator 3', m:'$98', y:'月均 $80.66', credits:'44,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.jogg, date:D08},
+      {name:'Creator 4', m:'$146', y:'月均 $120.66', credits:'66,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.jogg, date:D08},
+      {name:'Creator 5', m:'$238', y:'月均 $199', credits:'110,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.jogg, date:D08}
+    ],
+    planNote:'H3 标准与 H3 Fast（首尾帧）扣分不同，见下表。',
+    free:[{t:'免费次数 / 限时免分', d:'待补', channel:'—', src:SRC.jogg, date:D08}],
+    rules:[
+      {model:'H3 标准', type:'视频', res:'768p', dur:'按秒', cond:'—', cost:'60 积分/秒', src:SRC.jogg, date:D08},
+      {model:'H3 Fast（首尾帧）', type:'视频', res:'480p', dur:'按秒', cond:'首尾帧模式', cost:'4 积分/秒', src:SRC.jogg, date:D08},
+      {model:'H3 Fast（首尾帧）', type:'视频', res:'768p', dur:'按秒', cond:'首尾帧模式', cost:'8 积分/秒', src:SRC.jogg, date:D08}
+    ]
+  },
+  runway:{
+    name:'Runway', site:'https://runwayml.com', region:'美元价 · 站内订阅 + Dev API',
+    meta:'核价 2026-12-08',
+    plans:[
+      {name:'Standard（站内）', m:'$15', y:'月均 $12', credits:'625 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.runwayPricing, date:D08},
+      {name:'Pro（站内）', m:'$35', y:'月均 $28', credits:'2,250 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.runwayPricing, date:D08},
+      {name:'Max（站内）', m:'$95', y:'月均 $76', credits:'9,500 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.runwayPricing, date:D08},
+      {name:'Team（站内，每席≥2席）', m:'$69 / 席', y:'月均 $55 / 席', credits:'6,900 / 席 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.runwayPricing, date:D08},
+      {name:'Dev API', m:'按量', y:'—', credits:'无套餐积分', refill:'按秒计费', expiry:'—', roll:'—', note:'与站内订阅分开计价', src:SRC.runwayDev, date:D08}
+    ],
+    planNote:'站内仅输出基础价，参考图/视频另扣积分；按月积分全额用完测算。',
+    free:[{t:'免费次数 / 限时免分', d:'待补', channel:'—', src:SRC.runwayPricing, date:D08}],
+    rules:[
+      {model:'H3 标准', type:'视频', res:'768p', dur:'按秒', cond:'站内订阅', cost:'10 积分/秒', src:SRC.runwayHelp, date:D08},
+      {model:'H3 标准', type:'视频', res:'2K/1440p', dur:'按秒', cond:'站内订阅', cost:'15 积分/秒', src:SRC.runwayHelp, date:D08},
+      {model:'H3 Max', type:'视频', res:'480p / 768p', dur:'按秒', cond:'Dev API', cost:'$0.05 / $0.08 每秒', src:SRC.runwayDev, date:D08},
+      {model:'H3 Lite', type:'视频', res:'480p / 768p', dur:'按秒', cond:'Dev API', cost:'$0.03 / $0.04 每秒', src:SRC.runwayDev, date:D08},
+      {model:'H3 Highspeed', type:'视频', res:'480p / 768p', dur:'按秒', cond:'Dev API', cost:'$0.04 / $0.06 每秒', src:SRC.runwayDev, date:D08},
+      {model:'HappyWan', type:'视频', res:'1080p', dur:'5s', cond:'站内订阅（仅披露 1080p）', cost:'100 分 / 5s（20 积分/秒）', src:SRC.sheet, date:D08},
+      {model:'HappyWan', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'Dev API', cost:'$0.05 / $0.10 / $0.20 每秒', src:SRC.runwayDev, date:D08},
+      {model:'HappyWan Prime', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'Dev API', cost:'$0.068 / $0.14 / $0.28 每秒', src:SRC.runwayDev, date:D08}
+    ]
+  },
+  topview:{
+    name:'Topview', site:'https://www.topview.ai', region:'美元价 · 仅披露年付',
+    meta:'核价 2026-12-08',
+    plans:[
+      {name:'Plus', m:'仅年付', y:'月均 $36', credits:'100 / 月', refill:'待补', expiry:'待补', roll:'待补', src:SRC.topview, date:D08},
+      {name:'Business', m:'仅年付', y:'月均 $44', credits:'3,000 / 年预发（按 250/月摊）', refill:'待补', expiry:'待补', roll:'待补', src:SRC.topview, date:D08},
+      {name:'Ultra', m:'仅年付', y:'月均 $49.99（年价 $599.90）', credits:'500 / 月', refill:'待补', expiry:'待补', roll:'待补', note:'无限模式另计，此处仅积分模式', src:SRC.topview, date:D08},
+      {name:'Team（每席≥2席）', m:'仅年付', y:'月均 $56 / 席', credits:'500 / 席 / 月', refill:'待补', expiry:'待补', roll:'待补', src:SRC.topview, date:D08},
+      {name:'Models API Business', m:'按量', y:'—', credits:'无套餐积分', refill:'$0.176 / 积分', expiry:'—', roll:'—', src:SRC.topviewApi, date:D08}
+    ],
+    planNote:'只披露年付积分；HappyWan 积分消耗为 50% off 活动价，H3 为 40% off 活动口径；无限模式另计。',
+    free:[
+      {t:'HappyWan 50% off', d:'积分消耗 5 折活动价（未写截止日）', channel:'限时活动', src:SRC.topview, date:D08},
+      {t:'H3 40% off', d:'H3 积分消耗 4 折活动口径（未写截止日）', channel:'限时活动', src:SRC.topview, date:D08}
+    ],
+    rules:[
+      {model:'HappyWan', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'50% off 活动价', cost:'折算 $0.108–0.360 / 秒（Plus 年付口径，见模块一）', src:SRC.topview, date:D08},
+      {model:'HappyWan Prime', type:'视频', res:'480p / 720p / 1080p', dur:'4s', cond:'—', cost:'1.8 / 3.6 / 7.2 分每 4s', src:SRC.sheet, date:D08},
+      {model:'H3 标准', type:'视频', res:'768p / 2K', dur:'按秒', cond:'40% off 活动口径', cost:'0.3 / 0.6 积分/秒', src:SRC.topview, date:D08},
+      {model:'minimax-h3（版本待核）', type:'视频', res:'480p', dur:'按秒', cond:'Models API Business；与 MiniMax 标准 H3 公开规格不一致', cost:'$0.0264 / 秒', src:SRC.topviewApi, date:D08},
+      {model:'MAGI-2', type:'视频', res:'1080p', dur:'按秒', cond:'API Text to Video；页面标示 12% off，音频开关同价', cost:'$0.0704 / 秒', src:SRC.topviewMagi, date:D08}
+    ]
+  },
+  vidmuse:{
+    name:'VidMuse', site:'https://vidmuse.ai', region:'美元价 · Sand.ai 自家',
+    meta:'核价 2026-12-08',
+    plans:[
+      {name:'Pro', m:'$39', y:'月均 $33', credits:'4,000 / 周期', refill:'MAGI-2 专属积分包（需有效订阅）', expiry:'待补', roll:'待补', src:SRC.vidmuse, date:D08},
+      {name:'Ultra', m:'$99', y:'月均 $83', credits:'12,000 / 周期', refill:'同上', expiry:'待补', roll:'待补', src:SRC.vidmuse, date:D08},
+      {name:'Studio', m:'$159', y:'月均 $133', credits:'20,000 / 周期', refill:'同上', expiry:'待补', roll:'待补', src:SRC.vidmuse, date:D08}
+    ],
+    planNote:'MAGI-2 专属积分包：$30/3,400 分、$60/7,200 分、$100/12,800 分、$200/28,000 分（不含订阅费）。',
+    free:[
+      {t:'$0.01/秒 限时活动（未计入折算）', d:'12/7–1/2 每日 11–18 PT（太平洋时间）；模块一折算价未含此活动', channel:'限时活动', src:SRC.vidmuse, date:D08},
+      {t:'其他免费次数', d:'待补', channel:'—', src:SRC.vidmuse, date:D08}
+    ],
+    rules:[
+      {model:'MAGI-2', type:'视频', res:'1080p', dur:'4 秒起', cond:'官方积分表', cost:'8 积分/秒', src:SRC.vidmuse, date:D08},
+      {model:'MAGI-2', type:'视频', res:'540p / 720p', dur:'—', cond:'模型页面有选项，官方积分表仅列 1080p', cost:'费率待补，暂不换算', src:SRC.vidmuse, date:D08},
+      {model:'H3（型号未明）', type:'视频', res:'待核', dur:'—', cond:'官网模型入口显示 H3', cost:'专属分辨率、积分/秒及报价待核', src:SRC.vidmuse, date:D08}
+    ]
+  },
+  metaso:{
+    name:'秘塔（Metaso）', site:'https://metaso.cn', region:'人民币价 · 按 6.6788 折算美元',
+    meta:'API 读数 2026-12-10 · 自部署开源权重',
+    plans:[
+      {name:'¥10.8 积分包', m:'一次性 ≈$2', y:'—', credits:'按包发放', refill:'按次购买积分包，无月付/年付', expiry:'待补', roll:'待补', src:SRC.metaso, date:D10},
+      {name:'¥99 积分包', m:'一次性 ≈$15', y:'—', credits:'按包发放', refill:'同上', expiry:'待补', roll:'待补', src:SRC.metaso, date:D10},
+      {name:'¥960 积分包', m:'一次性 ≈$144', y:'—', credits:'按包发放', refill:'同上', expiry:'待补', roll:'待补', src:SRC.metaso, date:D10},
+      {name:'¥4399 积分包', m:'一次性 ≈$659', y:'—', credits:'按包发放', refill:'同上', expiry:'待补', roll:'待补', src:SRC.metaso, date:D10},
+      {name:'企业 LV8（¥50万）', m:'一次性 ≈$74,864', y:'—', credits:'大客户档', refill:'官网展示的大客户档', expiry:'待补', roll:'待补', src:SRC.metaso, date:D10}
+    ],
+    planNote:'MiniMax-H3 官方未标 Max，自部署开源权重；标准通道 480p 6.82、768p 10.2 积分/秒，超 15s 部分及优先通道 ×2；人民币按 6.6788 换算。',
+    free:[{t:'免费次数 / 限时免分', d:'待补', channel:'—', src:SRC.metaso, date:D10}],
+    rules:[
+      {model:'MiniMax-H3（未标 Max）', type:'视频', res:'480p', dur:'按秒', cond:'标准通道；超 15s 部分及优先通道 ×2', cost:'6.82 积分/秒', src:SRC.metaso, date:D10},
+      {model:'MiniMax-H3（未标 Max）', type:'视频', res:'768p', dur:'按秒', cond:'标准通道；超 15s 部分及优先通道 ×2', cost:'10.2 积分/秒', src:SRC.metaso, date:D10}
+    ]
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   计算与渲染
+   ════════════════════════════════════════════════════════════ */
+const NOW = new Date();
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt3 = v => v==null ? '—' : v.toFixed(3);
+const fmt6 = v => v==null ? '—' : v.toFixed(6);
+const fmtDay = d => d ? d.replace(/-/g,'.') : '日期待补';
+function srcLink(s){ if(!s) return ''; return s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>` : esc(s.label); }
+function promoExpired(p){ return p && p.end && !p.reverified && new Date(p.end) < NOW; }
+function tierValid(t){ return t.usd!=null && !promoExpired(t.promo); }
+
+/* 取某平台在 base/top 列的判定档 */
+function judgeTier(g, col){
+  if (g.role!=='judge' || !g.tiers.length) return null;
+  const key = col==='base' ? g.base : g.top;
+  if (!key) return null;
+  const t = g.tiers.find(x=>x.name===key);
+  if (!t || !tierValid(t)) return null;
+  return t;
+}
+/* 总览状态：完全由明细原始值计算 */
+function computeStatus(specId, col){
+  const sp = SPECS[specId];
+  if (!sp || sp.seedance) return {st:'na', reason:'竞品报价待补'};
+  const migoo = sp.groups.find(g=>g.id==='migoo');
+  const mt = judgeTier(migoo, col);
+  if (!mt) return {st:'na', reason: migoo && !migoo.tiers.length ? 'Migoo 报价待补' : '缺 Migoo 报价'};
+  let best=null, bestG=null, bestTier=null; const expired=[];
+  sp.groups.forEach(g=>{
+    if (g.id==='migoo' || g.role!=='judge') return;
+    const key = col==='base' ? g.base : g.top;
+    const t = g.tiers.find(x=>x.name===key);
+    if (t && promoExpired(t.promo)){ expired.push(g.name); return; }
+    const jt = judgeTier(g, col);
+    if (jt && (best==null || jt.usd < best)){ best = jt.usd; bestG = g; bestTier = jt; }
+  });
+  if (best==null) return {st:'na', reason: expired.length ? '有效竞品报价缺失（活动已到期）' : '缺竞品报价'};
+  const delta = mt.usd - best;
+  const st = delta < -0.001 ? 'lead' : (Math.abs(delta) <= 0.001 ? 'tie' : 'lose');
+  return {st, delta, min:best, minName:bestG.name, promo: !!(bestTier.promo && !promoExpired(bestTier.promo)), expired};
+}
+const ST_LABEL = {lead:'完全领先', tie:'与竞品持平领先', lose:'竞品有明显更低报价', na:'—'};
+const ST_CHIP = {lead:'领先', tie:'持平', lose:'竞品更低'};
+
+const state = {spec:'h3-max-480', col:'base', expanded:{}, platform:'higgsfield', modelFilter:''};
+
+/* ── 矩阵 ── */
+function renderMatrix(){
+  const tb = document.getElementById('matrix');
+  let html = `<thead><tr><th style="min-width:250px">模型系列／规格</th>
+    <th class="colh">基础月付档<small>各平台最低月付套餐（仅年付平台取最低年付档）</small></th>
+    <th class="colh">最高年付档<small>各平台最高年付套餐（年价 ÷ 12，赠月按实发摊）</small></th></tr></thead><tbody>`;
+  SERIES.forEach(se=>{
+    const open = !!state.expanded[se.id];
+    const counts = {base:{lead:0,tie:0,lose:0,na:0}, top:{lead:0,tie:0,lose:0,na:0}};
+    se.specs.forEach(id=>{ ['base','top'].forEach(c=>{ counts[c][computeStatus(id,c).st]++; }); });
+    const chips = c => {
+      const k = counts[c]; const parts=[];
+      ['lead','tie','lose'].forEach(s=>{ if(k[s]) parts.push(`<span class="chip chip-${s}">${ST_CHIP[s]} ${k[s]}</span>`); });
+      if (!parts.length) parts.push(`<span class="chip chip-na">待补</span>`);
+      else if (k.na) parts.push(`<span class="chip chip-na">— ${k.na}</span>`);
+      return `<span class="summary-chips">${parts.join('')}</span>`;
+    };
+    html += `<tr class="series-row">
+      <td class="series-cell" onclick="toggleSeries('${se.id}')"><span class="caret ${open?'open':''}">▶</span><span class="series-name">${esc(se.name)}</span><span class="series-vendor">${esc(se.vendor)}</span></td>
+      <td class="status-cell" onclick="toggleSeries('${se.id}')" title="点击展开规格">${chips('base')}</td>
+      <td class="status-cell" onclick="toggleSeries('${se.id}')" title="点击展开规格">${chips('top')}</td></tr>`;
+    se.specs.forEach(id=>{
+      const sp = SPECS[id];
+      const sel = state.spec===id;
+      const cell = c => {
+        const r = computeStatus(id,c);
+        let inner, tip;
+        if (r.st==='na'){ inner = `<span class="st st-na">—<span class="why">${esc(r.reason||'')}</span></span>`; tip = r.reason||'暂不判定'; }
+        else {
+          inner = `<span class="st st-${r.st}">${ST_LABEL[r.st]}${r.promo?'<span class="promo-flag">活动价</span>':''}</span>`;
+          tip = `最便宜有效竞品：${r.minName} $${r.min.toFixed(6)}/秒`;
+        }
+        return `<td class="status-cell" onclick="selectSpec('${id}','${c}')" title="${esc(sp.name)} · ${c==='base'?'基础月付档':'最高年付档'} · ${esc(tip)}">${inner}</td>`;
+      };
+      const vlabel = sp.name.includes(sp.version) ? sp.res : (sp.version==='标准'?'标准版':sp.version)+' · '+sp.res;
+      html += `<tr class="spec-row ${open?'show':''} ${sel?'selected':''}">
+        <td class="spec-cell" onclick="selectSpec('${id}','${state.spec===id?state.col:'base'}')">${esc(sp.name)}<span class="res">${esc(vlabel)}</span></td>
+        ${cell('base')}${cell('top')}</tr>`;
+    });
+  });
+  tb.innerHTML = html + '</tbody>';
+}
+function toggleSeries(id){ state.expanded[id] = !state.expanded[id]; renderMatrix(); }
+function selectSpec(id, col){
+  state.spec = id; state.col = col;
+  const se = SERIES.find(s=>s.specs.includes(id));
+  if (se) state.expanded[se.id] = true;
+  renderMatrix(); renderDetail();
+  document.getElementById('detail').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function setCol(col){ state.col = col; renderMatrix(); renderDetail(); }
+
+/* ── 明细 ── */
+function cycTag(c){ return c===M?'<span class="cyc cyc-m">月付</span>':c===Y?'<span class="cyc cyc-y">年付</span>':c===Q?'<span class="cyc cyc-q">季付</span>':c===P?'<span class="cyc cyc-a">一次性</span>':'<span class="cyc cyc-a">API</span>'; }
+function renderDetail(){
+  const sp = SPECS[state.spec];
+  const el = document.getElementById('detail');
+  const colName = state.col==='base'?'基础月付档':'最高年付档';
+  const status = computeStatus(state.spec, state.col);
+  let bench = `<div class="dh-bench"><div class="lab">模型厂商官方 API 价</div><div class="val">${sp.official.usd!=null?'$'+sp.official.usd.toFixed(3):'待补'} <small>$/秒</small></div><div class="src">${esc(sp.official.label)} · ${fmtDay(sp.official.date)}${sp.official.note?' · '+esc(sp.official.note):''}</div></div>
+  <div class="dh-bench migoo"><div class="lab">Migoo 接入价</div><div class="val">${sp.access.usd!=null?'$'+sp.access.usd.toFixed(3):'按分辨率'} <small>$/秒</small></div><div class="src">${esc(sp.access.label)} · ${fmtDay(sp.access.date)}${sp.access.note?' · '+esc(sp.access.note):''}</div></div>`;
+  const statusText = status.st==='na' ? '暂不判定（'+esc(status.reason||'')+'）' : ST_LABEL[status.st];
+  let head = `<div class="detail-head">
+    <div class="dh-spec"><div class="t">${esc(sp.name)}</div><div class="s">当前查看：${colName} · ${statusText}</div></div>
+    ${bench}
+    <div class="col-switch"><button class="col-btn ${state.col==='base'?'on':''}" onclick="setCol('base')">基础月付档</button><button class="col-btn ${state.col==='top'?'on':''}" onclick="setCol('top')">最高年付档</button></div>
+  </div>`;
+  let body;
+  if (sp.seedance){
+    body = `<div class="card"><div class="pc-name" style="margin-bottom:8px">Migoo 接入价（$/秒）</div>
+      <div class="tbl-scroll"><table class="q" style="min-width:420px"><thead><tr><th>分辨率</th>${Object.keys(sp.seedance).map(r=>`<th>${esc(r)}</th>`).join('')}</tr></thead>
+      <tbody><tr><td>折算单价</td>${Object.values(sp.seedance).map(v=>`<td class="mono">$${v.toFixed(3)}</td>`).join('')}</tr></tbody></table></div>
+      <div class="pc-note" style="padding:10px 0 0">来源：${srcLink(SRC.sheet)} · 1.2 新积分 tab month·basic(trial) 实扣 cost（${fmtDay(D09)}）。竞品报价待补，暂不参与竞争力判定。</div></div>`;
+  } else {
+    const cards = sp.groups.map(g=>{
+      const isMigoo = g.id==='migoo';
+      const hlKey = state.col==='base' ? g.base : g.top;
+      const tags = (g.tags||[]).map(t=>`<span class="pc-tag ${t.includes('到期')?'off':t.includes('不可比')||t.includes('仅参考')||t.includes('待补')||t.includes('未披露')?'warn':'info'}">${esc(t)}</span>`).join('');
+      let rows;
+      if (!g.tiers.length){
+        rows = `<div class="pc-empty">${esc(g.note||'报价待补')}</div>`;
+      } else {
+        rows = `<table class="tiers"><thead><tr><th>产品档位</th><th class="num">套餐售价/月</th><th class="num">折算价 $/秒</th></tr></thead><tbody>` +
+          g.tiers.map((t,i)=>{
+            const hl = hlKey && t.name===hlKey;
+            const exp = promoExpired(t.promo);
+            const priceTxt = t.price==null ? '—' : '$'+(+t.price).toLocaleString('en-US',{maximumFractionDigits:2});
+            const annual = t.cycle===Y && t.annualTotal!=null ? `<small>年总额 $${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}</small>` : (t.cycle===Q?'<small>季付月均折算</small>':t.cycle===P?'<small>一次性充值额</small>':t.cycle===A?'<small>按量·无档位</small>':'');
+            const mini = exp?'<span class="mini-tag expired">已到期</span>':(t.promo?'<span class="mini-tag promo">活动</span>':'') + (t.months?'<span class="mini-tag gift">赠月</span>':'');
+            const cyc = /月付|年付|季付/.test(t.name) ? '' : cycTag(t.cycle);
+            return `<tr class="tier ${hl?'hl':''} ${exp?'expired':''}" onclick="showPop(event,'${state.spec}','${g.id}',${i})">
+              <td><span class="tier-name">${esc(t.name)}${cyc}</span></td>
+              <td class="num tier-price">${priceTxt}${annual}</td>
+              <td class="num tier-usd">${fmt3(t.usd)}${mini}</td></tr>`;
+          }).join('') + '</tbody></table>';
+      }
+      const note = g.excludedNote ? `<div class="pc-note" style="color:#fca5a5">${esc(g.excludedNote)}</div>` : (g.note?`<div class="pc-note">${esc(g.note)}</div>`:'');
+      return `<div class="plat-card ${isMigoo?'migoo':''} ${g.role==='ref'?'ref':''}">
+        <div class="pc-head"><span class="pc-name">${esc(g.name)}</span>${tags}</div>${note}${rows}</div>`;
+    }).join('');
+    body = `<div class="plat-scroll">${cards}</div>
+      <div class="detail-foot">高亮行 = 当前「${colName}」对应的各平台档位。单价默认显示三位小数；点击任意行查看精确值、来源与核价日期。虚线卡片为口径不同或版本不可比的参考报价，不参与总览判定。Migoo 固定在左侧，平台较多时可横向滚动。</div>`;
+  }
+  el.innerHTML = head + body;
+}
+
+/* ── 精确值弹层 ── */
+function showPop(ev, specId, gid, idx){
+  ev.stopPropagation();
+  const g = SPECS[specId].groups.find(x=>x.id===gid);
+  const t = g.tiers[idx];
+  const pop = document.getElementById('pop');
+  const exp = promoExpired(t.promo);
+  pop.innerHTML = `<span class="p-close" onclick="hidePop()">✕</span>
+    <div class="p-t">${esc(g.name)} · ${esc(t.name)}</div>
+    <div class="p-v">$${fmt6(t.usd)} <small>$/秒（原始值）</small></div>
+    <div class="p-row"><b>显示值：</b>$${fmt3(t.usd)} /秒${t.usd!=null && +t.usd.toFixed(3)!==+t.usd.toFixed(6)?'（与原始值不同，判定按原始值）':''}</div>
+    ${t.price!=null?`<div class="p-row"><b>套餐售价：</b>$${(+t.price).toLocaleString('en-US',{maximumFractionDigits:2})}/月${t.annualTotal!=null?` · 年付总额 $${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}`:''}${t.months?` · 实发 ${t.months} 个月`:''}</div>`:''}
+    ${t.credits!=null?`<div class="p-row"><b>月积分：</b>${t.credits.toLocaleString('en-US')}${t.crs!=null?` · ${t.crs} 积分/秒`:''}</div>`:''}
+    ${t.promo?`<div class="p-row"><b>活动：</b>${esc(t.promo.label)}${exp?' · 已到期且未复核，不参与最低价':''}</div>`:''}
+    ${t.note?`<div class="p-row"><b>备注：</b>${esc(t.note)}</div>`:''}
+    <div class="p-src">来源：${srcLink(t.src||g.src||SRC.sheet)} · 核价 ${fmtDay(t.date||D08)}</div>`;
+  pop.classList.add('on');
+  const r = ev.currentTarget.getBoundingClientRect();
+  const pw = 340, ph = pop.offsetHeight || 220;
+  let x = Math.min(r.left, window.innerWidth - pw - 14);
+  let y = r.bottom + 8; if (y + ph > window.innerHeight - 10) y = Math.max(10, r.top - ph - 8);
+  pop.style.left = Math.max(10,x)+'px'; pop.style.top = y+'px';
+}
+function hidePop(){ document.getElementById('pop').classList.remove('on'); }
+document.addEventListener('click', e=>{ if(!e.target.closest('#pop') && !e.target.closest('.tier')) hidePop(); });
+window.addEventListener('scroll', hidePop, {passive:true});
+
+/* ── 模块二 ── */
+function renderPlatformSelect(){
+  const sel = document.getElementById('platSelect');
+  sel.innerHTML = Object.entries(PLATFORMS).map(([id,p])=>`<option value="${id}" ${id===state.platform?'selected':''}>${esc(p.name)}</option>`).join('');
+  sel.onchange = ()=>{ state.platform = sel.value; state.modelFilter=''; renderQuery(); };
+}
+function renderQuery(){
+  const p = PLATFORMS[state.platform];
+  document.getElementById('platMeta').innerHTML = `${esc(p.region)} · ${esc(p.meta)} · <a href="${esc(p.site)}" target="_blank" rel="noopener noreferrer">官网 ↗</a>`;
+  const f = state.modelFilter.trim().toLowerCase();
+  const rules = p.rules.filter(r=>!f || r.model.toLowerCase().includes(f));
+  const planRows = p.plans.map(pl=>`<tr>
+    <td><b style="color:#fff">${esc(pl.name)}</b>${pl.note?`<div style="font-size:10.5px;color:var(--text-faint);margin-top:2px">${esc(pl.note)}</div>`:''}</td>
+    <td class="mono">${esc(pl.m)}</td><td class="mono dim">${esc(pl.y)}</td>
+    <td>${esc(pl.credits)}</td><td class="dim">${esc(pl.refill)}</td>
+    <td class="dim">${esc(pl.expiry)}</td><td class="dim">${esc(pl.roll)}</td>
+    <td class="src-cell">${srcLink(pl.src)}<br>${fmtDay(pl.date)}</td></tr>`).join('');
+  const freeItems = p.free.map(fr=>`<div class="free-item"><b>${esc(fr.t)}</b><br>${esc(fr.d)}
+    <div class="meta">渠道：${esc(fr.channel)} · 来源：${srcLink(fr.src)} · 核价 ${fmtDay(fr.date)}</div></div>`).join('');
+  const ruleRows = rules.length ? rules.map(r=>`<tr>
+    <td><b style="color:#fff">${esc(r.model)}</b></td><td>${esc(r.type)}</td><td class="mono">${esc(r.res)}</td>
+    <td class="mono">${esc(r.dur)}</td><td class="dim">${esc(r.cond)}</td>
+    <td class="mono" style="color:var(--green-tx)">${esc(r.cost)}</td>
+    <td class="src-cell">${srcLink(r.src)}<br>${fmtDay(r.date)}</td></tr>`).join('')
+    : `<tr><td colspan="7"><div class="empty-q">没有匹配「${esc(state.modelFilter)}」的计费规则。</div></td></tr>`;
+  document.getElementById('qBody').innerHTML = `
+    <div class="q-section"><div class="q-title"><span class="n">2.1</span>套餐与积分规则</div>
+      <div class="q-note">${esc(p.planNote||'')}</div>
+      <div class="tbl-scroll"><table class="q"><thead><tr><th>套餐</th><th>月付价格</th><th>年付总额 / 月均折算</th><th>每周期积分</th><th>额外充值方式及价格</th><th>积分有效期</th><th>结转规则</th><th>来源 / 核价</th></tr></thead><tbody>${planRows}</tbody></table></div>
+      <details class="free"><summary>指定模型免费次数 / 限时免分权益（${p.free.length} 项）</summary><div class="free-body">${freeItems}</div></details>
+    </div>
+    <div class="q-section"><div class="q-title"><span class="n">2.2</span>各模型计费规则</div>
+      <div class="q-note" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span>按模型名称筛选：</span>
+        <span class="model-filter"><input type="text" id="modelFilter" placeholder="如 MAGI-2 / H3 / HappyWan" value="${esc(state.modelFilter)}"><button class="col-btn" style="padding:5px 12px" onclick="clearModelFilter()">清除</button></span>
+        <span style="margin-left:auto">${rules.length} / ${p.rules.length} 条</span>
+      </div>
+      <div class="tbl-scroll"><table class="q"><thead><tr><th>模型版本</th><th>类型</th><th>分辨率</th><th>时长</th><th>音频 / 参考等条件</th><th>实际扣分单位</th><th>来源 / 核价</th></tr></thead><tbody>${ruleRows}</tbody></table></div>
+    </div>`;
+  const inp = document.getElementById('modelFilter');
+  inp.oninput = ()=>{ state.modelFilter = inp.value; renderQuery(); const ni=document.getElementById('modelFilter'); ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); };
+}
+function clearModelFilter(){ state.modelFilter=''; renderQuery(); }
+
+/* ── 页头 / 页脚 ── */
+function renderMeta(){
+  const specCount = Object.keys(SPECS).length;
+  const platCount = Object.keys(PLATFORMS).length;
+  document.getElementById('headerMeta').innerHTML = `
+    <span class="pill">数据快照 <b>2026.12.08</b>（工作簿）</span>
+    <span class="pill">页面生成 <b>2026.12.14</b></span>
+    <span class="pill">${specCount} 个规格 · ${platCount} 个查询平台</span>
+    <span class="pill">Kling 未接入，暂不列入矩阵</span>`;
+  document.getElementById('foot').innerHTML = `
+    数据来源：Google Sheet「H3 与 MAGI-2 竞品价格对比（2026-12-08）」（<a href="${SHEET_URL}" target="_blank" rel="noopener noreferrer">工作簿</a>）+ Higgsfield 2026-12-11 美国区人工核实快照 + 官网 pricing.md（2026-12-14 读取）。<br>
+    某条报价的核价日期与快照日期不同时，以该记录自身日期为准；不同日期、地区或优惠条件的报价保留各自来源，未静默合并。Higgsfield Plus 年付存在 12-11 快照（$420）与 pricing.md 12-14（$360）两个口径，已在模块二标注待复核。<br>
+    折算口径：$/秒 = 档位售价 ÷ 档位积分可生成秒数（积分全部用完摊销）；年付月均 = 年价 ÷ 12，赠月按实发月数摊；OiiOii 仅即发积分（不含签到赠送）；LibTV / 秘塔人民币按 6.6788 换算。<br>
+    替换数据：修改本页 &lt;script&gt; 顶部 SPECS / PLATFORMS 数据对象即可日更或周更；总览状态由明细原始值实时计算，无需人工维护两份结论。`;
+}
+
+renderMeta(); renderMatrix(); renderDetail(); renderPlatformSelect(); renderQuery();
+</script>
+</body>
+</html>
