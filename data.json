@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-14T00:14:50.791Z",
+    "generated_at": "2026-12-15T01:33:25.483Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 207,
-      "current": 201,
+      "events": 218,
+      "current": 212,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -7661,6 +7661,450 @@
           "url": "https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-offers-chatgpt-integration/"
         }
       ]
+    },
+    {
+      "id": "f66c197018855fb9",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 3,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-14",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield于12月14日宣布接入Kling 4.5：支持3至45秒、多镜头及原生音频，可用文字和可选首尾帧生成，先做480p Draft再制作1080p成片。当前不提供独立References模式、已有视频编辑或4K输出；这些能力仍需与Kling 4.0区分，生成效果为平台自述，未实测。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Create Video"
+        },
+        {
+          "label": "地区",
+          "value": "原文未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield Kling 4.5官方功能与计费指南",
+          "url": "https://higgsfield.ai/blog/kling-4-5-on-higgsfield"
+        },
+        {
+          "title": "Higgsfield Kling 4.5产品入口",
+          "url": "https://higgsfield.ai/kling/4-5"
+        }
+      ]
+    },
+    {
+      "id": "8adb80a5dc17fa51",
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-14",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12月14日Kling 4.5指南列：480p Draft为15秒15积分、45秒45积分；1080p为15秒37.5积分、45秒112.5积分，即分别1和2.5积分/秒。指南美元示例按Plus月付59美元、1200积分折算，分别约0.74/2.21及1.84/5.53美元，实际积分以Generate按钮为准；不是所有套餐统一现金单价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield网页端指南"
+        },
+        {
+          "label": "币种",
+          "value": "credits；USD仅Plus示例"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield Kling 4.5官方功能与计费指南",
+          "url": "https://higgsfield.ai/blog/kling-4-5-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "id": "de30a11cf1e009ad",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-15",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月15日，Higgsfield美国USD价格说明新增Kling 4.5免费生成权益：Starter月付和年付均为2次480p草稿加1次1080p视频；Plus及Ultra月付和年付均为4次草稿加2次1080p视频，每次最长45秒。1080p可直接新生成或由草稿制作。页面未说明次数按月刷新；仅网页适用，不覆盖MCP/CLI、Canvas或Supercomputer。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "higgsfield.ai；排除MCP/CLI/Canvas/Supercomputer"
+        },
+        {
+          "label": "地区",
+          "value": "美国USD价格说明"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter/Plus/Ultra，月付与年付"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "ce90ec13aa1a2638",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-15",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月15日，与14日同来源相比，Higgsfield Starter的Happy Wan赠送由月付2次1080p、年付4次1080p，改列月付和年付均1次720p、最长45秒；Plus和Ultra年付由4次改列2次1080p，月付仍2次1080p。Starter月付Genjutsu由1次改列2次720p。以上为网页套餐赠送组合，未公布绝对调整生效日或每月重复发放规则。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Happy Wan及Genjutsu免费生成组合"
+        },
+        {
+          "label": "渠道",
+          "value": "higgsfield.ai；排除MCP/CLI/Canvas/Supercomputer"
+        },
+        {
+          "label": "地区",
+          "value": "美国USD价格说明"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter/Plus/Ultra，月付与年付"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "450bea7ba33bc8bc",
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-15",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月15日，OiiOii英文官网基础计费表新增Kling 4.5条目：会员480p每秒8积分、1080p每秒28积分，非会员栏为Members only。表中未进一步说明音频、参考输入、速度或该模型首次接入日；本条仅记录公开报价，不等于已实测可用。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "套餐",
+          "value": "会员"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "1c8cf0c254b71aff",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-15",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月15日，与14日同页快照相比，OiiOii个人PRO月付、季付和年付卡中的HappyWan限时优惠由20% OFF改列40% OFF；APEX卡仍另列70% OFF。页面未给可核对的绝对活动起止，亦未说明基础计费表是否已含折扣，不能在公开基础积分上再次机械叠乘优惠。",
+      "context": [
+        {
+          "label": "促销",
+          "value": "Christmas Bonus / Limited-time offer"
+        },
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "套餐",
+          "value": "个人PRO月付/季付/年付"
+        },
+        {
+          "label": "渠道",
+          "value": "英文官网套餐卡"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "fecaf45be54b0edc",
+      "product_id": "oiioii",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-15",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月15日，OiiOii英文个人套餐卡新增Kling Image 4.0限期零积分权益：PRO季付3天、年付7天；APEX月付7天、季付15天、年付30天。不同档位和周期分别适用，不代表全部套餐永久免费；本轮未取得绝对活动起止或首次上线日期。",
+      "context": [
+        {
+          "label": "促销",
+          "value": "Christmas Bonus"
+        },
+        {
+          "label": "模型",
+          "value": "Kling Image 4.0"
+        },
+        {
+          "label": "渠道",
+          "value": "英文官网个人套餐卡"
+        },
+        {
+          "label": "套餐",
+          "value": "PRO季付/年付；APEX月付/季付/年付"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "f5922be8f41ab9db",
+      "product_id": "genspark",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-15",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月15日，Genspark Membership Plans页把Free账户的Call for Me列为Not available，不再列前轮的一次本人号码免费测试及短信验证；Call for Me帮助页同时说明拨打电话需要Plus或Pro并消耗积分，自有号码Caller ID亦限Plus/Pro。官方未给此说明调整的绝对公告或生效日，不能据此认定为当天突然取消。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Call for Me"
+        },
+        {
+          "label": "套餐",
+          "value": "Free；Plus/Pro另列"
+        },
+        {
+          "label": "渠道",
+          "value": "英文Membership Plans及Call for Me帮助页"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        },
+        {
+          "title": "Genspark Call for Me资格与电话任务说明",
+          "url": "https://www.genspark.ai/helpcenter/call-for-me"
+        }
+      ]
+    },
+    {
+      "id": "b56b5bd27d47ad27",
+      "product_id": "google-shopping-ai",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-14",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Google于12月14日宣布新版Gemini agent，可在持续对话中研究商品与价格、监控优惠，并通过Google Pay完成购物；重要操作如购买须经语音或点击确认，Google Pay能力仅在美国提供。Agent从美国、加拿大、澳大利亚和韩国向合资格用户免费逐步推出；合资格商品的UCP结账被表述为即将接入，不能当作目前已覆盖所有商品或市场。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Gemini agent购物研究与优惠监控"
+        },
+        {
+          "label": "地区",
+          "value": "Agent首批美国/加拿大/澳大利亚/韩国；Google Pay仅美国"
+        },
+        {
+          "label": "渠道",
+          "value": "Gemini Agent tab；移动/网页/macOS/Windows"
+        },
+        {
+          "label": "计费方式",
+          "value": "合资格用户免费逐步推出"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Gemini agent购物研究、优惠监控与支付路径公告",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        }
+      ]
+    },
+    {
+      "id": "4c8f3d8924bdc8d5",
+      "product_id": "google-shopping-ai",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-14",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Google于12月14日宣布Gemini Live可在语音交谈时并行处理任务，用摄像头或共享屏幕整理店内商品、节日礼物及网上比价选项到Docs或Sheets，并在挂断或锁屏后继续执行。官方称向可用地区Android和iOS的70多种语言免费逐步推出；主稿注明当前排除英国及EEA，兼容性、资格及个别功能设置或订阅要求另行适用，不等于所有用户已同时开通支付。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Gemini Live视觉购物与后台任务"
+        },
+        {
+          "label": "地区",
+          "value": "官方称在可用地区逐步推出；主稿注明当前排除英国及EEA"
+        },
+        {
+          "label": "渠道",
+          "value": "Android / iOS；70多种语言"
+        },
+        {
+          "label": "计费方式",
+          "value": "免费；部分功能另有设置/订阅与18岁资格"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Gemini agent购物研究、优惠监控与支付路径公告",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        },
+        {
+          "title": "Google Gemini Live视觉购物与后台任务公告",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+        }
+      ]
+    },
+    {
+      "id": "726ae08d21bb130b",
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 2,
+      "recorded_at": "2026-12-15",
+      "date": "2026-12-14",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Meta巴西12月14日营销趋势文章明确表示，正在Muse、Meta Business Agent及Meta AI中测试对话内checkout，并强调准确的商品目录将帮助商品在对话式购物中被发现。文章未列测试国家、商家及支付支持名单或正式上线日期；不能据巴西发布渠道认定Muse已在巴西全面开放原生结账。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "对话内checkout测试"
+        },
+        {
+          "label": "地区",
+          "value": "Meta巴西官方稿；未披露测试具体地区/商家名单"
+        },
+        {
+          "label": "渠道",
+          "value": "Muse；同稿另提Meta Business Agent及Meta AI"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Meta巴西2027营销趋势中的Muse对话结账测试",
+          "url": "https://about.fb.com/br/news/2026/12/tendencias-de-marketing-digital-para-negocios-no-brasil-em-2027/"
+        }
+      ]
     }
   ],
   "current": [
@@ -12242,7 +12686,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-15",
       "sources": [
         {
           "title": "Higgsfield官方美国美元Markdown价格页",
@@ -12550,7 +12994,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-15",
       "sources": [
         {
           "title": "Pippit 套餐与积分",
@@ -12955,6 +13399,362 @@
         {
           "title": "Amex Offers在ChatGPT内发现与登记优惠官方公告",
           "url": "https://www.americanexpress.com/en-us/newsroom/technology-innovation/amex-offers-chatgpt-integration/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield于12月14日宣布接入Kling 4.5：支持3至45秒、多镜头及原生音频，可用文字和可选首尾帧生成，先做480p Draft再制作1080p成片。当前不提供独立References模式、已有视频编辑或4K输出；这些能力仍需与Kling 4.0区分，生成效果为平台自述，未实测。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Create Video"
+        },
+        {
+          "label": "地区",
+          "value": "原文未细分"
+        }
+      ],
+      "published_at": "2026-12-14",
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "Higgsfield Kling 4.5官方功能与计费指南",
+          "url": "https://higgsfield.ai/blog/kling-4-5-on-higgsfield"
+        },
+        {
+          "title": "Higgsfield Kling 4.5产品入口",
+          "url": "https://higgsfield.ai/kling/4-5"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Higgsfield 12月14日Kling 4.5指南列：480p Draft为15秒15积分、45秒45积分；1080p为15秒37.5积分、45秒112.5积分，即分别1和2.5积分/秒。指南美元示例按Plus月付59美元、1200积分折算，分别约0.74/2.21及1.84/5.53美元，实际积分以Generate按钮为准；不是所有套餐统一现金单价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield网页端指南"
+        },
+        {
+          "label": "币种",
+          "value": "credits；USD仅Plus示例"
+        }
+      ],
+      "published_at": "2026-12-14",
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "Higgsfield Kling 4.5官方功能与计费指南",
+          "url": "https://higgsfield.ai/blog/kling-4-5-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "截至2026年12月15日，Higgsfield美国USD价格说明新增Kling 4.5免费生成权益：Starter月付和年付均为2次480p草稿加1次1080p视频；Plus及Ultra月付和年付均为4次草稿加2次1080p视频，每次最长45秒。1080p可直接新生成或由草稿制作。页面未说明次数按月刷新；仅网页适用，不覆盖MCP/CLI、Canvas或Supercomputer。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "higgsfield.ai；排除MCP/CLI/Canvas/Supercomputer"
+        },
+        {
+          "label": "地区",
+          "value": "美国USD价格说明"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter/Plus/Ultra，月付与年付"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "截至2026年12月15日，与14日同来源相比，Higgsfield Starter的Happy Wan赠送由月付2次1080p、年付4次1080p，改列月付和年付均1次720p、最长45秒；Plus和Ultra年付由4次改列2次1080p，月付仍2次1080p。Starter月付Genjutsu由1次改列2次720p。以上为网页套餐赠送组合，未公布绝对调整生效日或每月重复发放规则。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Happy Wan及Genjutsu免费生成组合"
+        },
+        {
+          "label": "渠道",
+          "value": "higgsfield.ai；排除MCP/CLI/Canvas/Supercomputer"
+        },
+        {
+          "label": "地区",
+          "value": "美国USD价格说明"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter/Plus/Ultra，月付与年付"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "截至2026年12月15日，OiiOii英文官网基础计费表新增Kling 4.5条目：会员480p每秒8积分、1080p每秒28积分，非会员栏为Members only。表中未进一步说明音频、参考输入、速度或该模型首次接入日；本条仅记录公开报价，不等于已实测可用。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "套餐",
+          "value": "会员"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "截至2026年12月15日，与14日同页快照相比，OiiOii个人PRO月付、季付和年付卡中的HappyWan限时优惠由20% OFF改列40% OFF；APEX卡仍另列70% OFF。页面未给可核对的绝对活动起止，亦未说明基础计费表是否已含折扣，不能在公开基础积分上再次机械叠乘优惠。",
+      "context": [
+        {
+          "label": "促销",
+          "value": "Christmas Bonus / Limited-time offer"
+        },
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "套餐",
+          "value": "个人PRO月付/季付/年付"
+        },
+        {
+          "label": "渠道",
+          "value": "英文官网套餐卡"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "截至2026年12月15日，OiiOii英文个人套餐卡新增Kling Image 4.0限期零积分权益：PRO季付3天、年付7天；APEX月付7天、季付15天、年付30天。不同档位和周期分别适用，不代表全部套餐永久免费；本轮未取得绝对活动起止或首次上线日期。",
+      "context": [
+        {
+          "label": "促销",
+          "value": "Christmas Bonus"
+        },
+        {
+          "label": "模型",
+          "value": "Kling Image 4.0"
+        },
+        {
+          "label": "渠道",
+          "value": "英文官网个人套餐卡"
+        },
+        {
+          "label": "套餐",
+          "value": "PRO季付/年付；APEX月付/季付/年付"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "genspark",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "截至2026年12月15日，Genspark Membership Plans页把Free账户的Call for Me列为Not available，不再列前轮的一次本人号码免费测试及短信验证；Call for Me帮助页同时说明拨打电话需要Plus或Pro并消耗积分，自有号码Caller ID亦限Plus/Pro。官方未给此说明调整的绝对公告或生效日，不能据此认定为当天突然取消。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Call for Me"
+        },
+        {
+          "label": "套餐",
+          "value": "Free；Plus/Pro另列"
+        },
+        {
+          "label": "渠道",
+          "value": "英文Membership Plans及Call for Me帮助页"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        },
+        {
+          "title": "Genspark Call for Me资格与电话任务说明",
+          "url": "https://www.genspark.ai/helpcenter/call-for-me"
+        }
+      ]
+    },
+    {
+      "product_id": "google-shopping-ai",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Google于12月14日宣布新版Gemini agent，可在持续对话中研究商品与价格、监控优惠，并通过Google Pay完成购物；重要操作如购买须经语音或点击确认，Google Pay能力仅在美国提供。Agent从美国、加拿大、澳大利亚和韩国向合资格用户免费逐步推出；合资格商品的UCP结账被表述为即将接入，不能当作目前已覆盖所有商品或市场。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Gemini agent购物研究与优惠监控"
+        },
+        {
+          "label": "地区",
+          "value": "Agent首批美国/加拿大/澳大利亚/韩国；Google Pay仅美国"
+        },
+        {
+          "label": "渠道",
+          "value": "Gemini Agent tab；移动/网页/macOS/Windows"
+        },
+        {
+          "label": "计费方式",
+          "value": "合资格用户免费逐步推出"
+        }
+      ],
+      "published_at": "2026-12-14",
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "Google Gemini agent购物研究、优惠监控与支付路径公告",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        }
+      ]
+    },
+    {
+      "product_id": "google-shopping-ai",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Google于12月14日宣布Gemini Live可在语音交谈时并行处理任务，用摄像头或共享屏幕整理店内商品、节日礼物及网上比价选项到Docs或Sheets，并在挂断或锁屏后继续执行。官方称向可用地区Android和iOS的70多种语言免费逐步推出；主稿注明当前排除英国及EEA，兼容性、资格及个别功能设置或订阅要求另行适用，不等于所有用户已同时开通支付。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Gemini Live视觉购物与后台任务"
+        },
+        {
+          "label": "地区",
+          "value": "官方称在可用地区逐步推出；主稿注明当前排除英国及EEA"
+        },
+        {
+          "label": "渠道",
+          "value": "Android / iOS；70多种语言"
+        },
+        {
+          "label": "计费方式",
+          "value": "免费；部分功能另有设置/订阅与18岁资格"
+        }
+      ],
+      "published_at": "2026-12-14",
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "Google Gemini agent购物研究、优惠监控与支付路径公告",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        },
+        {
+          "title": "Google Gemini Live视觉购物与后台任务公告",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+        }
+      ]
+    },
+    {
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Meta巴西12月14日营销趋势文章明确表示，正在Muse、Meta Business Agent及Meta AI中测试对话内checkout，并强调准确的商品目录将帮助商品在对话式购物中被发现。文章未列测试国家、商家及支付支持名单或正式上线日期；不能据巴西发布渠道认定Muse已在巴西全面开放原生结账。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "对话内checkout测试"
+        },
+        {
+          "label": "地区",
+          "value": "Meta巴西官方稿；未披露测试具体地区/商家名单"
+        },
+        {
+          "label": "渠道",
+          "value": "Muse；同稿另提Meta Business Agent及Meta AI"
+        }
+      ],
+      "published_at": "2026-12-14",
+      "last_verified": "2026-12-15",
+      "sources": [
+        {
+          "title": "Meta巴西2027营销趋势中的Muse对话结账测试",
+          "url": "https://about.fb.com/br/news/2026/12/tendencias-de-marketing-digital-para-negocios-no-brasil-em-2027/"
         }
       ]
     }
