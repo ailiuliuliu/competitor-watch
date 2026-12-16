@@ -253,6 +253,10 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
       若竞品报价低于 Migoo 超过 $0.001/秒，判定为<b style="color:var(--orange-tx)">竞品有明显更低报价</b>。
       已到期且未经重新核实的活动报价不纳入比较；数据缺失或口径不可比的规格以「—」标示，不参与判定。
     </div>
+    <div class="module-note" style="border-left:3px solid var(--orange-tx);padding-left:12px">
+      <b>2026-12-16 更新</b>：Higgsfield / Topview / Pippit 登录实测、OiiOii 美国区官网复核；Seedance 全系补入竞品费率并按分辨率拆规格；LibTV / Creatify / Runway / 秘塔 / VidMuse / JoggAI 等沿用 12-08~12-11 数据。<br>
+      ⚠ <b>口径警示</b>：① OiiOii 主口径为「仅即发积分」；若按「含签到」（BASE ×0.392），H3 Max 480/768、HappyWan 480/720 基础档将翻转为竞品更低，两口径结论相反。② OiiOii BASE 由 $20/月、即发 1,000 变为 $3/月、即发 200，降价或促销待复核（优先级最高）。③ Pippit 为新加坡区 S$ 价，按隐含汇率折算美元，美国区价待补。④ Topview 为固定时长/分辨率按次扣分（👑 会员专属），$/积分沿用旧值待复核。⑤ Higgsfield / OiiOii / Topview 促销截止日均未披露，到期后活动价失效。⑥ 更新包 §3 个别判定行与 Δ 规则不符（如 SD2.5 1080p、HW Prime 720p），本页一律按明细原始值实时计算，不采用包内结论。
+    </div>
     <div class="legend">
       <span class="lg"><span class="dot dot-lead"></span>完全领先</span>
       <span class="lg"><span class="dot dot-tie"></span>与竞品持平领先</span>
@@ -322,9 +326,13 @@ const SRC = {
   sandai:{label:'Sand.ai 模型定价', url:'https://platform.sand.ai/docs/model-pricing/'},
   evolink:{label:'EvoLink MAGI-2 页', url:'https://evolink.ai/magi-2'},
   ali:{label:'阿里 Model Studio 国际站（新加坡）官方 API 价', url:''},
+  pippit:{label:'Pippit 价格页（新加坡区登录实测）', url:'https://www.pippit.ai/pricing'},
+  hfGen16:{label:'Higgsfield 生成页读数（12-16 登录实测）', url:'https://higgsfield.ai/happy-wan'},
+  topviewGen:{label:'Topview Image-to-Video 登录读数（12-16）', url:'https://www.topview.ai/pricing'},
+  pkg:{label:'数据更新包 2026-12-16（登录实测汇总）', url:''},
   userSnap:{label:'人工核实快照（美国区）', url:''}
 };
-const D08 = '2026-12-08', D09 = '2026-12-09', D10 = '2026-12-10', D11 = '2026-12-11', D14 = '2026-12-14';
+const D08 = '2026-12-08', D09 = '2026-12-09', D10 = '2026-12-10', D11 = '2026-12-11', D14 = '2026-12-14', D16 = '2026-12-16';
 
 /* tier 构造：[档位名, 周期, 月均售价$, usd原始值, 附加] */
 function T(name, cycle, price, usd, x){ return Object.assign({name, cycle, price, usd}, x||{}); }
@@ -350,7 +358,7 @@ function migooGroup(usds, specNote, exactOverride){
     base:'basic(trial) 月付', top:'ultra 年付', tiers};
 }
 /* Higgsfield 阶梯：credits 已知，usd 按 售价÷(积分÷积分/秒) 精确计算或取工作簿值 */
-function hfGroup(crs, usds, date, note, src){
+function hfGroup(crs, usds, date, note, src, promo){
   const credits = [270,270,1200,1200,3000,3000,6000,6000,9000,9000];
   const prices  = [19,19,59,30,129,45,250,80,375,115];
   const names   = ['Starter 月付','Starter 年付','Plus 月付','Plus 年付','Ultra 3000 月付','Ultra 3000 年付','Ultra 6000 月付','Ultra 6000 年付','Ultra 9000 月付','Ultra 9000 年付'];
@@ -363,41 +371,55 @@ function hfGroup(crs, usds, date, note, src){
     if (i===4) t.note = '月付首月 $79，续费 $129；此处取续费价';
     if (i===6) t.note = '月付首月 $150，续费 $250；此处取续费价';
     if (i===8) t.note = '月付首月 $225，续费 $375；此处取续费价';
+    if (promo) t.promo = promo;
     return t;
   });
   return {id:'higgsfield', name:'Higgsfield', role:'judge', tags:['美国区美元价'],
-    note: note || '套餐取 pricing.md 美国美元价；月付取续费价（首月活动价另列于模块二）。折算价 = 售价 ÷（月积分 ÷ 积分/秒）。',
+    note: (note || '套餐取 pricing.md 美国美元价；月付取续费价（首月活动价另列于模块二）。折算价 = 售价 ÷（月积分 ÷ 积分/秒）。') + ' 积分额度暂按博客 270/1,200；12-16 实时页为 200/1,000，待复核。',
     base:'Starter 月付', top:'Ultra 9000 年付', tiers};
 }
-/* OiiOii 阶梯（仅即发积分口径） */
-function oiiGroup(crs, usdM, usdQ, usdY, opts){
+/* OiiOii 阶梯（仅即发积分口径；12-16 复核：BASE $3/月、$2/月均年付、即发 200/周期） */
+function oiiGroup(crs, usdQ, opts){
   opts = opts||{};
+  const disc = opts.disc || [1,1,1,1];
+  const cr = [200,3000,12000,30000];
+  const pm = [3,46,156,363], py = [2,42.75,110,206.4];
   const rows = [
-    ['BASE 月付',M,20,usdM[0]], ['BASE 年付',Y,15.17,usdY[0]],
-    ['STAR 月付',M,46,usdM[1]], ['STAR 年付',Y,42.75,usdY[1]],
-    ['PRO 月付',M,156,usdM[2]], ['PRO 年付',Y,110,usdY[2]],
-    ['APEX 月付',M,363,usdM[3]], ['APEX 年付（实发15个月）',Y,258,usdY[3]]
+    ['BASE 月付',M,pm[0],cr[0],disc[0]], ['BASE 年付',Y,py[0],cr[0],disc[0]],
+    ['STAR 月付',M,pm[1],cr[1],disc[1]], ['STAR 年付',Y,py[1],cr[1],disc[1]],
+    ['PRO 月付',M,pm[2],cr[2],disc[2]], ['PRO 年付',Y,py[2],cr[2],disc[2]],
+    ['APEX 月付',M,pm[3],cr[3],disc[3]], ['APEX 年付（实发15个月）',Y,py[3],cr[3],disc[3]]
   ];
-  if (usdQ){
-    rows.splice(1,0,['BASE 季付折算',Q,16,usdQ[0]]);
-    rows.splice(4,0,['STAR 季付折算',Q,43,usdQ[1]]);
-    rows.splice(7,0,['PRO 季付折算',Q,139.67,usdQ[2]]);
-    rows.splice(10,0,['APEX 季付折算',Q,299.67,usdQ[3]]);
-  }
-  const tiers = rows.map(r=>T(r[0], r[1], r[2], r[3], {src:SRC.oiioii, date:D08}));
-  const crByTier = usdQ ? [1000,1000,1000,3000,3000,3000,12000,12000,12000,30000,30000,30000]
-                        : [1000,1000,3000,3000,12000,12000,30000,30000];
-  tiers.forEach((t,i)=>{
-    t.credits = crByTier[i]; t.crs = crs;
-    if (t.cycle===Y){ t.annualTotal = +(t.price*12).toFixed(2); }
-    if (t.name.startsWith('APEX 年付')){ t.months = 15; t.tags = ['赠月·实发15个月']; }
-    if (opts.promo){ t.promo = opts.promo; }
+  const tiers = rows.map(r=>{
+    const t = T(r[0], r[1], r[2], r[2]/r[3]*crs*r[4], {credits:r[3], crs, src:SRC.oiioii, date:D16});
+    if (r[1]===Y){ t.annualTotal = +(r[2]*(r[0].startsWith('APEX')?15:12)).toFixed(2); }
+    if (r[0].startsWith('APEX 年付')){ t.months=15; t.tags=['赠月·实发15个月']; }
+    if (opts.promo && (r[4]<1 || opts.promo.expired)) t.promo = opts.promo;
+    return t;
   });
+  if (usdQ){
+    const qp = [16,43,139.67,299.67], qc = [1000,3000,12000,30000];
+    const qn = ['BASE 季付折算','STAR 季付折算','PRO 季付折算','APEX 季付折算'];
+    const qt = qn.map((n,i)=>T(n,Q,qp[i],usdQ[i],{credits:qc[i],crs,src:SRC.oiioii,date:D08,note:'12-08 旧值·待复核（BASE 即发已改 200、月付已改 $3）'}));
+    tiers.splice(1,0,qt[0]); tiers.splice(4,0,qt[1]); tiers.splice(7,0,qt[2]); tiers.splice(10,0,qt[3]);
+  }
   const g = {id:'oiioii', name:'OiiOii', role:'judge', tags:['仅即发积分口径'],
-    note:'不含签到赠送积分；APEX 年付买 1 年得 15 个月，按实发月数摊。' + (opts.note||''),
+    note:'不含签到赠送；BASE 即发 200/周期、$3/月（12-16 复核，原 1,000 / $20，降价或促销待复核）；APEX 年付买 1 年得 15 个月按实发摊；31 天过期不结转。含签到口径（BASE）$/秒 ≈ 本表 ×0.392，该口径下部分规格判定翻转，见模块一口径说明。' + (opts.note||''),
     base:'BASE 月付', top:'APEX 年付（实发15个月）', tiers};
   if (opts.promo && opts.promo.expired){ g.tags.push('活动已到期·未复核'); g.excludedNote = '全档限时 9 折已于 2026-12-11 11:59（北京时间）到期且未复核，不参与当前最低价判定。'; }
   return g;
+}
+/* Pippit 阶梯（新加坡区 S$；按更新包 ≈US$0.0089/积分（Starter）隐含汇率折算） */
+const PIPPIT_RATE = 0.0089/(19/1575);
+function pippitGroup(crs, note){
+  const rows = [['Starter 月付',M,19,1575],['Plus 月付',M,46,3885]];
+  const tiers = rows.map(r=>T(r[0],r[1],r[2], r[2]/r[3]*PIPPIT_RATE*crs, {credits:r[3], crs, priceCur:'S$', src:SRC.pippit, date:D16, note:'S$ 原价；按更新包 ≈US$0.0089/积分（Starter）隐含汇率折算，美国区价待补'}));
+  return {id:'pippit', name:'Pippit', role:'judge', tags:['新加坡区 S$ 折算','会员专属'],
+    note:'Starter S$19/1,575 分、Plus S$46/3,885 分；Pro S$101 起/8,645–59,000 分待补；年付未披露；免费账号可见全部费率但生成需会员。' + (note||''),
+    base:'Starter 月付', top:null, tiers};
+}
+function pippitEmpty(note){
+  return {id:'pippit', name:'Pippit', role:'judge', tags:['未接入'], note:note||'Pippit 未接入该模型（12-16 实测）。', base:null, top:null, tiers:[]};
 }
 /* Creatify 阶梯 */
 function creatifyGroup(usdM, usdY, crs, modelNote){
@@ -454,9 +476,11 @@ function refGroup(id, name, tags, note, tiers, src, date){
     tiers: tiers.map(r=>T(r[0], r[1], r[2], r[3], Object.assign({src, date}, r[4]||{})))};
 }
 const PROMO = {
-  oiiHW:{label:'限时折扣：STAR 8折 / PRO 6折 / APEX 2折（BASE 无折扣，官网未写截止日）', active:true},
+  oiiHW:{label:'限时折扣：STAR 8折 / PRO 6折 / APEX 3折（70% off，12-16 观测；BASE 无折扣；未写截止日）', active:true},
   oiiMagi:{label:'MAGI-2 限时 5 折（官网未写截止日）', active:true},
+  oiiSD20:{label:'Seedance 2.0 档内限时 5 折：PRO / APEX（12-16 观测，未写截止日）', active:true},
   oiiPrime:{label:'Prime 全档限时 9 折', end:'2026-12-11T11:59:00+08:00', expired:true},
+  hfHW:{label:'全站促销 Up to 75% OFF：HappyWan / Prime 扣率折扣价（12-16 登录实测；截止日未披露，到期后现价失效）', active:true},
   topHW:{label:'积分消耗 50% off 活动价（未写截止日）', active:true},
   topH3:{label:'H3 积分消耗 40% off 活动价（未写截止日）', active:true}
 };
@@ -470,8 +494,8 @@ const SPECS = {
     groups:[
       migooGroup([0.050000,0.040,0.045,0.035,0.039,0.030,0.034,0.025,0.025,0.019250], null,
         {'basic(trial) 月付':0.050000, 'ultra 年付':0.019250}),
-      hfGroup(1.5, null, D09, '生成页 5s = 7.5 积分，即 1.5 积分/秒（2026-12-09 登录读取）；套餐取 pricing.md 美国美元价，月付取续费价。'),
-      oiiGroup(6, [0.12000,0.09200,0.07800,0.07260], [0.09600,0.08600,0.06983,0.05993], [0.09100,0.08550,0.05500,0.04128]),
+      hfGroup(1.5, null, D16, '12-16 登录实测：480p 1.5 积分/秒（与 12-09 一致，无折扣）；5–15s。', SRC.hfGen16),
+      oiiGroup(6, [0.09600,0.08600,0.06983,0.05993], {note:' H3 Max 无档内折扣（12-16）。'}),
       creatifyGroup([0.13636,0.09821,0.06507,0.06500],[0.09091,0.06786,0.04521,0.04533],0.5),
       refGroup('runway-api','Runway Dev API',['API 按量','口径不同·仅参考'],'开发者 API 按量价，无套餐档位；与套餐折算口径不同，不参与总览判定。',[['Dev API 按量',A,null,0.050]],SRC.runwayDev,D08),
       refGroup('metaso','秘塔（H3，未标 Max）',['自部署开源权重','版本不可比'],'官方未标 Max，自部署开源权重；按次购买积分包、无月付/年付；标准通道 480p 6.82 积分/秒，超 15s 部分及优先通道 ×2；人民币按 6.6788 换算。',[
@@ -485,8 +509,8 @@ const SPECS = {
     access:{usd:0.060, label:'Migoo 接入价（basic 月付）', src:SRC.sheet, date:D08, note:'取「20261102-划线价」1.1 tab 第 226 行实扣 cost'},
     groups:[
       migooGroup([0.060,0.048,0.054,0.042,0.046,0.036,0.041,0.030,0.030,0.023]),
-      hfGroup(2.5, null, D09, '生成页 5s = 12.5 积分，即 2.5 积分/秒（2026-12-09 登录读取）；套餐取 pricing.md 美国美元价，月付取续费价。'),
-      oiiGroup(9, [0.18000,0.13800,0.11700,0.10890], [0.14400,0.12900,0.10475,0.08990], [0.13650,0.12825,0.08250,0.06192]),
+      hfGroup(2.5, null, D16, '12-16 登录实测：768p 2.5 积分/秒（与 12-09 一致，无折扣）；5–15s。', SRC.hfGen16),
+      oiiGroup(9, [0.14400,0.12900,0.10475,0.08990], {note:' H3 Max 无档内折扣（12-16）。'}),
       creatifyGroup([0.21818,0.15714,0.10411,0.10400],[0.14545,0.10857,0.07233,0.07253],0.8),
       refGroup('runway-api','Runway Dev API',['API 按量','口径不同·仅参考'],'开发者 API 按量价，与套餐折算口径不同，不参与总览判定。',[['Dev API 按量',A,null,0.080]],SRC.runwayDev,D08),
       refGroup('metaso','秘塔（H3，未标 Max）',['自部署开源权重','版本不可比'],'标准通道 768p 10.2 积分/秒，超 15s 部分及优先通道 ×2；版本不可比，仅参考。',[
@@ -501,12 +525,12 @@ const SPECS = {
     groups:[
       {id:'migoo', name:'Migoo', role:'judge', tags:['待补'], note:'Migoo H3 型号待核（用户截图），未确认接入标准版，报价待补。', base:null, top:null, tiers:[]},
       libtvGroup([0.092,0.091,0.088,0.086,0.083,0.083,0.083,0.081],[0.070,0.068,0.057,0.055,0.039,0.038,0.034,0.028],14,'H3 标准 768p 5s = 70 积分，即 14 积分/秒。'),
-      oiiGroup(8, [0.16000,0.12267,0.10400,0.09680], [0.12800,0.11467,0.09311,0.07991], [0.12133,0.11400,0.07333,0.05504], {note:' H3 标准模式。'}),
+      oiiGroup(8, [0.12800,0.11467,0.09311,0.07991], {note:' H3 标准模式（12-16 复核 8 积分/秒，2K 11）。'}),
       {id:'joggai', name:'JoggAI（H3 标准）', role:'judge', tags:['H3 标准'], note:'H3 标准 768p 60 积分/秒；首尾帧 Fast 模式另计（见模块二）。', base:'Starter 月付', top:'Creator 5 年付',
         tiers:[['Starter 月付',M,29,0.14500],['Starter 年付',Y,24,0.12000],['Creator 1 月付',M,49,0.13364],['Creator 1 年付',Y,40.66,0.11089],['Creator 2 月付',M,74,0.13455],['Creator 2 年付',Y,60.66,0.11029],['Creator 3 月付',M,98,0.13364],['Creator 3 年付',Y,80.66,0.10999],['Creator 4 月付',M,146,0.13273],['Creator 4 年付',Y,120.66,0.10969],['Creator 5 月付',M,238,0.12982],['Creator 5 年付',Y,199,0.10855]].map(r=>{const t=T(r[0],r[1],r[2],r[3],{crs:60,src:SRC.jogg,date:D08}); if(r[1]===Y)t.annualTotal=+(r[2]*12).toFixed(2); return t;})},
       runwayGroup([0.24000,0.15556,0.10000,0.10000],[0.19200,0.12444,0.08000,0.07971],10,'H3 标准 768p 10 积分/秒。'),
       creatifyGroup([0.21818,0.15714,0.10411,0.10400],[0.14545,0.10857,0.07233,0.07253],0.8,'H3 标准与 Max 同价（0.8 积分/秒）。'),
-      topviewGroup([0.10800,0.05280,0.03000,0.03360],'H3 积分消耗为 40% off 活动口径；Business 3,000 积分/年预发按 250/月摊；Ultra 年价 $599.90；无限模式另计。', PROMO.topH3)
+      topviewGroup([0.04320,0.02100,0.01200,0.01350],'12-16 登录实测：15s/768p 固定档 7.5→4.5 积分/次（40% off），即 0.3 积分/秒；$/积分沿用旧值 0.144/0.070/0.040/0.045，待复核；「H3 768p」是 Max 还是标准版待核。', PROMO.topH3)
     ]
   },
   'magi2-1080': {
@@ -515,9 +539,9 @@ const SPECS = {
     access:{usd:0.080, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'取 1.2 新积分 tab month·basic(trial) 实扣 cost'},
     groups:[
       migooGroup([0.080,0.064,0.072,0.056,0.062,0.048,0.054,0.040,0.040,0.031]),
-      hfGroup(2.5, [0.17593,0.17593,0.12292,0.06250,0.10750,0.03750,0.10417,0.03333,0.10417,0.03194], D08, '网页 MAGI-2 2.5 积分/秒（10s 25 分）；月付取续费价，首月活动价另列于模块二。'),
+      hfGroup(2.5, [0.17593,0.17593,0.12292,0.06250,0.10750,0.03750,0.10417,0.03333,0.10417,0.03194], D16, '12-16 复核：MAGI-2 2.5 积分/秒（仅 1080p，4–30s），与 12-08 一致，无折扣；月付取续费价。'),
       libtvGroup([0.079,0.078,0.075,0.074,0.071,0.071,0.071,0.070],[0.060,0.059,0.049,0.047,0.034,0.033,0.029,0.023791],12,'MAGI-2 1080p 5s = 60 积分，即 12 积分/秒。'),
-      oiiGroup(8, [0.16000,0.12267,0.10400,0.09680], [0.12800,0.11467,0.09311,0.07991], [0.12133,0.11400,0.07333,0.05504], {promo:PROMO.oiiMagi, note:' MAGI-2 限时 5 折已含在折算价内。'}),
+      oiiGroup(8, [0.12800,0.11467,0.09311,0.07991], {promo:PROMO.oiiMagi, disc:[1,1,0.5,0.5], note:' MAGI-2 限时 5 折按 PRO/APEX 口径含入（BASE 无折扣）；折扣适用范围待复核。'}),
       {id:'vidmuse', name:'VidMuse（Sand.ai 自家）', role:'judge', tags:['模型方自家'], note:'MAGI-2 官方积分表 8 积分/秒，4 秒起；未含限时 $0.01/秒活动（12/7–1/2 每日 11–18 PT）与 MAGI-2 专属积分包（另列）。', base:'Pro 月付', top:'Studio 年付',
         tiers:[['Pro 月付',M,39,0.07800],['Pro 年付',Y,33,0.06600],['Ultra 月付',M,99,0.06600],['Ultra 年付',Y,83,0.05533],['Studio 月付',M,159,0.06360],['Studio 年付',Y,133,0.05320],['专属积分包 3400',P,30,0.07059,{note:'$30 购 3400 积分，需有效订阅，不含订阅费'}],['专属积分包 7200',P,60,0.06667,{note:'$60 购 7200 积分'}],['专属积分包 12800',P,100,0.06250,{note:'$100 购 12800 积分'}],['专属积分包 28000',P,200,0.05714,{note:'$200 购 28000 积分'}]].map(r=>{const t=T(r[0],r[1],r[2],r[3],Object.assign({crs:8,src:SRC.vidmuse,date:D08},r[4]||{})); if(r[1]===Y)t.annualTotal=r[2]*12; if(r[1]===P)t.tags=['一次性·需订阅']; return t;})},
       refGroup('api-magi','API 按量（参考）',['API 按量','口径不同·仅参考'],'模型方与第三方 API 按量价，无套餐档位，不参与总览判定。',[
@@ -531,10 +555,11 @@ const SPECS = {
     access:{usd:0.050, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08},
     groups:[
       migooGroup([0.050,0.040,0.045,0.035,0.039,0.030,0.034,0.025,0.025,0.019]),
-      hfGroup(null, [0.123,0.123,0.086,0.044,0.075,0.026,0.073,0.023,0.073,0.022], D08, '积分取官方博客 12-07 实测（16:9、开音频、无参考）；套餐为 pricing.md 美国美元价。'),
+      hfGroup(1, null, D16, '12-16 登录实测：480p 1 积分/秒（原 1.75），全站促销现价；2–45s 线性。', SRC.hfGen16, PROMO.hfHW),
       libtvGroup([0.059,0.058,0.056,0.055,0.053,0.053,0.053,0.052],[0.045,0.044,0.036,0.035,0.025,0.024,0.022,0.017843],9,'480p 5s = 45 积分，即 9 积分/秒；首页角标“限时14积分/秒”与生成框不一致，以生成框为准。'),
-      oiiGroup(5, [0.100,0.061,0.039,0.012], null, [0.076,0.057,0.028,0.00688], {promo:PROMO.oiiHW, note:' HappyWan 限时折扣已含在折算价内；APEX 年付按 15 个月 × 2 折摊。'}),
-      topviewGroup([0.108,0.053,0.030,0.034],'积分消耗为 50% off 活动价；API 输入视频另计。', PROMO.topHW),
+      oiiGroup(5, null, {promo:PROMO.oiiHW, disc:[1,0.8,0.6,0.3], note:' 12-16 档内折扣：STAR 8 折 / PRO 6 折 / APEX 3 折已含入；BASE 无折扣。'}),
+      {id:'topview', name:'Topview', role:'judge', tags:['仅45s/720p'], note:'12-16 实测 Topview 仅提供 45s/720p 固定档，无 480p。', base:null, top:null, tiers:[]},
+      pippitGroup(7,' HappyWan 480p 7 积分/秒（无折扣，会员专属）。'),
       refGroup('runway-hw','Runway（站内订阅）',['仅披露 1080p'],'站内只披露 1080p（20 积分/秒），480p 报价未披露。',[],SRC.runwayPricing,D08),
       refGroup('api-hw','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价，不参与总览判定。',[
         ['阿里官方 Model Studio',A,null,0.050,{src:SRC.ali}],['Runway Dev API',A,null,0.050,{src:SRC.runwayDev}],['EvoLink API',A,null,0.048,{src:SRC.evolink}]
@@ -547,10 +572,11 @@ const SPECS = {
     access:{usd:0.100, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08},
     groups:[
       migooGroup([0.100,0.080,0.090,0.070,0.077,0.060,0.068,0.050,0.050,0.039]),
-      hfGroup(null, [0.246,0.246,0.172,0.088,0.151,0.053,0.146,0.047,0.146,0.045], D08, '积分取官方博客 12-07 实测（16:9、开音频、无参考）；套餐为 pricing.md 美国美元价。'),
+      hfGroup(2, null, D16, '12-16 登录实测：720p 2 积分/秒（原 3.5），全站促销现价；2–45s 线性。', SRC.hfGen16, PROMO.hfHW),
       libtvGroup([0.119,0.117,0.113,0.111,0.107,0.107,0.106,0.105],[0.090,0.088,0.073,0.070,0.051,0.049,0.044,0.035687],18,'720p 5s = 90 积分，即 18 积分/秒。'),
-      oiiGroup(10, [0.200,0.123,0.078,0.024], null, [0.152,0.114,0.055,0.01376], {promo:PROMO.oiiHW, note:' HappyWan 限时折扣已含在折算价内。'}),
-      topviewGroup([0.144,0.070,0.040,0.045],'积分消耗为 50% off 活动价；API 输入视频另计。', PROMO.topHW),
+      oiiGroup(10, null, {promo:PROMO.oiiHW, disc:[1,0.8,0.6,0.3], note:' 12-16 档内折扣：STAR 8 折 / PRO 6 折 / APEX 3 折已含入；BASE 无折扣。'}),
+      topviewGroup([0.072,0.035,0.020,0.0225],'12-16 登录实测：45s/720p 固定档 36→22.5 积分/次（50% off），即 0.5 积分/秒；$/积分沿用旧值 0.144/0.070/0.040/0.045，待复核（按套餐实算 ≈0.36/0.176/0.100/0.112，差异大）；Text-to-Video 入口费率待复核。', PROMO.topHW),
+      pippitGroup(15,' HappyWan 720p 15 积分/秒（无折扣，会员专属）。'),
       refGroup('runway-hw','Runway（站内订阅）',['仅披露 1080p'],'站内只披露 1080p，720p 报价未披露。',[],SRC.runwayPricing,D08),
       refGroup('api-hw','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价，不参与总览判定。',[
         ['阿里官方 Model Studio',A,null,0.100,{src:SRC.ali}],['Runway Dev API',A,null,0.100,{src:SRC.runwayDev}],['EvoLink API',A,null,0.095,{src:SRC.evolink}]
@@ -563,10 +589,11 @@ const SPECS = {
     access:{usd:0.200, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08},
     groups:[
       migooGroup([0.200,0.160,0.180,0.140,0.155,0.121,0.135,0.101,0.101,0.077]),
-      hfGroup(null, [0.475,0.475,0.332,0.169,0.290,0.101,0.281,0.090,0.281,0.086], D08, '积分取官方博客 12-07 实测（16:9、开音频、无参考）；套餐为 pricing.md 美国美元价。'),
+      hfGroup(4, null, D16, '12-16 登录实测：1080p 4 积分/秒（原 6.75），全站促销现价；2–45s 线性；免费权益 1080p≤45s 月付 2 次/年付 4 次（沿用 12-14）。', SRC.hfGen16, PROMO.hfHW),
       libtvGroup([0.237,0.233,0.225,0.221,0.213,0.213,0.212,0.209],[0.179,0.176,0.146,0.141,0.101,0.098,0.088,0.071373],36,'1080p 5s = 180 积分，即 36 积分/秒。'),
-      oiiGroup(20, [0.400,0.245,0.156,0.048], null, [0.303,0.228,0.110,0.02752], {promo:PROMO.oiiHW, note:' HappyWan 限时折扣已含在折算价内。'}),
-      topviewGroup([0.360,0.176,0.100,0.112],'积分消耗为 50% off 活动价；API 输入视频另计。', PROMO.topHW),
+      oiiGroup(20, null, {promo:PROMO.oiiHW, disc:[1,0.8,0.6,0.3], note:' 12-16 档内折扣：STAR 8 折 / PRO 6 折 / APEX 3 折已含入；BASE 无折扣。'}),
+      {id:'topview', name:'Topview', role:'judge', tags:['仅45s/720p'], note:'12-16 实测 Topview 仅提供 45s/720p 固定档，无 1080p。', base:null, top:null, tiers:[]},
+      pippitGroup(29,' HappyWan 1080p 29 积分/秒（无折扣，会员专属）。'),
       runwayGroup([0.480,0.311,0.200,0.200],[0.384,0.249,0.160,0.15943],20,'站内 1080p 100 积分/5s，即 20 积分/秒。'),
       refGroup('api-hw','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价，不参与总览判定。',[
         ['阿里官方 Model Studio',A,null,0.200,{src:SRC.ali}],['Runway Dev API',A,null,0.200,{src:SRC.runwayDev}],['EvoLink API',A,null,0.190,{src:SRC.evolink}]
@@ -579,10 +606,11 @@ const SPECS = {
     access:{usd:0.068, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'其余档位按 H3 / MAGI-2 同一套折扣比例推算'},
     groups:[
       migooGroup([0.068,0.054,0.061,0.048,0.053,0.041,0.046,0.034,0.034,0.026], '接入价与 basic(trial) 月付按官方价，其余档位按 H3 / MAGI-2 同一套折扣比例。'),
-      {id:'higgsfield', name:'Higgsfield', role:'judge', tags:['未披露'], note:'官方博客只披露 720p / 1080p，480p 报价未披露。', base:null, top:null, tiers:[]},
+      hfGroup(1.5, null, D16, '12-16 登录实测：Prime 480p 1.5 积分/秒（原 2.25），全站促销现价；2–45s 线性。', SRC.hfGen16, PROMO.hfHW),
       libtvGroup([0.099,0.097,0.094,0.092,0.089,0.089,0.088,0.087],[0.075,0.073,0.061,0.059,0.042,0.041,0.037,0.029739],15,'Prime 480p 5s = 75 积分，即 15 积分/秒。'),
-      oiiGroup(8, [0.144,0.110,0.094,0.087], null, [0.109,0.103,0.066,0.050], {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折（至 12-11 11:59 北京时间）已到期且未复核，不参与当前最低价。'}),
-      topviewGroup([0.162,0.079,0.045,0.050],'Prime 积分为 1.8/3.6/7.2 每 4s；只披露年付。', null),
+      oiiGroup(8, null, {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折（至 12-11 11:59 北京时间）已到期且未复核，不参与当前最低价；APEX 70% off 是否覆盖 Prime 待复核。'}),
+      {id:'topview', name:'Topview', role:'judge', tags:['仅45s/720p'], note:'12-16 实测 Topview Prime 仅 45s/720p 固定档，无 480p。', base:null, top:null, tiers:[]},
+      pippitEmpty(),
       refGroup('runway-hwp','Runway（站内订阅）',['未披露'],'站内 Prime 积分价未披露。',[],SRC.runwayPricing,D08),
       refGroup('api-hwp','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价（Prime），不参与总览判定。',[
         ['阿里官方 Model Studio（Prime）',A,null,0.068,{src:SRC.ali}],['Runway Dev API（Prime）',A,null,0.068,{src:SRC.runwayDev}],['EvoLink API（Prime）',A,null,0.068,{src:SRC.evolink}]
@@ -595,10 +623,11 @@ const SPECS = {
     access:{usd:0.140, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'其余档位按 H3 / MAGI-2 同一套折扣比例推算'},
     groups:[
       migooGroup([0.140,0.112,0.126,0.098,0.108,0.084,0.095,0.071,0.071,0.054], '接入价与 basic(trial) 月付按官方价，其余档位按 H3 / MAGI-2 同一套折扣比例。'),
-      hfGroup(null, [0.334,0.334,0.234,0.119,0.204,0.071,0.198,0.063,0.198,0.061], D08, '官方博客 12-07 实测：5s 720p 23.75 积分（4.75 积分/秒）；套餐为 pricing.md 美国美元价。'),
+      hfGroup(3, null, D16, '12-16 登录实测：Prime 720p 3 积分/秒（原 4.75），全站促销现价；2–45s 线性。', SRC.hfGen16, PROMO.hfHW),
       libtvGroup([0.198,0.194,0.188,0.184,0.178,0.178,0.177,0.174],[0.149,0.146,0.122,0.117,0.084,0.082,0.073,0.059478],30,'Prime 720p 5s = 150 积分，即 30 积分/秒。'),
-      oiiGroup(15, [0.270,0.207,0.176,0.163], null, [0.205,0.192,0.124,0.093], {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折已到期且未复核，不参与当前最低价。'}),
-      topviewGroup([0.324,0.158,0.090,0.101],'Prime 积分为 1.8/3.6/7.2 每 4s；只披露年付。', null),
+      oiiGroup(15, null, {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折已到期且未复核，不参与当前最低价；APEX 70% off 是否覆盖 Prime 待复核。'}),
+      topviewGroup([0.15840,0.07700,0.04400,0.04950],'12-16 登录实测：Prime 45s/720p 固定档 49.5 积分/次，即 1.1 积分/秒（无折扣）；$/积分沿用旧值 0.144/0.070/0.040/0.045，待复核。', null),
+      pippitEmpty(),
       refGroup('runway-hwp','Runway（站内订阅）',['未披露'],'站内 Prime 积分价未披露。',[],SRC.runwayPricing,D08),
       refGroup('api-hwp','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价（Prime），不参与总览判定。',[
         ['阿里官方 Model Studio（Prime）',A,null,0.140,{src:SRC.ali}],['Runway Dev API（Prime）',A,null,0.140,{src:SRC.runwayDev}],['EvoLink API（Prime）',A,null,0.140,{src:SRC.evolink}]
@@ -611,10 +640,11 @@ const SPECS = {
     access:{usd:0.280, label:'Migoo 接入价（basic 月付 = 官方价）', src:SRC.sheet, date:D08, note:'其余档位按 H3 / MAGI-2 同一套折扣比例推算'},
     groups:[
       migooGroup([0.280,0.224,0.252,0.196,0.217,0.169,0.190,0.141,0.141,0.108], '接入价与 basic(trial) 月付按官方价，其余档位按 H3 / MAGI-2 同一套折扣比例。'),
-      hfGroup(null, [0.651,0.651,0.455,0.231,0.398,0.139,0.385,0.123,0.385,0.118], D08, '官方博客 12-07 实测：5s 1080p 46.25 积分（9.25 积分/秒）；套餐为 pricing.md 美国美元价。'),
+      hfGroup(6.5, null, D16, '12-16 登录实测：Prime 1080p 6.5 积分/秒（原 9.25），全站促销现价；2–45s 线性。', SRC.hfGen16, PROMO.hfHW),
       libtvGroup([0.395,0.389,0.375,0.369,0.356,0.356,0.354,0.349],[0.299,0.293,0.243,0.234,0.169,0.163,0.147,0.118957],60,'Prime 1080p 5s = 300 积分，即 60 积分/秒。'),
-      oiiGroup(30, [0.540,0.414,0.351,0.327], null, [0.410,0.385,0.248,0.186], {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折已到期且未复核，不参与当前最低价。'}),
-      topviewGroup([0.648,0.317,0.180,0.202],'Prime 积分为 1.8/3.6/7.2 每 4s；只披露年付。', null),
+      oiiGroup(30, null, {promo:PROMO.oiiPrime, note:' Prime 全档限时 9 折已到期且未复核，不参与当前最低价；APEX 70% off 是否覆盖 Prime 待复核。'}),
+      {id:'topview', name:'Topview', role:'judge', tags:['仅45s/720p'], note:'12-16 实测 Topview Prime 仅 45s/720p 固定档，无 1080p。', base:null, top:null, tiers:[]},
+      pippitEmpty(),
       refGroup('runway-hwp','Runway（站内订阅）',['未披露'],'站内 Prime 积分价未披露。',[],SRC.runwayPricing,D08),
       refGroup('api-hwp','API 按量（参考）',['API 按量','口径不同·仅参考'],'官方与第三方 API 按量价（Prime），不参与总览判定。',[
         ['阿里官方 Model Studio（Prime）',A,null,0.280,{src:SRC.ali}],['Runway Dev API（Prime）',A,null,0.280,{src:SRC.runwayDev}],['EvoLink API（Prime）',A,null,0.280,{src:SRC.evolink}]
@@ -622,43 +652,80 @@ const SPECS = {
     ]
   }
 };
-/* Seedance：Migoo 已接入，竞品报价待补 */
+/* Seedance：按分辨率拆规格；12-16 补入 OiiOii / Pippit / Higgsfield / Topview 竞品费率 */
 const SEEDANCE = [
-  {id:'seedance-25', name:'Seedance 2.5', access:{'480p':0.100,'720p':0.230,'1080p':0.570}},
-  {id:'seedance-20', name:'Seedance 2.0', access:{'480p':0.070,'720p':0.150,'1080p':0.370}},
-  {id:'seedance-25-flash', name:'Seedance 2.5 Flash', access:{'480p':0.070,'720p':0.150}},
-  {id:'seedance-20-fast', name:'Seedance 2.0 Fast', access:{'480p':0.020,'720p':0.041}},
-  {id:'seedance-20-mini', name:'Seedance 2.0 Mini', access:{'480p':0.010,'720p':0.019}}
+  {id:'sd25', name:'Seedance 2.5', mig:{'480p':0.100,'720p':0.230,'1080p':0.570},
+   oii:{'480p':10,'720p':22,'1080p':55}, hf:{'720p':7,'1080p':16}, tv:{'720p':1.5}, pip:{'480p':17,'720p':37,'1080p':67},
+   pipNote:{'1080p':' 1080p 原 91 积分/秒，12-16 降至 67。'}},
+  {id:'sd20', name:'Seedance 2.0', mig:{'480p':0.070,'720p':0.150,'1080p':0.370},
+   oii:{'480p':7,'720p':14,'1080p':35}, pip:{'720p':13,'1080p':36}, sd20:true,
+   pipNote:{'720p':' 720p 原 17、1080p 原 41，12-16 下调。'}},
+  {id:'sd25f', name:'Seedance 2.5 Flash', mig:{'480p':0.070,'720p':0.150},
+   oii:{'480p':8,'720p':17}, pip:{'480p':11,'720p':24}, pipNote:{'720p':' 最高 720p。'}},
+  {id:'sd20f', name:'Seedance 2.0 Fast', mig:{'480p':0.020,'720p':0.041},
+   oii:{'480p':5,'720p':11}, pip:{'480p':4,'720p':8}, sd20:true,
+   pipNote:{'480p':' 480p 原 7、720p 原 14，12-16 下调。'}},
+  {id:'sd20m', name:'Seedance 2.0 Mini', mig:{'480p':0.010,'720p':0.019},
+   oii:{'480p':4,'720p':8}, pip:{'480p':5,'720p':5}, sd20:true,
+   pipNote:{'720p':' 480p 原 7、720p 原 12；另有试用版 mini 720p 7 flat 未列。'}}
 ];
+const SD_IDS = [];
 SEEDANCE.forEach(s=>{
-  SPECS[s.id] = {series:'seedance', name:s.name, res:Object.keys(s.access).join(' / '), version:'Seedance',
-    official:{usd:null, label:'模型方官方 API 价', src:SRC.sheet, date:D08, note:'待补'},
-    access:{usd:null, label:'Migoo 接入价（按分辨率）', src:SRC.sheet, date:D09, note:Object.entries(s.access).map(([k,v])=>k+' $'+v.toFixed(3)+'/秒').join(' · ')},
-    seedance:s.access, groups:[]};
+  Object.keys(s.mig).forEach(res=>{
+    const id = s.id+'-'+res;
+    SD_IDS.push(id);
+    const groups = [
+      migooGroup([s.mig[res],null,null,null,null,null,null,null,null,null], '仅 basic(trial) 月付为官方价；其余档位待 Migoo 数据补充。')
+    ];
+    groups.push(oiiGroup(s.oii[res], null, s.sd20
+      ? {promo:PROMO.oiiSD20, disc:[1,1,0.5,0.5], note:' Seedance 2.0 档内限时 5 折（PRO/APEX，12-16）已含入；Fast/Mini 是否同享待复核。'}
+      : {note:' 无档内折扣（12-16）。'}));
+    if (s.hf && s.hf[res]){
+      groups.push(hfGroup(s.hf[res], null, D16, '12-16 登录实测：Seedance 2.5 '+res+' '+s.hf[res]+' 积分/秒，无折扣；5s 起。', SRC.hfGen16));
+    } else {
+      groups.push({id:'higgsfield', name:'Higgsfield', role:'judge', tags:[s.hf&&res==='480p'?'待补':'未接入'],
+        note: s.hf&&res==='480p' ? 'Higgsfield Seedance 2.5 480p 费率待补（12-16）。' : 'Higgsfield 未接入该模型/分辨率（12-16 实测仅 Seedance 2.5 720p/1080p）。',
+        base:null, top:null, tiers:[]});
+    }
+    if (s.tv && s.tv[res]){
+      groups.push(topviewGroup([0.216,0.105,0.060,0.0675],'12-16 登录实测：30s/720p 固定档 45 积分/次，即 1.5 积分/秒（无折扣）；$/积分沿用旧值 0.144/0.070/0.040/0.045，待复核。', null));
+    } else {
+      groups.push({id:'topview', name:'Topview', role:'judge', tags:['未接入'], note:'Topview 未接入该模型/分辨率（12-16 实测仅 HappyWan/Prime/H3/Seedance 2.5 固定档）。', base:null, top:null, tiers:[]});
+    }
+    if (s.pip && s.pip[res]){
+      groups.push(pippitGroup(s.pip[res], ' '+s.name+' '+res+' '+s.pip[res]+' 积分/秒（12-16 实测）。'+((s.pipNote&&s.pipNote[res])||'')));
+    } else {
+      groups.push(pippitEmpty('Pippit 未接入该模型/分辨率（12-16 实测）。'));
+    }
+    SPECS[id] = {series:'seedance', name:s.name+' '+res, res, version:'Seedance',
+      official:{usd:null, label:'模型方官方 API 价', src:SRC.sheet, date:D08, note:'待补'},
+      access:{usd:s.mig[res], label:'Migoo 接入价（basic 月付）', src:SRC.sheet, date:D09},
+      groups};
+  });
 });
 const SERIES = [
   {id:'h3', name:'H3', vendor:'MiniMax', specs:['h3-max-480','h3-max-768','h3-std-768']},
   {id:'magi2', name:'MAGI-2', vendor:'Sand.ai', specs:['magi2-1080']},
   {id:'happywan', name:'HappyWan', vendor:'阿里 · 普通版 / Prime', specs:['hw-480','hw-720','hw-1080','hwp-480','hwp-720','hwp-1080']},
-  {id:'seedance', name:'Seedance', vendor:'字节 · 竞品报价待补', specs:SEEDANCE.map(s=>s.id)}
+  {id:'seedance', name:'Seedance', vendor:'字节 · 12-16 补入竞品费率', specs:SD_IDS}
 ];
 
 /* ════════════ 模块二：平台查询数据 ════════════ */
 const PLATFORMS = {
   higgsfield:{
     name:'Higgsfield', site:'https://higgsfield.ai', region:'美国区美元价',
-    meta:'快照 2026-12-11（人工核实）· pricing.md 2026-12-14 读取',
+    meta:'快照 2026-12-11（人工核实）· pricing.md 2026-12-14 · 生成页登录实测 2026-12-16',
     plans:[
       {name:'Free', m:'$0', y:'—', credits:'0 / 周期', refill:'—', expiry:'—', roll:'—', note:'仅部分模型可用'},
-      {name:'Starter', m:'$19', y:'$228 / 年（月均 $19）', credits:'270 / 周期', refill:'自动充值 $1 = 18 分；一次性积分包价格以结账页为准', expiry:'订阅积分每周期末过期', roll:'不结转', src:SRC.userSnap, date:D11},
-      {name:'Plus', m:'$59（首月 $47）', y:'$420 / 年（12-11 快照）', credits:'1,200 / 周期', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', note:'⚠ pricing.md 2026-12-14 读取为 $360/年（月均 $30），与 12-11 快照不一致，待复核；模块一暂按工作簿 $30/月口径', src:SRC.userSnap, date:D11},
+      {name:'Starter', m:'$19', y:'$228 / 年（月均 $19）', credits:'270 / 周期（博客）', refill:'自动充值 $1 = 18 分；一次性积分包价格以结账页为准', expiry:'订阅积分每周期末过期', roll:'不结转', note:'⚠ 12-16 实时页为 200 分，与博客 270 冲突，待复核；模块一暂按 270', src:SRC.userSnap, date:D11},
+      {name:'Plus', m:'$59（首月 $47）', y:'$420 / 年（12-11 快照）', credits:'1,200 / 周期（博客）', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', note:'⚠ pricing.md 12-14 为 $360/年（月均 $30），与 12-11 快照不一致；12-16 实时页 1,000 分 vs 博客 1,200，待复核；模块一暂按 $30/月、1,200 分', src:SRC.userSnap, date:D11},
       {name:'Ultra 3000', m:'$129（首月 $79）', y:'$540 / 年（月均 $45）', credits:'3,000 / 周期', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', src:SRC.hfPricing, date:D14},
       {name:'Ultra 6000', m:'$250（首月 $150）', y:'$960 / 年（月均 $80）', credits:'6,000 / 周期', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', src:SRC.hfPricing, date:D14},
       {name:'Ultra 9000', m:'$375（首月 $225）', y:'$1,380 / 年（月均 $115）', credits:'9,000 / 周期', refill:'同上', expiry:'订阅积分每周期末过期', roll:'不结转', src:SRC.hfPricing, date:D14},
       {name:'Team（每席，2–9 席）', m:'$55 / 席（标价 $79）', y:'$539.98 / 席 / 年（月均 $45）', credits:'1,000 / 席 / 周期', refill:'Team 页手动充值 / 自动充值', expiry:'每周期末过期', roll:'不结转', src:SRC.hfPricing, date:D14},
       {name:'Scale（每席，5–15 席）', m:'$119.99 / 席（标价 $215）', y:'$960.02 / 席 / 年（月均 $80）', credits:'2,500 / 席 / 周期', refill:'同上', expiry:'每周期末过期', roll:'首月未用完积分可结转至次月（Scale 奖励积分）', src:SRC.hfPricing, date:D14}
     ],
-    planNote:'年付积分每 30 天刷新一次；月付按购买日每月同日刷新。自动充值 $1 = 18 分（帮助页）；一次性积分包价格以结账页为准，两者分别展示。',
+    planNote:'年付积分每 30 天刷新一次；月付按购买日每月同日刷新。自动充值 $1 = 18 分（帮助页）；一次性积分包价格以结账页为准，两者分别展示。12-16 实测：生成按钮格式「生成 ✦ 划线原价 现价」，全站促销 Up to 75% OFF，截止日未披露，到期后现价失效；URL slug 直进 happy-wan / happy-wan-prime / magi_2 / seedance_2_5 / minimax_h3*。',
     free:[
       {t:'Happy Wan 免费生成', d:'1080p 及以下、≤45s：月付套餐 2 次 / 年付套餐 4 次', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14},
       {t:'Nano Banana 3 免费生成', d:'2K 及以下 5 次（各付费套餐）', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14},
@@ -670,38 +737,48 @@ const PLATFORMS = {
       {t:'Team / Scale 限时 Unlimited', d:'Team：Seedance 2.0 720p ≤15s，月付 7 天 / 年付 14 天；Scale：Seedance 2.5 720p ≤25s，月付 7 天 / 年付 30 天；Scale 年付另有 Kling 3.0 7 天无限', channel:'仅 higgsfield.ai 站内', src:SRC.hfPricing, date:D14}
     ],
     rules:[
-      {model:'MAGI-2', type:'视频', res:'1080p', dur:'10s / 15s / 30s', cond:'—', cost:'25 分 / 37.5 分 / 75 分（2.5 积分/秒）', src:SRC.hfBlogMagi, date:D11},
+      {model:'MAGI-2', type:'视频', res:'1080p（仅）', dur:'4–30s', cond:'12-16 复核与旧值一致，无折扣', cost:'2.5 积分/秒', src:SRC.hfGen16, date:D16},
       {model:'Nano Banana 3', type:'图片', res:'1K / 2K / 4K / 8K', dur:'每张', cond:'Thinking Medium · PNG · 3:4', cost:'1.25 / 1.75 / 3.5 / 11 分每张', src:SRC.hfBlogNb, date:D11},
-      {model:'H3 Max', type:'视频', res:'480p', dur:'按秒', cond:'生成页读数', cost:'1.5 积分/秒（5s = 7.5 分）', src:SRC.hfGen, date:D09},
-      {model:'H3 Max', type:'视频', res:'768p', dur:'按秒', cond:'生成页读数', cost:'2.5 积分/秒（5s = 12.5 分）', src:SRC.hfGen, date:D09},
-      {model:'HappyWan Prime', type:'视频', res:'720p / 1080p', dur:'5s', cond:'博客 12-07 实测', cost:'23.75 分 / 46.25 分每 5s', src:SRC.sheet, date:D08},
-      {model:'HappyWan（普通版）', type:'视频', res:'480p / 720p / 1080p', dur:'—', cond:'博客 12-07 实测（16:9、开音频、无参考）', cost:'具体扣分数值待补（折算价见模块一）', src:SRC.sheet, date:D08},
+      {model:'H3 Max', type:'视频', res:'480p / 768p', dur:'5–15s', cond:'12-16 复核不变，无折扣', cost:'1.5 / 2.5 积分/秒', src:SRC.hfGen16, date:D16},
+      {model:'H3 标准', type:'视频', res:'2K', dur:'5–15s', cond:'促销现价（原 4）', cost:'2 积分/秒', src:SRC.hfGen16, date:D16},
+      {model:'H3 Highspeed', type:'视频', res:'480p / 768p', dur:'—', cond:'无折扣', cost:'1.25 / 2 积分/秒', src:SRC.hfGen16, date:D16},
+      {model:'H3 Lite', type:'视频', res:'480p', dur:'—', cond:'无折扣', cost:'1 积分/秒', src:SRC.hfGen16, date:D16},
+      {model:'HappyWan（普通版）', type:'视频', res:'480p / 720p / 1080p', dur:'2–45s', cond:'全站促销现价（原 1.75 / 3.5 / 6.75），随时长线性', cost:'1 / 2 / 4 积分/秒', src:SRC.hfGen16, date:D16},
+      {model:'HappyWan Prime', type:'视频', res:'480p / 720p / 1080p', dur:'2–45s', cond:'全站促销现价（原 2.25 / 4.75 / 9.25），随时长线性', cost:'1.5 / 3 / 6.5 积分/秒', src:SRC.hfGen16, date:D16},
+      {model:'Seedance 2.5', type:'视频', res:'720p / 1080p', dur:'5s 起', cond:'无折扣；480p 费率待补', cost:'7 / 16 积分/秒', src:SRC.hfGen16, date:D16},
       {model:'Seedance 2.0 Fast / 2.0 Mini', type:'视频', res:'—', dur:'—', cond:'Starter 及以上可用', cost:'扣分待补', src:SRC.hfPricing, date:D14},
       {model:'其他模型', type:'—', res:'—', dur:'—', cond:'官网提示以生成按钮报价为准', cost:'以生成按钮报价为准', src:SRC.hfPricing, date:D14}
     ]
   },
   oiioii:{
     name:'OiiOii', site:'https://www.oiioii.ai', region:'美元版',
-    meta:'核价 2026-12-08 · 仅即发积分口径',
+    meta:'复核 2026-12-16（美国区官网）· 仅即发积分口径',
     plans:[
-      {name:'BASE', m:'$20', y:'月均 $15.17（年总额未披露）', credits:'即发 1,000 / 周期（含签到 1,310）', refill:'待补', expiry:'待补', roll:'待补', src:SRC.oiioii, date:D08},
-      {name:'STAR', m:'$46', y:'月均 $42.75', credits:'即发 3,000 / 周期（含签到 3,930）', refill:'待补', expiry:'待补', roll:'待补', src:SRC.oiioii, date:D08},
-      {name:'PRO', m:'$156', y:'月均 $110', credits:'即发 12,000 / 周期（含签到 13,550）', refill:'待补', expiry:'待补', roll:'待补', src:SRC.oiioii, date:D08},
-      {name:'APEX', m:'$363', y:'月均 $258（买 1 年得 15 个月）', credits:'即发 30,000 / 周期（含签到 31,860）', refill:'待补', expiry:'待补', roll:'待补', note:'季付折算：BASE $16 / STAR $43 / PRO $139.67 / APEX $299.67 每月', src:SRC.oiioii, date:D08}
+      {name:'BASE', m:'$3', y:'月均 $2（$24 / 年）', credits:'即发 200 / 周期（含签到 510）', refill:'待补', expiry:'31 天过期', roll:'不结转', note:'⚠ 原记 $20/月、即发 1,000（12-08）；现官网 $3 / 200，大幅降价或促销，待复核（优先级最高）', src:SRC.oiioii, date:D16},
+      {name:'STAR', m:'$46', y:'月均 $42.75', credits:'即发 3,000 / 周期（含签到 3,930）', refill:'待补', expiry:'31 天过期', roll:'不结转', src:SRC.oiioii, date:D16},
+      {name:'PRO', m:'$156', y:'月均 $110', credits:'即发 12,000 / 周期（含签到 13,550）', refill:'待补', expiry:'31 天过期', roll:'不结转', src:SRC.oiioii, date:D16},
+      {name:'APEX', m:'$363', y:'月均 $206.4（买 1 年得 15 个月）', credits:'即发 30,000 / 周期（含签到 31,860）', refill:'待补', expiry:'31 天过期', roll:'不结转', note:'⚠ 年付月均原记 $258（12-08）→ 现 $206.4；季付折算为 12-08 旧值待复核：BASE $16 / STAR $43 / PRO $139.67 / APEX $299.67 每月', src:SRC.oiioii, date:D16}
     ],
-    planNote:'模块一折算价仅按即发积分（不含签到赠送）；签到赠送 = 含签到月积分 − 即发积分（BASE 310 / STAR 930 / PRO 1,550 / APEX 1,860）。',
+    planNote:'模块一折算价仅按即发积分（不含签到赠送）；签到赠送 BASE 310 / STAR 930 / PRO 1,550 / APEX 1,860 每月。含签到口径（BASE）$/秒 ≈ 即发口径 ×0.392，该口径下 H3 Max 480/768、HappyWan 480/720 基础档判定翻转（竞品更低），两口径结论相反，见模块一。中国区为独立 CNY 定价（BASE ¥88/月起），不可与国际版混排。',
     free:[
-      {t:'每日签到赠送积分', d:'BASE 310 / STAR 930 / PRO 1,550 / APEX 1,860 每月（含签到口径与即发口径之差）', channel:'站内签到', src:SRC.oiioii, date:D08},
-      {t:'HappyWan 限时折扣', d:'STAR 8 折 / PRO 6 折 / APEX 2 折（BASE 无折扣），官网未写截止日', channel:'会员限时', src:SRC.oiioii, date:D08},
-      {t:'MAGI-2 限时 5 折', d:'全档 5 折，官网未写截止日', channel:'会员限时', src:SRC.oiioii, date:D08},
+      {t:'每日签到赠送积分', d:'BASE 310 / STAR 930 / PRO 1,550 / APEX 1,860 每月（含签到口径与即发口径之差）', channel:'站内签到', src:SRC.oiioii, date:D16},
+      {t:'HappyWan 档内限时折扣', d:'12-16 观测：STAR 8 折 / PRO 6 折（40% off）/ APEX 3 折（70% off）；BASE 无折扣；截止日未披露；APEX 70% off 是否覆盖 Prime 待复核', channel:'会员限时', src:SRC.oiioii, date:D16},
+      {t:'Seedance 2.0 档内限时 5 折', d:'PRO / APEX 50% off（12-16 观测，未写截止日）；Fast/Mini 是否同享待复核', channel:'会员限时', src:SRC.oiioii, date:D16},
+      {t:'MAGI-2 限时 5 折', d:'5 折活动（官网未写截止日）；适用范围待复核', channel:'会员限时', src:SRC.oiioii, date:D08},
       {t:'Prime 全档限时 9 折（已到期）', d:'至 2026-12-11 11:59 北京时间；到期后未经复核，不参与当前最低价', channel:'会员限时', src:SRC.oiioii, date:D08}
     ],
     rules:[
-      {model:'H3 Max', type:'视频', res:'480p / 768p', dur:'按秒', cond:'会员价', cost:'6 积分/秒（480p）· 9 积分/秒（768p）', src:SRC.oiioii, date:D08},
+      {model:'H3 Max', type:'视频', res:'480p / 768p', dur:'按秒', cond:'members only', cost:'6 / 9 积分/秒', src:SRC.oiioii, date:D16},
       {model:'H3 Max Turbo', type:'视频', res:'480p / 768p', dur:'按秒', cond:'会员价', cost:'3 积分/秒（480p）· 5 积分/秒（768p）', src:SRC.oiioii, date:D08},
-      {model:'H3 标准', type:'视频', res:'768p', dur:'按秒', cond:'会员价', cost:'8 积分/秒', src:SRC.oiioii, date:D08},
-      {model:'MAGI-2', type:'视频', res:'1080p', dur:'按秒', cond:'限时 5 折已含', cost:'8 积分/秒（折后口径）', src:SRC.oiioii, date:D08},
-      {model:'HappyWan / Prime', type:'视频', res:'480p–1080p', dur:'按秒', cond:'限时折扣见上', cost:'扣分数值待补（折算价见模块一）', src:SRC.sheet, date:D08}
+      {model:'H3 标准', type:'视频', res:'768p / 2K', dur:'按秒', cond:'members only', cost:'8 / 11 积分/秒', src:SRC.oiioii, date:D16},
+      {model:'MAGI-2', type:'视频', res:'1080p', dur:'按秒', cond:'members only；限时 5 折见上', cost:'8 积分/秒（原价）', src:SRC.oiioii, date:D16},
+      {model:'HappyWan', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'members only；档内折扣见上', cost:'5 / 10 / 20 积分/秒', src:SRC.oiioii, date:D16},
+      {model:'HappyWan Prime', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'members only', cost:'8 / 15 / 30 积分/秒', src:SRC.oiioii, date:D16},
+      {model:'Seedance 2.5', type:'视频', res:'480p / 720p / 1080p / 4K', dur:'按秒', cond:'members only', cost:'10 / 22 / 55 / 130 积分/秒', src:SRC.oiioii, date:D16},
+      {model:'Seedance 2.5 Flash', type:'视频', res:'480p / 720p', dur:'按秒', cond:'members only', cost:'8 / 17 积分/秒', src:SRC.oiioii, date:D16},
+      {model:'Seedance 2.0', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'members only；PRO/APEX 5 折见上', cost:'7 / 14 / 35 积分/秒', src:SRC.oiioii, date:D16},
+      {model:'Seedance 2.0 Fast', type:'视频', res:'480p / 720p', dur:'按秒', cond:'members only', cost:'5 / 11 积分/秒', src:SRC.oiioii, date:D16},
+      {model:'Seedance 2.0 Mini', type:'视频', res:'480p / 720p', dur:'按秒', cond:'members only', cost:'4 / 8 积分/秒', src:SRC.oiioii, date:D16}
     ]
   },
   creatify:{
@@ -790,7 +867,7 @@ const PLATFORMS = {
   },
   topview:{
     name:'Topview', site:'https://www.topview.ai', region:'美元价 · 仅披露年付',
-    meta:'核价 2026-12-08',
+    meta:'核价 2026-12-08 · 扣率登录实测 2026-12-16（Image-to-Video）',
     plans:[
       {name:'Plus', m:'仅年付', y:'月均 $36', credits:'100 / 月', refill:'待补', expiry:'待补', roll:'待补', src:SRC.topview, date:D08},
       {name:'Business', m:'仅年付', y:'月均 $44', credits:'3,000 / 年预发（按 250/月摊）', refill:'待补', expiry:'待补', roll:'待补', src:SRC.topview, date:D08},
@@ -798,17 +875,41 @@ const PLATFORMS = {
       {name:'Team（每席≥2席）', m:'仅年付', y:'月均 $56 / 席', credits:'500 / 席 / 月', refill:'待补', expiry:'待补', roll:'待补', src:SRC.topview, date:D08},
       {name:'Models API Business', m:'按量', y:'—', credits:'无套餐积分', refill:'$0.176 / 积分', expiry:'—', roll:'—', src:SRC.topviewApi, date:D08}
     ],
-    planNote:'只披露年付积分；HappyWan 积分消耗为 50% off 活动价，H3 为 40% off 活动口径；无限模式另计。',
+    planNote:'只披露年付积分；12-16 实测全部模型 👑 会员专属、按次扣分（固定时长/分辨率档），与其他平台积分/秒口径不同；HappyWan 50% off、H3 40% off 未写截止日；无限模式另计。⚠ 模块一 $/积分沿用旧值 0.144/0.070/0.040/0.045，待复核（按套餐实算 ≈0.36/0.176/0.100/0.112，差异大）；Text-to-Video 入口费率待复核。',
     free:[
-      {t:'HappyWan 50% off', d:'积分消耗 5 折活动价（未写截止日）', channel:'限时活动', src:SRC.topview, date:D08},
-      {t:'H3 40% off', d:'H3 积分消耗 4 折活动口径（未写截止日）', channel:'限时活动', src:SRC.topview, date:D08}
+      {t:'HappyWan 50% off', d:'积分消耗 5 折活动价（未写截止日；12-16 复核仍在）', channel:'限时活动', src:SRC.topviewGen, date:D16},
+      {t:'H3 40% off', d:'H3 积分消耗 4 折活动口径（未写截止日；12-16 复核仍在）', channel:'限时活动', src:SRC.topviewGen, date:D16}
     ],
     rules:[
-      {model:'HappyWan', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'50% off 活动价', cost:'折算 $0.108–0.360 / 秒（Plus 年付口径，见模块一）', src:SRC.topview, date:D08},
-      {model:'HappyWan Prime', type:'视频', res:'480p / 720p / 1080p', dur:'4s', cond:'—', cost:'1.8 / 3.6 / 7.2 分每 4s', src:SRC.sheet, date:D08},
-      {model:'H3 标准', type:'视频', res:'768p / 2K', dur:'按秒', cond:'40% off 活动口径', cost:'0.3 / 0.6 积分/秒', src:SRC.topview, date:D08},
+      {model:'HappyWan', type:'视频', res:'720p（单一档）', dur:'45s 固定', cond:'👑 会员专属；50% off（原价 36 分/次）', cost:'22.5 分/次（0.5 积分/秒）', src:SRC.topviewGen, date:D16},
+      {model:'HappyWan Prime', type:'视频', res:'720p（单一档）', dur:'45s 固定', cond:'👑 会员专属；无折扣', cost:'49.5 分/次（1.1 积分/秒）', src:SRC.topviewGen, date:D16},
+      {model:'MiniMax H3（版本待核）', type:'视频', res:'768p（单一档）', dur:'15s 固定', cond:'👑 会员专属；40% off（原价 7.5 分/次）；Max 还是标准版待核', cost:'4.5 分/次（0.3 积分/秒）', src:SRC.topviewGen, date:D16},
+      {model:'Seedance 2.5', type:'视频', res:'720p（单一档）', dur:'30s 固定', cond:'👑 会员专属；无折扣', cost:'45 分/次（1.5 积分/秒）', src:SRC.topviewGen, date:D16},
       {model:'minimax-h3（版本待核）', type:'视频', res:'480p', dur:'按秒', cond:'Models API Business；与 MiniMax 标准 H3 公开规格不一致', cost:'$0.0264 / 秒', src:SRC.topviewApi, date:D08},
       {model:'MAGI-2', type:'视频', res:'1080p', dur:'按秒', cond:'API Text to Video；页面标示 12% off，音频开关同价', cost:'$0.0704 / 秒', src:SRC.topviewMagi, date:D08}
+    ]
+  },
+  pippit:{
+    name:'Pippit', site:'https://www.pippit.ai', region:'新加坡区 S$ 价 · 按隐含汇率折算美元',
+    meta:'登录实测 2026-12-16（新加坡区）',
+    plans:[
+      {name:'Free', m:'S$0', y:'—', credits:'每日赠分', refill:'—', expiry:'待补', roll:'待补', note:'免费账号可见全部费率，但生成需会员', src:SRC.pippit, date:D16},
+      {name:'Starter', m:'S$19', y:'未披露', credits:'1,575 / 周期', refill:'待补', expiry:'待补', roll:'待补', note:'S$0.0121/分 ≈ US$0.0089/分（更新包隐含汇率）', src:SRC.pippit, date:D16},
+      {name:'Plus', m:'S$46', y:'未披露', credits:'3,885 / 周期', refill:'待补', expiry:'待补', roll:'待补', src:SRC.pippit, date:D16},
+      {name:'Pro', m:'S$101 起', y:'未披露', credits:'8,645–59,000 / 周期', refill:'待补', expiry:'待补', roll:'待补', note:'档位细分待补', src:SRC.pippit, date:D16}
+    ],
+    planNote:'S$ 口径，与美元平台比较需换算；模块一按更新包 ≈US$0.0089/积分（Starter）隐含汇率折算；美国区价格待补。未接入 H3 / MAGI-2 / HappyWan Prime。',
+    free:[
+      {t:'每日赠分', d:'免费版每日赠送积分（数额待补）；HappyWan 等生成会员专属', channel:'站内', src:SRC.pippit, date:D16}
+    ],
+    rules:[
+      {model:'Seedance 2.5', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'1080p 原 91，12-16 降至 67', cost:'17 / 37 / 67 积分/秒', src:SRC.pippit, date:D16},
+      {model:'Seedance 2.5 Flash', type:'视频', res:'480p / 720p', dur:'按秒', cond:'最高 720p', cost:'11 / 24 积分/秒', src:SRC.pippit, date:D16},
+      {model:'Seedance 2.0', type:'视频', res:'720p / 1080p', dur:'按秒', cond:'原 17 / 41，12-16 下调', cost:'13 / 36 积分/秒', src:SRC.pippit, date:D16},
+      {model:'Seedance 2.0 Fast', type:'视频', res:'480p / 720p', dur:'按秒', cond:'原 7 / 14，12-16 下调', cost:'4 / 8 积分/秒', src:SRC.pippit, date:D16},
+      {model:'Seedance 2.0 Mini', type:'视频', res:'480p / 720p', dur:'按秒', cond:'原 7 / 12，12-16 下调', cost:'5 / 5 积分/秒', src:SRC.pippit, date:D16},
+      {model:'Seedance 2.0 mini（试用）', type:'视频', res:'720p', dur:'—', cond:'试用档', cost:'7 flat', src:SRC.pippit, date:D16},
+      {model:'HappyWan', type:'视频', res:'480p / 720p / 1080p', dur:'按秒', cond:'会员专属，无折扣', cost:'7 / 15 / 29 积分/秒', src:SRC.pippit, date:D16}
     ]
   },
   vidmuse:{
@@ -873,10 +974,10 @@ function judgeTier(g, col){
 /* 总览状态：完全由明细原始值计算 */
 function computeStatus(specId, col){
   const sp = SPECS[specId];
-  if (!sp || sp.seedance) return {st:'na', reason:'竞品报价待补'};
+  if (!sp) return {st:'na', reason:'竞品报价待补'};
   const migoo = sp.groups.find(g=>g.id==='migoo');
   const mt = judgeTier(migoo, col);
-  if (!mt) return {st:'na', reason: migoo && !migoo.tiers.length ? 'Migoo 报价待补' : '缺 Migoo 报价'};
+  if (!mt) return {st:'na', reason: migoo && !migoo.tiers.length ? 'Migoo 报价待补' : (col==='top' ? '待 Migoo 高档位数据' : '缺 Migoo 报价')};
   let best=null, bestG=null, bestTier=null; const expired=[];
   sp.groups.forEach(g=>{
     if (g.id==='migoo' || g.role!=='judge') return;
@@ -963,14 +1064,7 @@ function renderDetail(){
     ${bench}
     <div class="col-switch"><button class="col-btn ${state.col==='base'?'on':''}" onclick="setCol('base')">基础月付档</button><button class="col-btn ${state.col==='top'?'on':''}" onclick="setCol('top')">最高年付档</button></div>
   </div>`;
-  let body;
-  if (sp.seedance){
-    body = `<div class="card"><div class="pc-name" style="margin-bottom:8px">Migoo 接入价（$/秒）</div>
-      <div class="tbl-scroll"><table class="q" style="min-width:420px"><thead><tr><th>分辨率</th>${Object.keys(sp.seedance).map(r=>`<th>${esc(r)}</th>`).join('')}</tr></thead>
-      <tbody><tr><td>折算单价</td>${Object.values(sp.seedance).map(v=>`<td class="mono">$${v.toFixed(3)}</td>`).join('')}</tr></tbody></table></div>
-      <div class="pc-note" style="padding:10px 0 0">来源：${srcLink(SRC.sheet)} · 1.2 新积分 tab month·basic(trial) 实扣 cost（${fmtDay(D09)}）。竞品报价待补，暂不参与竞争力判定。</div></div>`;
-  } else {
-    const cards = sp.groups.map(g=>{
+  const cards = sp.groups.map(g=>{
       const isMigoo = g.id==='migoo';
       const hlKey = state.col==='base' ? g.base : g.top;
       const tags = (g.tags||[]).map(t=>`<span class="pc-tag ${t.includes('到期')?'off':t.includes('不可比')||t.includes('仅参考')||t.includes('待补')||t.includes('未披露')?'warn':'info'}">${esc(t)}</span>`).join('');
@@ -982,8 +1076,9 @@ function renderDetail(){
           g.tiers.map((t,i)=>{
             const hl = hlKey && t.name===hlKey;
             const exp = promoExpired(t.promo);
-            const priceTxt = t.price==null ? '—' : '$'+(+t.price).toLocaleString('en-US',{maximumFractionDigits:2});
-            const annual = t.cycle===Y && t.annualTotal!=null ? `<small>年总额 $${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}</small>` : (t.cycle===Q?'<small>季付月均折算</small>':t.cycle===P?'<small>一次性充值额</small>':t.cycle===A?'<small>按量·无档位</small>':'');
+            const cur = t.priceCur || '$';
+            const priceTxt = t.price==null ? '—' : cur+(+t.price).toLocaleString('en-US',{maximumFractionDigits:2});
+            const annual = t.cycle===Y && t.annualTotal!=null ? `<small>年总额 ${cur}${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}</small>` : (t.cycle===Q?'<small>季付月均折算</small>':t.cycle===P?'<small>一次性充值额</small>':t.cycle===A?'<small>按量·无档位</small>':'');
             const mini = exp?'<span class="mini-tag expired">已到期</span>':(t.promo?'<span class="mini-tag promo">活动</span>':'') + (t.months?'<span class="mini-tag gift">赠月</span>':'');
             const cyc = /月付|年付|季付/.test(t.name) ? '' : cycTag(t.cycle);
             return `<tr class="tier ${hl?'hl':''} ${exp?'expired':''}" onclick="showPop(event,'${state.spec}','${g.id}',${i})">
@@ -996,9 +1091,8 @@ function renderDetail(){
       return `<div class="plat-card ${isMigoo?'migoo':''} ${g.role==='ref'?'ref':''}">
         <div class="pc-head"><span class="pc-name">${esc(g.name)}</span>${tags}</div>${note}${rows}</div>`;
     }).join('');
-    body = `<div class="plat-scroll">${cards}</div>
+  const body = `<div class="plat-scroll">${cards}</div>
       <div class="detail-foot">高亮行 = 当前「${colName}」对应的各平台档位。单价默认显示三位小数；点击任意行查看精确值、来源与核价日期。虚线卡片为口径不同或版本不可比的参考报价，不参与总览判定。Migoo 固定在左侧，平台较多时可横向滚动。</div>`;
-  }
   el.innerHTML = head + body;
 }
 
@@ -1013,7 +1107,7 @@ function showPop(ev, specId, gid, idx){
     <div class="p-t">${esc(g.name)} · ${esc(t.name)}</div>
     <div class="p-v">$${fmt6(t.usd)} <small>$/秒（原始值）</small></div>
     <div class="p-row"><b>显示值：</b>$${fmt3(t.usd)} /秒${t.usd!=null && +t.usd.toFixed(3)!==+t.usd.toFixed(6)?'（与原始值不同，判定按原始值）':''}</div>
-    ${t.price!=null?`<div class="p-row"><b>套餐售价：</b>$${(+t.price).toLocaleString('en-US',{maximumFractionDigits:2})}/月${t.annualTotal!=null?` · 年付总额 $${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}`:''}${t.months?` · 实发 ${t.months} 个月`:''}</div>`:''}
+    ${t.price!=null?`<div class="p-row"><b>套餐售价：</b>${t.priceCur||'$'}${(+t.price).toLocaleString('en-US',{maximumFractionDigits:2})}/月${t.annualTotal!=null?` · 年付总额 ${t.priceCur||'$'}${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}`:''}${t.months?` · 实发 ${t.months} 个月`:''}${t.priceCur?` · 折算 $/秒按隐含汇率`:''}</div>`:''}
     ${t.credits!=null?`<div class="p-row"><b>月积分：</b>${t.credits.toLocaleString('en-US')}${t.crs!=null?` · ${t.crs} 积分/秒`:''}</div>`:''}
     ${t.promo?`<div class="p-row"><b>活动：</b>${esc(t.promo.label)}${exp?' · 已到期且未复核，不参与最低价':''}</div>`:''}
     ${t.note?`<div class="p-row"><b>备注：</b>${esc(t.note)}</div>`:''}
@@ -1076,9 +1170,10 @@ function clearModelFilter(){ state.modelFilter=''; renderQuery(); }
 /* ── 页脚 ── */
 function renderMeta(){
   document.getElementById('foot').innerHTML = `
-    数据来源：Google Sheet「H3 与 MAGI-2 竞品价格对比（2026-12-08）」（<a href="${SHEET_URL}" target="_blank" rel="noopener noreferrer">工作簿</a>）+ Higgsfield 2026-12-11 美国区人工核实快照 + 官网 pricing.md（2026-12-14 读取）。<br>
+    数据来源：Google Sheet「H3 与 MAGI-2 竞品价格对比（2026-12-08）」（<a href="${SHEET_URL}" target="_blank" rel="noopener noreferrer">工作簿</a>）+ Higgsfield 2026-12-11 美国区人工核实快照 + 官网 pricing.md（2026-12-14 读取）+ 数据更新包 2026-12-16（Higgsfield / Topview / Pippit 登录实测、OiiOii 美国区官网复核）。<br>
     某条报价的核价日期与快照日期不同时，以该记录自身日期为准；不同日期、地区或优惠条件的报价保留各自来源，未静默合并。Higgsfield Plus 年付存在 12-11 快照（$420）与 pricing.md 12-14（$360）两个口径，已在模块二标注待复核。<br>
-    折算口径：$/秒 = 档位售价 ÷ 档位积分可生成秒数（积分全部用完摊销）；年付月均 = 年价 ÷ 12，赠月按实发月数摊；OiiOii 仅即发积分（不含签到赠送）；LibTV / 秘塔人民币按 6.6788 换算。<br>
+    折算口径：$/秒 = 档位售价 ÷ 档位积分可生成秒数（积分全部用完摊销）；年付月均 = 年价 ÷ 12，赠月按实发月数摊；OiiOii 仅即发积分（不含签到赠送，含签到口径见模块一警示）；LibTV / 秘塔人民币按 6.6788 换算；Pippit 新加坡区 S$ 按更新包隐含汇率（≈US$0.0089/积分 Starter）折算。<br>
+    待复核（12-16）：OiiOii BASE $20→$3 性质；APEX 70% off 是否覆盖 Prime；Higgsfield 促销截止日与 Starter/Plus 积分额度（200/1,000 vs 270/1,200）；Topview $/积分与 H3 版本归属、T2V 入口费率；Pippit 美国区价格。<br>
     替换数据：修改本页 &lt;script&gt; 顶部 SPECS / PLATFORMS 数据对象即可日更或周更；总览状态由明细原始值实时计算，无需人工维护两份结论。`;
 }
 
