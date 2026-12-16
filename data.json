@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T01:33:25.483Z",
+    "generated_at": "2026-12-16T00:09:49.316Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 218,
-      "current": 212,
+      "events": 227,
+      "current": 221,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -8105,6 +8105,362 @@
           "url": "https://about.fb.com/br/news/2026/12/tendencias-de-marketing-digital-para-negocios-no-brasil-em-2027/"
         }
       ]
+    },
+    {
+      "id": "a37765096e11fa43",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-16",
+      "date": "2026-12-12",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield官方更新日志标注12月12日接入Mirelo SFX 2.0：可读取上传视频并生成匹配的音效、环境声和背景音乐，视频最长10分钟；支持音效与音乐多版本，并可选择混合或分离轨道。背景音乐默认关闭，生成时可另行开启。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Mirelo SFX 2.0"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Audio / SFX"
+        },
+        {
+          "label": "地区",
+          "value": "日志未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "91f506368f0d4aea",
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-16",
+      "date": "2026-12-16",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月16日，OiiOii英文官网基础计费表出现PixVerse V7：会员480p、720p、1080p、2K分别为每秒4、8、16、29积分；非会员栏均为Members only。套餐卡另列限时模型折扣，基础计费表未说明是否已包含这些折扣。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "PixVerse V7"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "套餐",
+          "value": "会员"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "020513a732ff99be",
+      "product_id": "jogg",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-16",
+      "date": "2026-12-16",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "JoggAI公开AI Lip Sync API与URL to Video API说明：前者将已有视频与音轨进行口型同步，后者从商品链接或直接提供的商品资料生成营销视频，并支持修改脚本、数字人、语言、时长、画幅和字幕；均采用提交任务后查询结果的异步流程。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "JoggAI官方API原页"
+        },
+        {
+          "label": "能力",
+          "value": "Lip Sync / URL to Video API"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JoggAI Lip Sync API原页",
+          "url": "https://www.jogg.ai/api/ai-lip-sync/"
+        },
+        {
+          "title": "JoggAI URL to Video API原页",
+          "url": "https://www.jogg.ai/api/url-to-video/"
+        }
+      ]
+    },
+    {
+      "id": "147c4957cbbc3a86",
+      "product_id": "jogg",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-16",
+      "date": "2026-12-16",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月16日，JoggAI Lip Sync API页面对符合新积分制条件的套餐列示每15秒125积分、每任务最低250积分；示例15秒和30秒均250积分，45秒375积分，60秒500积分。适用费率依套餐条件，符合资格的工作区可共用Web、API与MCP积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "API"
+        },
+        {
+          "label": "能力",
+          "value": "Lip Sync"
+        },
+        {
+          "label": "套餐",
+          "value": "符合新积分制条件的套餐"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "未明确"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JoggAI Lip Sync API原页",
+          "url": "https://www.jogg.ai/api/ai-lip-sync/"
+        }
+      ]
+    },
+    {
+      "id": "c33b2f87fcf6690b",
+      "product_id": "jogg",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-16",
+      "date": "2026-12-16",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月16日，JoggAI URL to Video API页面对新订阅的视频预览列示每15秒125积分，按15秒向上取整且每次最低250积分；15秒和30秒预览均250积分，60秒500积分。实际扣分可在任务结果中查看，符合资格的工作区可共用Web、API与MCP积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "API"
+        },
+        {
+          "label": "能力",
+          "value": "URL to Video preview"
+        },
+        {
+          "label": "套餐",
+          "value": "新订阅"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "未明确"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JoggAI URL to Video API原页",
+          "url": "https://www.jogg.ai/api/url-to-video/"
+        }
+      ]
+    },
+    {
+      "id": "a724bf13ef7bf28f",
+      "product_id": "jogg",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-16",
+      "date": "2026-12-16",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至2026年12月16日，JoggAI英文美元价格页FAQ将Team写为共3席（1位所有者及2位成员），每个额外成员席位19美元一次性支付。15日同一FAQ写2席及加席19美元/年；新FAQ未列明确生效日或现有订阅适用批次。",
+      "context": [
+        {
+          "label": "套餐",
+          "value": "Team"
+        },
+        {
+          "label": "渠道",
+          "value": "英文官网价格页FAQ"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "计费方式",
+          "value": "额外席位一次性费用"
+        },
+        {
+          "label": "地区",
+          "value": "页面未明确"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JoggAI 价格页",
+          "url": "https://www.jogg.ai/pricing/"
+        }
+      ]
+    },
+    {
+      "id": "1ac5f57dc25d6375",
+      "product_id": "manus",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-16",
+      "date": "2026-12-16",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Manus官方视频页说明可从需求、脚本、商品图片或自有素材开始，由Agent研究、编写分镜、生成片段并加入旁白和音乐；可继续对话修改，或在桌面Video Editor中通过时间线调整画面及独立音轨。所列模型包括Seedance 2.5、MiniMax H3、Wan 3.0 Prime和HappyWan，具体可用性与积分消耗依套餐。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Video / Video Editor"
+        },
+        {
+          "label": "渠道",
+          "value": "官方功能说明页"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manus视频生成与桌面编辑说明",
+          "url": "https://manus.im/features/video"
+        }
+      ]
+    },
+    {
+      "id": "02233de8daf30672",
+      "product_id": "manus",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-16",
+      "date": "2026-12-16",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Manus官方HappyWan模型页列出2至45秒视频及匹配音轨，支持480p、720p、1080p和16:9、9:16画幅；可添加最多50张参考图、10段视频和10段音频，或改用首尾帧。首尾帧模式与参考文件模式分别选择，套餐权限及积分消耗另按平台规则。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "渠道",
+          "value": "Manus官方模型页"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manus HappyWan官方模型页",
+          "url": "https://manus.im/models/happywan"
+        },
+        {
+          "title": "Manus视频生成与桌面编辑说明",
+          "url": "https://manus.im/features/video"
+        }
+      ]
+    },
+    {
+      "id": "e25ac63c58cf29a2",
+      "product_id": "genspark",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-16",
+      "date": "2027-01-01",
+      "date_role": "effective",
+      "effective_at": "2027-01-01",
+      "old": null,
+      "fact": "Genspark会员帮助页说明，自2027年1月1日起，对账单地址位于美国加利福尼亚州且适用税项的购买自动加收销售税；税率依账单地址及购买内容，结算总额和发票分别展示税额。该页称套餐基础价格不变，生效日前已支付的年费在下次续费时再按适用规则处理；App Store或Google Play购买的税由应用商店处理。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国加利福尼亚州账单地址"
+        },
+        {
+          "label": "渠道",
+          "value": "官网购买 / 应用商店分别处理"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "计费方式",
+          "value": "适用购买及续费"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        }
+      ]
     }
   ],
   "current": [
@@ -13755,6 +14111,290 @@
         {
           "title": "Meta巴西2027营销趋势中的Muse对话结账测试",
           "url": "https://about.fb.com/br/news/2026/12/tendencias-de-marketing-digital-para-negocios-no-brasil-em-2027/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield官方更新日志标注12月12日接入Mirelo SFX 2.0：可读取上传视频并生成匹配的音效、环境声和背景音乐，视频最长10分钟；支持音效与音乐多版本，并可选择混合或分离轨道。背景音乐默认关闭，生成时可另行开启。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Mirelo SFX 2.0"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield Audio / SFX"
+        },
+        {
+          "label": "地区",
+          "value": "日志未细分"
+        }
+      ],
+      "published_at": "2026-12-12",
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "截至2026年12月16日，OiiOii英文官网基础计费表出现PixVerse V7：会员480p、720p、1080p、2K分别为每秒4、8、16、29积分；非会员栏均为Members only。套餐卡另列限时模型折扣，基础计费表未说明是否已包含这些折扣。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "PixVerse V7"
+        },
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "套餐",
+          "value": "会员"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "jogg",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "JoggAI公开AI Lip Sync API与URL to Video API说明：前者将已有视频与音轨进行口型同步，后者从商品链接或直接提供的商品资料生成营销视频，并支持修改脚本、数字人、语言、时长、画幅和字幕；均采用提交任务后查询结果的异步流程。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "JoggAI官方API原页"
+        },
+        {
+          "label": "能力",
+          "value": "Lip Sync / URL to Video API"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "JoggAI Lip Sync API原页",
+          "url": "https://www.jogg.ai/api/ai-lip-sync/"
+        },
+        {
+          "title": "JoggAI URL to Video API原页",
+          "url": "https://www.jogg.ai/api/url-to-video/"
+        }
+      ]
+    },
+    {
+      "product_id": "jogg",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "截至2026年12月16日，JoggAI Lip Sync API页面对符合新积分制条件的套餐列示每15秒125积分、每任务最低250积分；示例15秒和30秒均250积分，45秒375积分，60秒500积分。适用费率依套餐条件，符合资格的工作区可共用Web、API与MCP积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "API"
+        },
+        {
+          "label": "能力",
+          "value": "Lip Sync"
+        },
+        {
+          "label": "套餐",
+          "value": "符合新积分制条件的套餐"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "未明确"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "JoggAI Lip Sync API原页",
+          "url": "https://www.jogg.ai/api/ai-lip-sync/"
+        }
+      ]
+    },
+    {
+      "product_id": "jogg",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "截至2026年12月16日，JoggAI URL to Video API页面对新订阅的视频预览列示每15秒125积分，按15秒向上取整且每次最低250积分；15秒和30秒预览均250积分，60秒500积分。实际扣分可在任务结果中查看，符合资格的工作区可共用Web、API与MCP积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "API"
+        },
+        {
+          "label": "能力",
+          "value": "URL to Video preview"
+        },
+        {
+          "label": "套餐",
+          "value": "新订阅"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "未明确"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "JoggAI URL to Video API原页",
+          "url": "https://www.jogg.ai/api/url-to-video/"
+        }
+      ]
+    },
+    {
+      "product_id": "jogg",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "截至2026年12月16日，JoggAI英文美元价格页FAQ将Team写为共3席（1位所有者及2位成员），每个额外成员席位19美元一次性支付。15日同一FAQ写2席及加席19美元/年；新FAQ未列明确生效日或现有订阅适用批次。",
+      "context": [
+        {
+          "label": "套餐",
+          "value": "Team"
+        },
+        {
+          "label": "渠道",
+          "value": "英文官网价格页FAQ"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "计费方式",
+          "value": "额外席位一次性费用"
+        },
+        {
+          "label": "地区",
+          "value": "页面未明确"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "JoggAI 价格页",
+          "url": "https://www.jogg.ai/pricing/"
+        }
+      ]
+    },
+    {
+      "product_id": "manus",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Manus官方视频页说明可从需求、脚本、商品图片或自有素材开始，由Agent研究、编写分镜、生成片段并加入旁白和音乐；可继续对话修改，或在桌面Video Editor中通过时间线调整画面及独立音轨。所列模型包括Seedance 2.5、MiniMax H3、Wan 3.0 Prime和HappyWan，具体可用性与积分消耗依套餐。",
+      "context": [
+        {
+          "label": "能力",
+          "value": "Video / Video Editor"
+        },
+        {
+          "label": "渠道",
+          "value": "官方功能说明页"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "Manus视频生成与桌面编辑说明",
+          "url": "https://manus.im/features/video"
+        }
+      ]
+    },
+    {
+      "product_id": "manus",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Manus官方HappyWan模型页列出2至45秒视频及匹配音轨，支持480p、720p、1080p和16:9、9:16画幅；可添加最多50张参考图、10段视频和10段音频，或改用首尾帧。首尾帧模式与参考文件模式分别选择，套餐权限及积分消耗另按平台规则。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "渠道",
+          "value": "Manus官方模型页"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "Manus HappyWan官方模型页",
+          "url": "https://manus.im/models/happywan"
+        },
+        {
+          "title": "Manus视频生成与桌面编辑说明",
+          "url": "https://manus.im/features/video"
+        }
+      ]
+    },
+    {
+      "product_id": "genspark",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "Genspark会员帮助页说明，自2027年1月1日起，对账单地址位于美国加利福尼亚州且适用税项的购买自动加收销售税；税率依账单地址及购买内容，结算总额和发票分别展示税额。该页称套餐基础价格不变，生效日前已支付的年费在下次续费时再按适用规则处理；App Store或Google Play购买的税由应用商店处理。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国加利福尼亚州账单地址"
+        },
+        {
+          "label": "渠道",
+          "value": "官网购买 / 应用商店分别处理"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "计费方式",
+          "value": "适用购买及续费"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-16",
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
         }
       ]
     }
