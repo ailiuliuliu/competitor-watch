@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T00:09:49.316Z",
+    "generated_at": "2026-12-17T00:04:17.712Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 227,
-      "current": 221,
+      "events": 234,
+      "current": 227,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -8461,6 +8461,258 @@
           "url": "https://www.genspark.ai/helpcenter/membership-plans"
         }
       ]
+    },
+    {
+      "id": "5c2e1989c595ff4c",
+      "product_id": "muse",
+      "field": "regions",
+      "field_label": "上线地区",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-17",
+      "date": "2026-12-15",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Meta 宣布 Muse 在印度开放 iOS 和 WhatsApp 入口，Android 版预告后续推出。首批合作近 20 个品牌，支持通过 Swiggy 点餐、Instamart 配送杂货、BigBasket 组建购物车。购买或预订前需用户批准。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "印度"
+        },
+        {
+          "label": "渠道",
+          "value": "iOS / WhatsApp"
+        }
+      ],
+      "sources": [
+        {
+          "title": "印度品牌及购物授权",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/"
+        },
+        {
+          "title": "印度地区上线",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
+        }
+      ]
+    },
+    {
+      "id": "e861eae890208c70",
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 2,
+      "recorded_at": "2026-12-17",
+      "date": "2026-12-16",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Meta 发布 Muse Video 2 和 Muse Image 2。Muse 可按一次请求生成并拼接多场景视频，单段最长 30 秒，支持同步音频、参考图或视频及片段续写。开发者也可通过 Meta Model API 和 Muse Code 调用模型。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Muse Video 2 / Image 2"
+        },
+        {
+          "label": "渠道",
+          "value": "Muse 及开发者接口"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Muse Image 2与Video 2",
+          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+        }
+      ]
+    },
+    {
+      "id": "f9da628cece0c501",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-17",
+      "date": "2026-12-16",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 接入 Meta Muse Image 2.0 和 Video 2.0。图片生成与编辑最多用 10 张参考图，视频最长 30 秒，支持原生音频、编辑和续写。Video 2.0 生成推广价为每秒 1 积分，活动至 2026 年 12 月 22 日。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Meta Muse 2.0"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield"
+        },
+        {
+          "label": "促销",
+          "value": "视频限时推广价"
+        },
+        {
+          "label": "币种",
+          "value": "积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "每秒"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Muse 2.0接入及限时价格",
+          "url": "https://higgsfield.ai/blog/muse-2-0-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "id": "e18d49ae96c7869e",
+      "product_id": "sparky",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 3,
+      "recorded_at": "2026-12-17",
+      "date": "2026-12-16",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Walmart 美国站 12 月 16 日介绍，用户可在 Walmart App 与 Sparky 语音对话，结合库存、评论和个人需求筛选商品，也可将多张清单照片或截图合并成一张购物清单。可选择加购配送或查看店内货架位置。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "Walmart App 语音与清单"
+        }
+      ],
+      "sources": [
+        {
+          "title": "美国节日语音选购与合并清单",
+          "url": "https://corporate.walmart.com/news/2026/12/holiday-hacks-delivered"
+        }
+      ]
+    },
+    {
+      "id": "196e98304c1ff5d5",
+      "product_id": "amazon",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-17",
+      "date": "2026-12-16",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Amazon 12 月 16 日宣布 Echo Show 16 在美国开始发货。设备可在收藏栏放置购物入口，Alexa 可在选购对话中展示商品比较表、选购要点和详情链接。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "Echo Show 16"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Echo Show 16上市与入口",
+          "url": "https://www.aboutamazon.com/news/devices/echo-show-16-setup-features"
+        },
+        {
+          "title": "Echo Show 16商品对比",
+          "url": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display"
+        }
+      ]
+    },
+    {
+      "id": "5b345eab13646947",
+      "product_id": "oiioii",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-17",
+      "date": "2026-12-17",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OiiOii 英文官网提供 Model Arena 视频模型评测入口，使用相同提示词，从画质、运动、一致性和提示词遵循度四方面评分，并接受用户投票。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网 Model Arena"
+        }
+      ],
+      "sources": [
+        {
+          "title": "模型评测与用户投票",
+          "url": "https://www.oiioii.ai/arena"
+        }
+      ]
+    },
+    {
+      "id": "cc1ecb2848b35590",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-17",
+      "date": "2026-12-17",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "截至2026年12月14日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月12日同来源快照相比，多档首期优惠金额降低；绝对生效日与购买资格未列，税费另计，其他地区以当地页面为准。",
+      "fact": "截至2026年12月17日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/119美元/月、540/960/1428美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月16日读取的美国报价相比，Ultra 9000积分档年付优惠价由1380升至1428美元，月付报价不变。税费另计。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "官网pricing.md"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付与年付分列"
+        },
+        {
+          "label": "促销",
+          "value": "页面列优惠价与原价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
     }
   ],
   "current": [
@@ -13018,7 +13270,7 @@
       "product_id": "higgsfield",
       "field": "pricing",
       "field_label": "定价",
-      "value": "截至2026年12月14日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月12日同来源快照相比，多档首期优惠金额降低；绝对生效日与购买资格未列，税费另计，其他地区以当地页面为准。",
+      "value": "截至2026年12月17日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/119美元/月、540/960/1428美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月16日读取的美国报价相比，Ultra 9000积分档年付优惠价由1380升至1428美元，月付报价不变。税费另计。",
       "context": [
         {
           "label": "地区",
@@ -13042,7 +13294,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-17",
       "sources": [
         {
           "title": "Higgsfield官方美国美元Markdown价格页",
@@ -14395,6 +14647,166 @@
         {
           "title": "Genspark 会员规则",
           "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        }
+      ]
+    },
+    {
+      "product_id": "muse",
+      "field": "regions",
+      "field_label": "上线地区",
+      "value": "Meta 宣布 Muse 在印度开放 iOS 和 WhatsApp 入口，Android 版预告后续推出。首批合作近 20 个品牌，支持通过 Swiggy 点餐、Instamart 配送杂货、BigBasket 组建购物车。购买或预订前需用户批准。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "印度"
+        },
+        {
+          "label": "渠道",
+          "value": "iOS / WhatsApp"
+        }
+      ],
+      "published_at": "2026-12-15",
+      "last_verified": "2026-12-17",
+      "sources": [
+        {
+          "title": "印度品牌及购物授权",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/"
+        },
+        {
+          "title": "印度地区上线",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
+        }
+      ]
+    },
+    {
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Meta 发布 Muse Video 2 和 Muse Image 2。Muse 可按一次请求生成并拼接多场景视频，单段最长 30 秒，支持同步音频、参考图或视频及片段续写。开发者也可通过 Meta Model API 和 Muse Code 调用模型。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Muse Video 2 / Image 2"
+        },
+        {
+          "label": "渠道",
+          "value": "Muse 及开发者接口"
+        }
+      ],
+      "published_at": "2026-12-16",
+      "last_verified": "2026-12-17",
+      "sources": [
+        {
+          "title": "Muse Image 2与Video 2",
+          "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield 接入 Meta Muse Image 2.0 和 Video 2.0。图片生成与编辑最多用 10 张参考图，视频最长 30 秒，支持原生音频、编辑和续写。Video 2.0 生成推广价为每秒 1 积分，活动至 2026 年 12 月 22 日。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Meta Muse 2.0"
+        },
+        {
+          "label": "渠道",
+          "value": "Higgsfield"
+        },
+        {
+          "label": "促销",
+          "value": "视频限时推广价"
+        },
+        {
+          "label": "币种",
+          "value": "积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "每秒"
+        }
+      ],
+      "published_at": "2026-12-16",
+      "last_verified": "2026-12-17",
+      "sources": [
+        {
+          "title": "Muse 2.0接入及限时价格",
+          "url": "https://higgsfield.ai/blog/muse-2-0-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "product_id": "sparky",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Walmart 美国站 12 月 16 日介绍，用户可在 Walmart App 与 Sparky 语音对话，结合库存、评论和个人需求筛选商品，也可将多张清单照片或截图合并成一张购物清单。可选择加购配送或查看店内货架位置。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "Walmart App 语音与清单"
+        }
+      ],
+      "published_at": "2026-12-16",
+      "last_verified": "2026-12-17",
+      "sources": [
+        {
+          "title": "美国节日语音选购与合并清单",
+          "url": "https://corporate.walmart.com/news/2026/12/holiday-hacks-delivered"
+        }
+      ]
+    },
+    {
+      "product_id": "amazon",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Amazon 12 月 16 日宣布 Echo Show 16 在美国开始发货。设备可在收藏栏放置购物入口，Alexa 可在选购对话中展示商品比较表、选购要点和详情链接。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "Echo Show 16"
+        }
+      ],
+      "published_at": "2026-12-16",
+      "last_verified": "2026-12-17",
+      "sources": [
+        {
+          "title": "Echo Show 16上市与入口",
+          "url": "https://www.aboutamazon.com/news/devices/echo-show-16-setup-features"
+        },
+        {
+          "title": "Echo Show 16商品对比",
+          "url": "https://www.aboutamazon.com/news/devices/echo-show-16-smart-display"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "OiiOii 英文官网提供 Model Arena 视频模型评测入口，使用相同提示词，从画质、运动、一致性和提示词遵循度四方面评分，并接受用户投票。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网 Model Arena"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-17",
+      "sources": [
+        {
+          "title": "模型评测与用户投票",
+          "url": "https://www.oiioii.ai/arena"
         }
       ]
     }
