@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T00:04:17.712Z",
+    "generated_at": "2026-12-18T00:06:17.560Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 16,
-      "events": 234,
-      "current": 227,
+      "events": 240,
+      "current": 231,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -8713,6 +8713,238 @@
           "url": "https://higgsfield.ai/pricing.md"
         }
       ]
+    },
+    {
+      "id": "7e7b38b417034626",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-18",
+      "date": "2026-12-18",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "截至2026年12月17日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/119美元/月、540/960/1428美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月16日读取的美国报价相比，Ultra 9000积分档年付优惠价由1380升至1428美元，月付报价不变。税费另计。",
+      "fact": "截至2026年12月18日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月17日更新的价表将 Ultra 9000 积分档年付优惠价从1428美元调回1380美元，月付首月及续费报价未变。税费另计。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "官网pricing.md"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付与年付分列"
+        },
+        {
+          "label": "促销",
+          "value": "页面列优惠价与原价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "458dfd7bb0e4792c",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "字段变化",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-18",
+      "date": "2026-12-18",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "截至2026年12月15日，Higgsfield美国USD价格说明新增Kling 4.5免费生成权益：Starter月付和年付均为2次480p草稿加1次1080p视频；Plus及Ultra月付和年付均为4次草稿加2次1080p视频，每次最长45秒。1080p可直接新生成或由草稿制作。页面未说明次数按月刷新；仅网页适用，不覆盖MCP/CLI、Canvas或Supercomputer。",
+      "fact": "Higgsfield 美国官网 12 月 17 日版价表重新列出 Kling 4.5 免费额度。Starter 月付和年付均为 2 次 480p 草稿，Plus 和 Ultra 月付和年付均为 4 次，每次最长 45 秒。12 月 15 日可见的 1080p 免费次数未列在这版价表中。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "渠道",
+          "value": "higgsfield.ai；排除MCP/CLI/Canvas/Supercomputer"
+        },
+        {
+          "label": "地区",
+          "value": "美国USD价格说明"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter/Plus/Ultra，月付与年付"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "6820b27b98eecca6",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-18",
+      "date": "2026-12-18",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 美国官网 12 月 17 日版价表在 Starter、Plus 和 Ultra 的月付及年付方案下均列出 7 天免费使用 Muse Video，未列每日次数和每次时长。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Muse Video"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter / Plus / Ultra"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付和年付"
+        },
+        {
+          "label": "渠道",
+          "value": "官网"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "4a23aa80c6c6d980",
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-18",
+      "date": "2026-12-18",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OiiOii 英文官网基础价表列出 Muse Video 2，720p 仅会员可用，每秒 9 积分。Muse Image 2 默认规格每张会员 2 积分、非会员 7 积分。套餐另列限时优惠，以上按基础表计。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网基础价表"
+        },
+        {
+          "label": "模型",
+          "value": "Muse Video 2 / Muse Image 2"
+        },
+        {
+          "label": "币种",
+          "value": "积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "视频按秒、图片按张"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "b9b071385a084254",
+      "product_id": "genspark",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-18",
+      "date": "2026-12-18",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Genspark 英文会员帮助页明确，退款获批时同步取消订阅。2026 年 9 月 18 日前订阅并保持连续有效的 Plus 和 Pro 月付及年付用户，原有过渡权益也在退款获批当日结束。",
+      "context": [
+        {
+          "label": "套餐",
+          "value": "Plus / Pro"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付或年付"
+        },
+        {
+          "label": "渠道",
+          "value": "英文官网会员说明"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        }
+      ]
+    },
+    {
+      "id": "ca9e2e0723684d3d",
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-18",
+      "date": "2026-12-18",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OpenAI 商品 Feed 广告帮助页说明，广告主可在广告组选择商品 Feed，通过筛选条件限定可投商品，并在 Ads Manager 查看符合筛选条件的商品数。该测试中的 Feed 商品只用于广告，不进入自然对话结果。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Ads Manager 商品广告测试"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ChatGPT商品目录广告接入帮助",
+          "url": "https://help.openai.com/en/articles/20001268-creating-campaigns-from-product-feeds-in-ads-manager"
+        }
+      ]
     }
   ],
   "current": [
@@ -13270,7 +13502,7 @@
       "product_id": "higgsfield",
       "field": "pricing",
       "field_label": "定价",
-      "value": "截至2026年12月17日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/119美元/月、540/960/1428美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。与12月16日读取的美国报价相比，Ultra 9000积分档年付优惠价由1380升至1428美元，月付报价不变。税费另计。",
+      "value": "截至2026年12月18日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月17日更新的价表将 Ultra 9000 积分档年付优惠价从1428美元调回1380美元，月付首月及续费报价未变。税费另计。",
       "context": [
         {
           "label": "地区",
@@ -13294,7 +13526,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-18",
       "sources": [
         {
           "title": "Higgsfield官方美国美元Markdown价格页",
@@ -14074,7 +14306,7 @@
       "product_id": "higgsfield",
       "field": "free",
       "field_label": "免费额度",
-      "value": "截至2026年12月15日，Higgsfield美国USD价格说明新增Kling 4.5免费生成权益：Starter月付和年付均为2次480p草稿加1次1080p视频；Plus及Ultra月付和年付均为4次草稿加2次1080p视频，每次最长45秒。1080p可直接新生成或由草稿制作。页面未说明次数按月刷新；仅网页适用，不覆盖MCP/CLI、Canvas或Supercomputer。",
+      "value": "Higgsfield 美国官网 12 月 17 日版价表重新列出 Kling 4.5 免费额度。Starter 月付和年付均为 2 次 480p 草稿，Plus 和 Ultra 月付和年付均为 4 次，每次最长 45 秒。12 月 15 日可见的 1080p 免费次数未列在这版价表中。",
       "context": [
         {
           "label": "模型",
@@ -14094,7 +14326,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-18",
       "sources": [
         {
           "title": "Higgsfield官方美国美元Markdown价格页",
@@ -14807,6 +15039,122 @@
         {
           "title": "模型评测与用户投票",
           "url": "https://www.oiioii.ai/arena"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "Higgsfield 美国官网 12 月 17 日版价表在 Starter、Plus 和 Ultra 的月付及年付方案下均列出 7 天免费使用 Muse Video，未列每日次数和每次时长。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Muse Video"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "套餐",
+          "value": "Starter / Plus / Ultra"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付和年付"
+        },
+        {
+          "label": "渠道",
+          "value": "官网"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-18",
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "OiiOii 英文官网基础价表列出 Muse Video 2，720p 仅会员可用，每秒 9 积分。Muse Image 2 默认规格每张会员 2 积分、非会员 7 积分。套餐另列限时优惠，以上按基础表计。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网基础价表"
+        },
+        {
+          "label": "模型",
+          "value": "Muse Video 2 / Muse Image 2"
+        },
+        {
+          "label": "币种",
+          "value": "积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "视频按秒、图片按张"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-18",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "genspark",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "Genspark 英文会员帮助页明确，退款获批时同步取消订阅。2026 年 9 月 18 日前订阅并保持连续有效的 Plus 和 Pro 月付及年付用户，原有过渡权益也在退款获批当日结束。",
+      "context": [
+        {
+          "label": "套餐",
+          "value": "Plus / Pro"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付或年付"
+        },
+        {
+          "label": "渠道",
+          "value": "英文官网会员说明"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-18",
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "OpenAI 商品 Feed 广告帮助页说明，广告主可在广告组选择商品 Feed，通过筛选条件限定可投商品，并在 Ads Manager 查看符合筛选条件的商品数。该测试中的 Feed 商品只用于广告，不进入自然对话结果。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Ads Manager 商品广告测试"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-18",
+      "sources": [
+        {
+          "title": "ChatGPT商品目录广告接入帮助",
+          "url": "https://help.openai.com/en/articles/20001268-creating-campaigns-from-product-feeds-in-ads-manager"
         }
       ]
     }
