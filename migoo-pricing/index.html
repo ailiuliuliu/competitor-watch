@@ -254,6 +254,7 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
       已到期且未经重新核实的活动报价不纳入比较；数据缺失或口径不可比的规格以「—」标示，不参与判定。
     </div>
     <div class="module-note" style="border-left:3px solid var(--orange-tx);padding-left:12px">
+      <b>2026-12-19 新增</b>：HappyWan Prime 4K 规格行（Migoo 1.2 表 opt2 口径；HF / OiiOii / Topview / LibTV 12-19 读数，⚠️ 待确认项见各行脚注）；OiiOii APEX 年付折算修正为按实发 15 个月摊（原未摊赠月；MAGI-2 最高档 Δ +0.00348 → +0.00898，判定不变）。<br>
       <b>2026-12-17 更新</b>：LibTV 全模型扣率实测（月付续费价 ¥66/199/669/1299，年付未披露不再列示）；Topview 收敛为 PLUS 实测档（$18/100 分 = $0.18/分，HOLIDAY SALE）；Higgsfield Seedance 2.5 480p 确认为草稿模式不判定；Migoo 基准价对账一致。其余平台沿用 12-16 数据。<br>
       ⚠ <b>口径警示</b>：① OiiOii 主口径为「仅即发积分」；若按「含签到」（BASE ×0.392），H3 Max 480/768、HappyWan 480/720 基础档将翻转为竞品更低，两口径结论相反。② OiiOii BASE 由 $20/月、即发 1,000 变为 $3/月、即发 200，降价或促销待复核（优先级最高）。③ LibTV HappyWan（8 折）/ Flash（6 折）按会员消耗折扣计价，官方 1 积分=¥0.032 口径折算；Flash 横幅「¥0.05/秒起」系叠加促销无法拆解，仅展示不判定。④ Topview 为固定时长按次扣分（👑 会员专属），仅 PLUS 档经 12-17 复核。⑤ Pippit 为新加坡区 S$ 价，按隐含汇率折算美元，美国区价待补。⑥ 各平台促销截止日均未披露，到期后活动价失效。
     </div>
@@ -327,11 +328,13 @@ const SRC = {
   ali:{label:'阿里 Model Studio 国际站（新加坡）官方 API 价', url:''},
   pippit:{label:'Pippit 价格页（新加坡区登录实测）', url:'https://www.pippit.ai/pricing'},
   hfGen16:{label:'Higgsfield 生成页读数（12-16 登录实测）', url:'https://higgsfield.ai/happy-wan'},
-  topviewGen:{label:'Topview 登录读数（12-16 / 12-17 实测）', url:'https://www.topview.ai/pricing'},
+  hfGen19:{label:'Higgsfield 生成页读数（12-19 老K亲读）', url:'https://higgsfield.ai/happy-wan'},
+  libtv19:{label:'LibTV 官网现价截图（12-19）', url:'https://www.liblib.tv/lp/ai-video'},
+  topviewGen:{label:'Topview 登录读数（12-16 / 12-17 / 12-19）', url:'https://www.topview.ai/pricing'},
   pkg:{label:'数据更新包 2026-12-16（登录实测汇总）', url:''},
   userSnap:{label:'人工核实快照（美国区）', url:''}
 };
-const D08 = '2026-12-08', D09 = '2026-12-09', D10 = '2026-12-10', D11 = '2026-12-11', D14 = '2026-12-14', D16 = '2026-12-16', D17 = '2026-12-17';
+const D08 = '2026-12-08', D09 = '2026-12-09', D10 = '2026-12-10', D11 = '2026-12-11', D14 = '2026-12-14', D16 = '2026-12-16', D17 = '2026-12-17', D19 = '2026-12-19';
 
 /* tier 构造：[档位名, 周期, 月均售价$, usd原始值, 附加] */
 function T(name, cycle, price, usd, x){ return Object.assign({name, cycle, price, usd}, x||{}); }
@@ -345,9 +348,9 @@ const MIGOO_LADDER = [
   ['max 月付', M, 94], ['max 年付', Y, 70],
   ['ultra 月付', M, 216], ['ultra 年付', Y, 165]
 ];
-function migooGroup(usds, specNote, exactOverride){
+function migooGroup(usds, specNote, exactOverride, date){
   const tiers = MIGOO_LADDER.map((r,i)=>{
-    const t = T(r[0], r[1], r[2], usds[i], {src:SRC.sheet, date:D08});
+    const t = T(r[0], r[1], r[2], usds[i], {src:SRC.sheet, date:date||D08});
     if (r[1]===Y) t.annualTotal = r[2]*12;
     if (exactOverride && exactOverride[r[0]]!=null){ t.usd = exactOverride[r[0]]; t.date = D14; t.src = SRC.userSnap; t.note = '用户核定原始值（未四舍五入）'; }
     return t;
@@ -390,9 +393,10 @@ function oiiGroup(crs, usdQ, opts){
     ['APEX 月付',M,pm[3],cr[3],disc[3]], ['APEX 年付（实发15个月）',Y,py[3],cr[3],disc[3]]
   ];
   const tiers = rows.map(r=>{
-    const t = T(r[0], r[1], r[2], r[2]/r[3]*crs*r[4], {credits:r[3], crs, src:SRC.oiioii, date:D16});
-    if (r[1]===Y){ t.annualTotal = +(r[2]*(r[0].startsWith('APEX')?15:12)).toFixed(2); }
-    if (r[0].startsWith('APEX 年付')){ t.months=15; t.tags=['赠月·实发15个月']; }
+    const apex = r[0].startsWith('APEX 年付');
+    const t = T(r[0], r[1], r[2], r[2]/(r[3]*(apex?15/12:1))*crs*r[4], {credits:r[3], crs, src:SRC.oiioii, date:opts.date||D16});
+    if (r[1]===Y){ t.annualTotal = +(r[2]*12).toFixed(2); }
+    if (apex){ t.months=15; t.tags=['赠月·实发15个月']; }
     if (opts.promo && (r[4]<1 || opts.promo.expired)) t.promo = opts.promo;
     return t;
   });
@@ -478,7 +482,10 @@ const PROMO = {
   hfHW:{label:'全站促销 Up to 75% OFF 现价（12-16 实测，截止日未披露）', active:true},
   topSale:{label:'HOLIDAY SALE 50% off：PLUS $18/100 分 = $0.18/分（12-17 实测）', active:true},
   libtvHW:{label:'HappyWan 会员消耗限时 8 折（核价 12-17；1 积分=¥0.032 官方口径）', active:true},
-  libtvFlash:{label:'Seedance 2.5 Flash 会员消耗 6 折（核价 12-17；1 积分=¥0.032 官方口径）', active:true}
+  libtvFlash:{label:'Seedance 2.5 Flash 会员消耗 6 折（核价 12-17；1 积分=¥0.032 官方口径）', active:true},
+  hfRoll4K:{label:'滚动接续促销：立减最高 70% + 无限 SD2.6（21 天）；12-19 读数倒计时约 1 天 13h；滚动日更促销，需周期性 reverify', end:'2026-12-21', active:true},
+  topUltra4K:{label:'ULTRA 假期 2 年付 $600/14 个月（12-16 读数倒计时 20h，约 12-17 截止；12-19 未复核）', end:'2026-12-17', active:false},
+  libtv4K:{label:'至尊年付限时立减 1,300（划线 ¥40,999 → 现价 ¥16,999；倒计时每日 11:59 重置，滚动日更促销）', active:true}
 };
 
 /* ── 规格明细数据 ── */
@@ -646,6 +653,35 @@ const SPECS = {
         ['阿里官方 Model Studio（Prime）',A,null,0.280,{src:SRC.ali}],['Runway Dev API（Prime）',A,null,0.280,{src:SRC.runwayDev}],['EvoLink API（Prime）',A,null,0.280,{src:SRC.evolink}]
       ],SRC.sheet,D08)
     ]
+  },
+  'hw-prime-4k': {
+    series:'happywan', name:'HappyWan Prime 4K', res:'4K', version:'Prime',
+    official:{usd:null, label:'阿里 Model Studio 官方 API 价（Prime 4K）', src:SRC.ali, date:D19, note:'待补'},
+    access:{usd:0.2550, label:'Migoo 接入价（basic 月付，1.2 表 opt2 口径）', src:SRC.sheet, date:D19, note:'线上扣费未独立实测'},
+    groups:[
+      migooGroup([0.2550,0.2040,0.2295,0.1785,0.1974,0.1538,0.1726,0.1285,0.1285,0.0982],
+        '1.2 定价表 opt2 口径：Basic/Plus 25.5、Pro/Max 22.95、Ultra 17.85 积分/秒（月付年付扣分相同）；线上扣费未独立实测，均为表内口径。', null, D19),
+      hfGroup(11.25, null, D19, '12-19 老K亲读：Prime 4K 11.25 积分/秒（5s=56.25 生成前报价，无参考素材）；2–45s 随时长线性。站内独立入口「Happy Wan 4K HDR」即本规格。', SRC.hfGen19, PROMO.hfRoll4K),
+      {id:'libtv', name:'LibTV', role:'judge', tags:['人民币折算 @7.1','滚动日更促销'],
+        note:'12-19 现价截图：110 积分/秒（5s=550）；HW 8 折会员折扣是否覆盖 4K 未确认，确认前不按折后。至尊年付现价 ¥16,999（划线 ¥40,999、限时立减 1,300，倒计时每日 11:59 重置）；若按页面含首 3 月加赠口径（¥0.011/分）为 $0.170/秒、8 折覆盖时 0.136–0.190，均高于 Migoo 0.0982，判定不敏感。源：tracker数据更新包-20261219-LibTV修正。',
+        base:'标准版 月付', top:'至尊 年付(现价)',
+        tiers:[
+          T('标准版 月付',M,66,(66/7.1)/(1500/110),{credits:1500,crs:110,priceCur:'¥',src:SRC.libtv19,date:D19}),
+          T('至尊 年付(现价)',Y,+(16999/12).toFixed(2),(16999/12/7.1)/(92000/110),{credits:92000,crs:110,priceCur:'¥',annualTotal:16999,src:SRC.libtv19,date:D19,promo:PROMO.libtv4K,note:'买 1 年得 15 个月（加送 3 个月）与首 3 月加赠口径未计入：含加赠 ¥0.011/分 → $0.170/秒'})
+        ]},
+      oiiGroup(64, null, {date:D19, note:' ⚠ app 内口径：官方 Basic Pricing Table 仅列 Prime 至 1080p=30/秒、模型页写最高 1080p，无 4K 行；64≈1080p×2.13 符合各家 4K 倍数规律。档内 HappyWan 70% OFF 是否覆盖 Prime 4K 未确认；若覆盖 APEX 年付变为 0.1057（仍高于 Migoo 0.0982，不影响判定），确认后更新。'}),
+      {id:'topview', name:'Topview', role:'judge', tags:['⚠ 时长线性待核'],
+        note:'PLUS 月付 $36/100 分 = $0.36/分（12-19 口径）；扣率 3.6 积分/秒仅 2s=7.2 报价截图，时长线性待核。ULTRA 假期 2 年付 $600/14 个月、500 分/月；HOLIDAY SALE 12-16 读数倒计时 20h（约 12-17 截止），12-19 未复核 → 到期未复核、不参与判定。',
+        base:'PLUS 月付', top:'ULTRA 假期 2 年付',
+        tiers:[
+          T('PLUS 月付',M,36,3.6*0.36,{credits:100,crs:3.6,src:SRC.topviewGen,date:D19}),
+          T('ULTRA 假期 2 年付',Y,+(600/14).toFixed(2),3.6*(600/14/500),{credits:500,crs:3.6,annualTotal:600,months:14,src:SRC.topviewGen,date:D16,promo:PROMO.topUltra4K,note:'到期未复核（HOLIDAY SALE 约 12-17 截止）'})
+        ]},
+      pippitEmpty(),
+      refGroup('runway-api4k','Runway API',['API 按量','口径不同·仅参考'],'API 按量价，非站内订阅积分；51 积分/秒（官方 API 价表）。',[
+        ['API 充值 $10/1000 分',A,null,51*0.01,{crs:51}],['订阅 Standard 档口径',A,null,51*12/625,{crs:51,note:'Standard $12/625 分'}]
+      ],SRC.runwayDev,D19)
+    ]
   }
 };
 /* Seedance：按分辨率拆规格；12-17 补入 LibTV / Topview 实测费率 */
@@ -719,7 +755,7 @@ SEEDANCE.forEach(s=>{
 const SERIES = [
   {id:'h3', name:'H3', vendor:'MiniMax', specs:['h3-max-480','h3-max-768','h3-std-768']},
   {id:'magi2', name:'MAGI-2', vendor:'Sand.ai', specs:['magi2-1080']},
-  {id:'happywan', name:'HappyWan', vendor:'阿里 · 普通版 / Prime', specs:['hw-480','hw-720','hw-1080','hwp-480','hwp-720','hwp-1080']},
+  {id:'happywan', name:'HappyWan', vendor:'阿里 · 普通版 / Prime', specs:['hw-480','hw-720','hw-1080','hwp-480','hwp-720','hwp-1080','hw-prime-4k']},
   {id:'seedance', name:'Seedance', vendor:'字节 · 12-17 实测更新', specs:SD_IDS}
 ];
 
@@ -1183,7 +1219,7 @@ function renderMeta(){
     数据来源：Google Sheet「H3 与 MAGI-2 竞品价格对比（2026-12-08）」（<a href="${SHEET_URL}" target="_blank" rel="noopener noreferrer">工作簿</a>）+ Higgsfield 2026-12-11 美国区人工核实快照 + 官网 pricing.md（2026-12-14 读取）+ 数据更新包 2026-12-16 / 2026-12-17（LibTV / Topview 登录实测、Migoo 内部定价 sheet 对账）。<br>
     某条报价的核价日期与快照日期不同时，以该记录自身日期为准；不同日期、地区或优惠条件的报价保留各自来源，未静默合并。Higgsfield Plus 年付存在 12-11 快照（$420）与 pricing.md 12-14（$360）两个口径，已在模块二标注待复核。<br>
     折算口径：$/秒 = 档位售价 ÷ 档位积分可生成秒数（积分全部用完摊销）；年付月均 = 年价 ÷ 12，赠月按实发月数摊；OiiOii 仅即发积分（不含签到赠送，含签到口径见模块一警示）；LibTV / 秘塔人民币按 6.6788 换算，LibTV 会员消耗折扣模型按官方 1 积分=¥0.032 折算；Pippit 新加坡区 S$ 按更新包隐含汇率（≈US$0.0089/积分 Starter）折算。<br>
-    待复核（12-17）：OiiOii BASE $20→$3 性质；APEX 70% off 是否覆盖 Prime；Higgsfield 促销截止日与 Starter/Plus 积分额度（200/1,000 vs 270/1,200）；Topview 其余档位 / 年付与 T2V 入口费率；LibTV 年付与 Fast VIP / Mini 通道费率；Pippit 美国区价格；Migoo SD2.0 Fast / Mini 刊例与 12-17 内部 sheet 不一致（本页 0.020/0.041、0.010/0.019 vs sheet 0.060/0.120、0.040/0.080），维持 12-16 接入价、口径待确认。<br>
+    待复核（12-19）：OiiOii BASE $20→$3 性质；APEX 70% off 是否覆盖 Prime；Higgsfield 促销截止日与 Starter/Plus 积分额度（200/1,000 vs 270/1,200）；Topview 其余档位 / 年付与 T2V 入口费率；LibTV 年付与 Fast VIP / Mini 通道费率；Pippit 美国区价格；Migoo SD2.0 Fast / Mini 刊例与 12-17 内部 sheet 不一致（本页 0.020/0.041、0.010/0.019 vs sheet 0.060/0.120、0.040/0.080），维持 12-16 接入价、口径待确认；HW Prime 4K：OiiOii 64/秒 app 口径与 70% OFF 覆盖、LibTV 8 折覆盖 4K、Topview 4K 时长线性、HF 滚动促销周期 reverify、Migoo 4K 线上扣费实测。<br>
     替换数据：修改本页 &lt;script&gt; 顶部 SPECS / PLATFORMS 数据对象即可日更或周更；总览状态由明细原始值实时计算，无需人工维护两份结论。`;
 }
 
