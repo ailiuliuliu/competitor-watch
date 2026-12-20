@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-19T00:02:30.483Z",
+    "generated_at": "2026-12-20T00:03:58.101Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -25,9 +25,9 @@
       "business": "经营与规模"
     },
     "counts": {
-      "products": 16,
-      "events": 248,
-      "current": 239,
+      "products": 17,
+      "events": 256,
+      "current": 247,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -67,6 +67,13 @@
       "category": "create",
       "category_label": "创作 AI",
       "site": "https://www.lovart.ai/"
+    },
+    {
+      "id": "libtv",
+      "name": "LibTV",
+      "category": "create",
+      "category_label": "创作 AI",
+      "site": "https://www.libtv.com/"
     },
     {
       "id": "genspark",
@@ -9253,6 +9260,314 @@
           "url": "https://docs.jogg.ai/api-reference/v2/API%20Documentation/VideoTranslation"
         }
       ]
+    },
+    {
+      "id": "ca9b0d88ab04a60f",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-20",
+      "date": "2026-12-19",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield于12月19日推出Anime Studio，支持将想法、漫画或脚本制作成3–45秒带声音的动画场景，输出480p或1080p。角色、地点和道具可保存并跨场景复用；脚本可由PDF、TXT或Fountain导入并拆为分集和场景。付费套餐可用，也可通过Higgsfield MCP在Claude或ChatGPT中调用。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Anime Studio网页端 / MCP"
+        },
+        {
+          "label": "套餐",
+          "value": "付费套餐"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Anime Studio官方功能及积分指南",
+          "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio"
+        },
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        },
+        {
+          "title": "Anime Studio官方产品介绍",
+          "url": "https://higgsfield.ai/anime-studio-intro"
+        }
+      ]
+    },
+    {
+      "id": "98d652f07db4b774",
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-20",
+      "date": "2026-12-19",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield Anime Studio指南按12月19日核价列示，单条视频480p为1积分/秒、1080p为2.5积分/秒；Anime Cast单张1K、2K、4K分别1、1.75、2.75积分。四条批量生成按四份消耗。文中美元例子用Plus月付59美元/1200积分折算，不能代表全部套餐现金单价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Anime Studio / Anime Cast"
+        },
+        {
+          "label": "币种",
+          "value": "积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "视频按秒、图片按张"
+        },
+        {
+          "label": "渠道",
+          "value": "官方指南"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Anime Studio官方功能及积分指南",
+          "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio"
+        }
+      ]
+    },
+    {
+      "id": "fb543df89acd670f",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-20",
+      "date": "2026-12-20",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield美国12月19日版价表列出Anime Studio订阅赠送：Plus年付1080p不限次数7天，Ultra月付480p为7天、Ultra年付1080p为14天，单条最长45秒，每名有效会员同时生成1条。页面标注12月20日前购买，未注明截止时区或具体时刻；MCP/CLI、Canvas和Supercomputer不适用。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Anime Studio"
+        },
+        {
+          "label": "套餐",
+          "value": "Plus年付 / Ultra月付及年付"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "官网网页"
+        },
+        {
+          "label": "促销",
+          "value": "购买截止日页面标Dec 20"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "d2d09a6427dec9f5",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-20",
+      "date": "2026-12-20",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield美国12月19日版价表列出Seedance 2.6及Flash订阅赠送：Plus年付1080p不限次数14天，Ultra月付1080p为7天、Ultra年付1080p为21天，单条最长30秒，每名有效会员同时生成1条。页面标注12月20日前购买，未注明截止时区或具体时刻；仅官网网页适用。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Seedance 2.6 / Flash"
+        },
+        {
+          "label": "套餐",
+          "value": "Plus年付 / Ultra月付及年付"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "官网网页"
+        },
+        {
+          "label": "促销",
+          "value": "购买截止日页面标Dec 20"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "9364c6b040a46d05",
+      "product_id": "libtv",
+      "field": "position",
+      "field_label": "产品定位",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-20",
+      "date": "2026-12-20",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "LibTV官网定位为视频创作平台，覆盖短剧、漫剧、电商广告及讲解视频，提供从分镜到成片的制作流程。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "中文官网落地页"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LibTV官方视频创作与会员入口",
+          "url": "https://www.libtv.com/lp/ai-video"
+        }
+      ]
+    },
+    {
+      "id": "f07bdc32b94869c2",
+      "product_id": "libtv",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-20",
+      "date": "2026-12-20",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "LibTV公开创作页列出Seedance 2.6、2.6 Flash、Kling 4.5 Preview、HappyWan、PixVerse V7及MAGI-2等模型或工具入口，支持画布创作、对话创作、代码成片和剪辑。落地页另列MiniMax H3；公开入口不代表免费账号均可生成。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        },
+        {
+          "title": "LibTV官方视频创作与会员入口",
+          "url": "https://www.libtv.com/lp/ai-video"
+        }
+      ]
+    },
+    {
+      "id": "01975c3fa56ed231",
+      "product_id": "libtv",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-20",
+      "date": "2026-12-20",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "LibTV公开创作页活动横幅列出Seedance 2.6为人民币0.16元/秒起、2.6 Flash为0.05元/秒起、Kling 4.5为0.07元/秒起；另有Kling 4.5 Preview每秒18积分展示。横幅未给出各起价对应的分辨率、套餐和完整领取条件，不作统一实付报价。",
+      "context": [
+        {
+          "label": "币种",
+          "value": "页面人民币及积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "每秒起价"
+        },
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        },
+        {
+          "label": "促销",
+          "value": "限时活动横幅"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        }
+      ]
+    },
+    {
+      "id": "66d47e3efb3cdc62",
+      "product_id": "libtv",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-20",
+      "date": "2026-12-20",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "LibTV公开创作页活动横幅标注HappyWan年卡赠送60条，另列0.09元/秒起；未给出60条的分辨率、时长或是否有额外资格。该权益属于年卡活动。",
+      "context": [
+        {
+          "label": "套餐",
+          "value": "年卡"
+        },
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        },
+        {
+          "label": "促销",
+          "value": "年卡赠送"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        }
+      ]
     }
   ],
   "current": [
@@ -15707,6 +16022,250 @@
         {
           "title": "JoggAI视频翻译API文档",
           "url": "https://docs.jogg.ai/api-reference/v2/API%20Documentation/VideoTranslation"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield于12月19日推出Anime Studio，支持将想法、漫画或脚本制作成3–45秒带声音的动画场景，输出480p或1080p。角色、地点和道具可保存并跨场景复用；脚本可由PDF、TXT或Fountain导入并拆为分集和场景。付费套餐可用，也可通过Higgsfield MCP在Claude或ChatGPT中调用。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Anime Studio网页端 / MCP"
+        },
+        {
+          "label": "套餐",
+          "value": "付费套餐"
+        }
+      ],
+      "published_at": "2026-12-19",
+      "last_verified": "2026-12-20",
+      "sources": [
+        {
+          "title": "Anime Studio官方功能及积分指南",
+          "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio"
+        },
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        },
+        {
+          "title": "Anime Studio官方产品介绍",
+          "url": "https://higgsfield.ai/anime-studio-intro"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Higgsfield Anime Studio指南按12月19日核价列示，单条视频480p为1积分/秒、1080p为2.5积分/秒；Anime Cast单张1K、2K、4K分别1、1.75、2.75积分。四条批量生成按四份消耗。文中美元例子用Plus月付59美元/1200积分折算，不能代表全部套餐现金单价。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Anime Studio / Anime Cast"
+        },
+        {
+          "label": "币种",
+          "value": "积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "视频按秒、图片按张"
+        },
+        {
+          "label": "渠道",
+          "value": "官方指南"
+        }
+      ],
+      "published_at": "2026-12-19",
+      "last_verified": "2026-12-20",
+      "sources": [
+        {
+          "title": "Anime Studio官方功能及积分指南",
+          "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "Higgsfield美国12月19日版价表列出Anime Studio订阅赠送：Plus年付1080p不限次数7天，Ultra月付480p为7天、Ultra年付1080p为14天，单条最长45秒，每名有效会员同时生成1条。页面标注12月20日前购买，未注明截止时区或具体时刻；MCP/CLI、Canvas和Supercomputer不适用。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Anime Studio"
+        },
+        {
+          "label": "套餐",
+          "value": "Plus年付 / Ultra月付及年付"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "官网网页"
+        },
+        {
+          "label": "促销",
+          "value": "购买截止日页面标Dec 20"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-20",
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "Higgsfield美国12月19日版价表列出Seedance 2.6及Flash订阅赠送：Plus年付1080p不限次数14天，Ultra月付1080p为7天、Ultra年付1080p为21天，单条最长30秒，每名有效会员同时生成1条。页面标注12月20日前购买，未注明截止时区或具体时刻；仅官网网页适用。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Seedance 2.6 / Flash"
+        },
+        {
+          "label": "套餐",
+          "value": "Plus年付 / Ultra月付及年付"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "官网网页"
+        },
+        {
+          "label": "促销",
+          "value": "购买截止日页面标Dec 20"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-20",
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "libtv",
+      "field": "position",
+      "field_label": "产品定位",
+      "value": "LibTV官网定位为视频创作平台，覆盖短剧、漫剧、电商广告及讲解视频，提供从分镜到成片的制作流程。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "中文官网落地页"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-20",
+      "sources": [
+        {
+          "title": "LibTV官方视频创作与会员入口",
+          "url": "https://www.libtv.com/lp/ai-video"
+        }
+      ]
+    },
+    {
+      "product_id": "libtv",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "LibTV公开创作页列出Seedance 2.6、2.6 Flash、Kling 4.5 Preview、HappyWan、PixVerse V7及MAGI-2等模型或工具入口，支持画布创作、对话创作、代码成片和剪辑。落地页另列MiniMax H3；公开入口不代表免费账号均可生成。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-20",
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        },
+        {
+          "title": "LibTV官方视频创作与会员入口",
+          "url": "https://www.libtv.com/lp/ai-video"
+        }
+      ]
+    },
+    {
+      "product_id": "libtv",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "LibTV公开创作页活动横幅列出Seedance 2.6为人民币0.16元/秒起、2.6 Flash为0.05元/秒起、Kling 4.5为0.07元/秒起；另有Kling 4.5 Preview每秒18积分展示。横幅未给出各起价对应的分辨率、套餐和完整领取条件，不作统一实付报价。",
+      "context": [
+        {
+          "label": "币种",
+          "value": "页面人民币及积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "每秒起价"
+        },
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        },
+        {
+          "label": "促销",
+          "value": "限时活动横幅"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-20",
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        }
+      ]
+    },
+    {
+      "product_id": "libtv",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "LibTV公开创作页活动横幅标注HappyWan年卡赠送60条，另列0.09元/秒起；未给出60条的分辨率、时长或是否有额外资格。该权益属于年卡活动。",
+      "context": [
+        {
+          "label": "套餐",
+          "value": "年卡"
+        },
+        {
+          "label": "模型",
+          "value": "HappyWan"
+        },
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        },
+        {
+          "label": "促销",
+          "value": "年卡赠送"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-20",
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
         }
       ]
     }
