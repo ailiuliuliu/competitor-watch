@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T00:57:06.894Z",
+    "generated_at": "2026-12-21T00:02:42.256Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 256,
-      "current": 247,
+      "events": 258,
+      "current": 249,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -9568,6 +9568,86 @@
           "url": "https://www.libtv.com/"
         }
       ]
+    },
+    {
+      "id": "31b516f9d150f0a6",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-21",
+      "date": "2026-12-21",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "截至12月21日核对，Higgsfield美国12月20日修订价表将Anime Studio订阅赠送购买截止改列为12月22日，前版为12月20日。Plus年付1080p为7天，Ultra月付480p为7天、Ultra年付1080p为14天，单条最长45秒，每名有效会员同时生成1条，仅官网网页适用。截止时区及具体时刻未列。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Anime Studio"
+        },
+        {
+          "label": "套餐",
+          "value": "Plus年付 / Ultra月付及年付"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "官网网页"
+        },
+        {
+          "label": "促销",
+          "value": "Anime Studio订阅赠送"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "36cbacdf3daba86f",
+      "product_id": "genspark",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-21",
+      "date": "2026-12-21",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Genspark英文会员和积分帮助页明确，升级即时生效，按当前账期剩余时间比例收取升级费用，同时立即发放本账期补充积分，数量在确认升级时展示，有效至当前账期结束；下个账期起按新套餐完整额度发放，已有积分保留。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网会员与积分帮助"
+        },
+        {
+          "label": "计费方式",
+          "value": "账期中升级"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        },
+        {
+          "title": "Genspark 积分规则",
+          "url": "https://www.genspark.ai/helpcenter/credits-guide"
+        }
+      ]
     }
   ],
   "current": [
@@ -16266,6 +16346,70 @@
         {
           "title": "LibTV公开创作页、模型和活动",
           "url": "https://www.libtv.com/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "截至12月21日核对，Higgsfield美国12月20日修订价表将Anime Studio订阅赠送购买截止改列为12月22日，前版为12月20日。Plus年付1080p为7天，Ultra月付480p为7天、Ultra年付1080p为14天，单条最长45秒，每名有效会员同时生成1条，仅官网网页适用。截止时区及具体时刻未列。",
+      "context": [
+        {
+          "label": "模型",
+          "value": "Anime Studio"
+        },
+        {
+          "label": "套餐",
+          "value": "Plus年付 / Ultra月付及年付"
+        },
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "官网网页"
+        },
+        {
+          "label": "促销",
+          "value": "Anime Studio订阅赠送"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-21",
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "genspark",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Genspark英文会员和积分帮助页明确，升级即时生效，按当前账期剩余时间比例收取升级费用，同时立即发放本账期补充积分，数量在确认升级时展示，有效至当前账期结束；下个账期起按新套餐完整额度发放，已有积分保留。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网会员与积分帮助"
+        },
+        {
+          "label": "计费方式",
+          "value": "账期中升级"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-21",
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        },
+        {
+          "title": "Genspark 积分规则",
+          "url": "https://www.genspark.ai/helpcenter/credits-guide"
         }
       ]
     }
