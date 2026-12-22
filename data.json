@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-21T00:02:42.256Z",
+    "generated_at": "2026-12-22T01:41:08.056Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 258,
-      "current": 249,
+      "events": 262,
+      "current": 252,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -9648,6 +9648,138 @@
           "url": "https://www.genspark.ai/helpcenter/credits-guide"
         }
       ]
+    },
+    {
+      "id": "8e48a4f9bd44bb7e",
+      "product_id": "amazon",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 2,
+      "recorded_at": "2026-12-22",
+      "date": "2026-12-21",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Amazon于12月21日宣布与Instinct合作，通过Shopping MCP和Agent间对话，将Alexa for Shopping商品推荐接入美国Instinct用户的iMessage和RCS聊天。发现商品无需绑定Amazon账号；用户可按偏好筛选，再跳转Amazon网站或App继续研究，登录Amazon后完成购买。原文称面向全部美国Instinct用户。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "Instinct iMessage / RCS → Amazon网站或App"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Amazon与Instinct购物合作",
+          "url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+        }
+      ]
+    },
+    {
+      "id": "a7f6c38b2a7369ed",
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-22",
+      "date": "2026-12-21",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Meta于12月21日宣布Muse Network，用户可连接信任对象的Muse，协同安排计划并控制共享信息；spaces可分享给他人协作，包括家庭共享购物清单、愿望单、商品发现和优惠关注。原文称Network及共享spaces将覆盖Muse已开放市场，WhatsApp中的Network入口将后续提供，未列逐国批次。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Muse Network / 共享spaces"
+        },
+        {
+          "label": "地区",
+          "value": "Muse已开放市场；逐国批次未列"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Muse Network及共享购物空间",
+          "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+        }
+      ]
+    },
+    {
+      "id": "4cc8cfc9b60c2a39",
+      "product_id": "genspark",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "字段变化",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 3,
+      "recorded_at": "2026-12-22",
+      "date": "2026-12-22",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "Genspark英文会员和积分帮助页明确，升级即时生效，按当前账期剩余时间比例收取升级费用，同时立即发放本账期补充积分，数量在确认升级时展示，有效至当前账期结束；下个账期起按新套餐完整额度发放，已有积分保留。",
+      "fact": "Genspark英文会员与积分帮助页明确：月付账期中升级即时生效，费用与补充积分按升级覆盖的天数计算，少于7天时按7天收费并给7天差额积分，具体数量在确认页展示，至当前账期结束有效。该七天规则不适用于年付、月转年或App Store升级。同周期升级保留续费日，月转年从切换日起算新年期。已有积分保留，下期发新套餐完整额度。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网会员与积分帮助"
+        },
+        {
+          "label": "计费方式",
+          "value": "账期中升级"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Genspark 会员规则",
+          "url": "https://www.genspark.ai/helpcenter/membership-plans"
+        },
+        {
+          "title": "Genspark 积分规则",
+          "url": "https://www.genspark.ai/helpcenter/credits-guide"
+        }
+      ]
+    },
+    {
+      "id": "8d270ddfef40ef60",
+      "product_id": "genspark",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-22",
+      "date": "2026-12-22",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Genspark Media Studio说明，配置节点估价只包含生成任务，AI assistant extra另行展示和收费；助手额外消耗通常为0–15积分，Ultra模式通常为数百积分。Ultra及Mega规划始终耗积分，不使用免费额度；未点击Run的草稿不收费。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Media Studio生成与助手计费"
+        },
+        {
+          "label": "计费方式",
+          "value": "生成估价与助手费用分列"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Genspark Media Studio",
+          "url": "https://www.genspark.ai/helpcenter/media-studio"
+        }
+      ]
     }
   ],
   "current": [
@@ -16389,7 +16521,7 @@
       "product_id": "genspark",
       "field": "credits",
       "field_label": "积分",
-      "value": "Genspark英文会员和积分帮助页明确，升级即时生效，按当前账期剩余时间比例收取升级费用，同时立即发放本账期补充积分，数量在确认升级时展示，有效至当前账期结束；下个账期起按新套餐完整额度发放，已有积分保留。",
+      "value": "Genspark英文会员与积分帮助页明确：月付账期中升级即时生效，费用与补充积分按升级覆盖的天数计算，少于7天时按7天收费并给7天差额积分，具体数量在确认页展示，至当前账期结束有效。该七天规则不适用于年付、月转年或App Store升级。同周期升级保留续费日，月转年从切换日起算新年期。已有积分保留，下期发新套餐完整额度。",
       "context": [
         {
           "label": "渠道",
@@ -16401,7 +16533,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-22",
       "sources": [
         {
           "title": "Genspark 会员规则",
@@ -16410,6 +16542,78 @@
         {
           "title": "Genspark 积分规则",
           "url": "https://www.genspark.ai/helpcenter/credits-guide"
+        }
+      ]
+    },
+    {
+      "product_id": "amazon",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Amazon于12月21日宣布与Instinct合作，通过Shopping MCP和Agent间对话，将Alexa for Shopping商品推荐接入美国Instinct用户的iMessage和RCS聊天。发现商品无需绑定Amazon账号；用户可按偏好筛选，再跳转Amazon网站或App继续研究，登录Amazon后完成购买。原文称面向全部美国Instinct用户。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "渠道",
+          "value": "Instinct iMessage / RCS → Amazon网站或App"
+        }
+      ],
+      "published_at": "2026-12-21",
+      "last_verified": "2026-12-22",
+      "sources": [
+        {
+          "title": "Amazon与Instinct购物合作",
+          "url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+        }
+      ]
+    },
+    {
+      "product_id": "muse",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Meta于12月21日宣布Muse Network，用户可连接信任对象的Muse，协同安排计划并控制共享信息；spaces可分享给他人协作，包括家庭共享购物清单、愿望单、商品发现和优惠关注。原文称Network及共享spaces将覆盖Muse已开放市场，WhatsApp中的Network入口将后续提供，未列逐国批次。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Muse Network / 共享spaces"
+        },
+        {
+          "label": "地区",
+          "value": "Muse已开放市场；逐国批次未列"
+        }
+      ],
+      "published_at": "2026-12-21",
+      "last_verified": "2026-12-22",
+      "sources": [
+        {
+          "title": "Muse Network及共享购物空间",
+          "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+        }
+      ]
+    },
+    {
+      "product_id": "genspark",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Genspark Media Studio说明，配置节点估价只包含生成任务，AI assistant extra另行展示和收费；助手额外消耗通常为0–15积分，Ultra模式通常为数百积分。Ultra及Mega规划始终耗积分，不使用免费额度；未点击Run的草稿不收费。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Media Studio生成与助手计费"
+        },
+        {
+          "label": "计费方式",
+          "value": "生成估价与助手费用分列"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-22",
+      "sources": [
+        {
+          "title": "Genspark Media Studio",
+          "url": "https://www.genspark.ai/helpcenter/media-studio"
         }
       ]
     }
