@@ -253,10 +253,10 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
       若竞品报价低于 Migoo 超过 $0.001/秒，判定为<b style="color:var(--orange-tx)">竞品有明显更低报价</b>。
       已到期且未经重新核实的活动报价不纳入比较；数据缺失或口径不可比的规格以「—」标示，不参与判定。
     </div>
-    <div class="module-note" style="border-left:3px solid var(--orange-tx);padding-left:12px">
-      <b>2026-12-19 新增</b>：HappyWan Prime 4K 规格行（Migoo 1.2 表 opt2 口径；HF / OiiOii / Topview / LibTV 12-19 读数，⚠️ 待确认项见各行脚注）；OiiOii APEX 年付折算修正为按实发 15 个月摊（原未摊赠月；MAGI-2 最高档 Δ +0.00348 → +0.00898，判定不变）。<br>
-      <b>2026-12-17 更新</b>：LibTV 全模型扣率实测（月付续费价 ¥66/199/669/1299，年付未披露不再列示）；Topview 收敛为 PLUS 实测档（$18/100 分 = $0.18/分，HOLIDAY SALE）；Higgsfield Seedance 2.5 480p 确认为草稿模式不判定；Migoo 基准价对账一致。其余平台沿用 12-16 数据。<br>
-      ⚠ <b>口径警示</b>：① OiiOii 主口径为「仅即发积分」；若按「含签到」（BASE ×0.392），H3 Max 480/768、HappyWan 480/720 基础档将翻转为竞品更低，两口径结论相反。② OiiOii BASE 由 $20/月、即发 1,000 变为 $3/月、即发 200，降价或促销待复核（优先级最高）。③ LibTV HappyWan（8 折）/ Flash（6 折）按会员消耗折扣计价，官方 1 积分=¥0.032 口径折算；Flash 横幅「¥0.05/秒起」系叠加促销无法拆解，仅展示不判定。④ Topview 为固定时长按次扣分（👑 会员专属），仅 PLUS 档经 12-17 复核。⑤ Pippit 为新加坡区 S$ 价，按隐含汇率折算美元，美国区价待补。⑥ 各平台促销截止日均未披露，到期后活动价失效。
+    <div id="update" class="module-note" style="border-left:3px solid var(--orange-tx);padding-left:12px">
+      <b>2026-12-23 核价</b>　按同档价格比较，点击规格查看每秒积分和套餐。<a href="?snapshot=1219">查看 12 月 19 日历史版</a><br>
+      <span id="coverage"></span><br>
+      <b>仅供估算</b>　生成前预报价按套餐积分折算。OiiOii 美元套餐存在冲突，人民币基础扣率仅供查询。Pippit 未解锁的模型留空。H3 版本待核。
     </div>
     <div class="legend">
       <span class="lg"><span class="dot dot-lead"></span>完全领先</span>
@@ -279,7 +279,7 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
       <span class="module-no">MODULE 02</span>
       <span class="module-title">竞品定价信息查询</span>
     </div>
-    <div class="module-note">以平台为入口，查询套餐与积分规则、各模型计费规则。每条记录保留来源与核价日期；未核实字段标「待补」。</div>
+    <div class="module-note">仅列本轮可核报价。充值、结转、其他平台与未复核的旧规格可查 <a href="?snapshot=1219">12 月 19 日存档</a>。</div>
     <div class="q-controls">
       <label for="platSelect">平台</label>
       <select id="platSelect"></select>
@@ -1000,6 +1000,148 @@ const PLATFORMS = {
    计算与渲染
    ════════════════════════════════════════════════════════════ */
 const NOW = new Date();
+// Versioned input. Model, Migoo three rates, Topview M/Y, Higgsfield M/Y,
+// Pippit, OiiOii CNY, Creatify, LibTV (points per five seconds).
+const historical=new URLSearchParams(location.search).get('snapshot')==='1219';
+if(!historical){
+const date='2026-12-23', rates=[
+["Seedance 2.6 720p", [25.3, 22.77, 17.71], 1.5, 1.2, null, 7.0, null, 29.0, 2.44, 260.0],
+["Seedance 2.6 1080p", [62.2, 55.98, 43.54], 3.7, 2.96, null, 16.0, null, 70.0, 6.03, 650.0],
+["Seedance 2.6 4K", [101.1, 90.99, 70.77], 7.5, null, null, 28.0, null, 114.0, 9.72, 1040.0],
+["Seedance 2.6 Flash 480p", [4, 3.6, 2.8]],
+["Seedance 2.6 Flash 720p", [8.16, 7.34, 5.71], 0.8, 0.8, 1.5, 1.5, null, 11.0, null, 90.0],
+["Seedance 2.6 Flash 1080p", [16.32, 14.69, 11.42], 1.6, 1.6, 3.0, 3.0, null, 22.0, null, 180.0],
+["Seedance 2.5 480p", [10.0, 9.0, 7.0], 0.7, 0.56, null, null, 17.0, 10.0, 1.03, 100.0],
+["Seedance 2.5 720p", [23.0, 20.7, 16.1], 1.5, 1.2, null, 7.0, 37.0, 22.0, 2.31, 230.0],
+["Seedance 2.5 1080p", [57.0, 51.3, 39.9], 3.7, 2.96, null, 16.0, 67.0, 55.0, 5.69, 550.0],
+["Seedance 2.5 Flash 480p", [7.0, 6.3, 4.9], null, null, null, null, null, 8.0, 0.68, 65.0],
+["Seedance 2.5 Flash 720p", [15.0, 13.5, 10.5], null, null, null, null, null, 17.0, 1.52, 140.0],
+["Seedance 2.5 Flash 1080p", null, null, null, null, null, null, null, null, null],
+["HappyWan 480p", [2.5, 2.25, 1.75], 0.3, 0.3, 1.0, 1.0, null, 5.0, 0.56, 45.0],
+["HappyWan 720p", [5.0, 4.5, 3.5], 0.5, 0.4, 2.0, 2.0, null, 10.0, 1.1, 90.0],
+["HappyWan 1080p", [10.0, 9.0, 7.0], 1.0, 1.0, 4.0, 4.0, null, 20.0, 2.2, 180.0],
+["HappyWan Prime 480p", [3.4, 3.06, 2.38], 0.45, 0.45, null, null, null, 8.0, 0.75, 75.0],
+["HappyWan Prime 720p", [7.0, 6.3, 4.9], 1.1, 0.9, 3.0, 3.0, null, 15.0, 1.53, 150.0],
+["HappyWan Prime 1080p", [14.0, 12.6, 9.8], 1.8, 1.8, 6.5, 6.5, null, 30.0, 3.06, 300.0],
+["HappyWan Prime 4K", [25.5, 22.95, 17.85], 3.6, null, null, null, null, 64.0, null, 550.0],
+["PixVerse V7 480p", [2.84, 2.56, 1.99], 0.3, 0.3, null, null, null, 4.0, null, 45.0],
+["PixVerse V7 720p", [5.68, 5.11, 3.98], 0.5, 0.5, null, null, null, 8.0, null, 90.0],
+["PixVerse V7 1080p", [11.37, 10.23, 7.96], 1.0, 1.0, null, null, null, 16.0, null, 180.0],
+["PixVerse V7 2K", [21.31, 19.18, 14.92], 2.0, 2.0, null, null, null, 29.0, null, 300.0],
+["Kling 4.5 Preview 480p", [4.9, 4.41, 3.43], 0.4, 0.4, null, null, null, 8.0, null, 60.0],
+["Kling 4.5 Preview 1080p", [19.7, 17.73, 13.79], 1.5, 1.5, null, null, null, 28.0, null, 200.0],
+["Muse Video 2 720p", [4.0, 3.6, 2.8], 0.4, null, null, null, null, 9.0, null, null],
+["MiniMax H3 Max 480p", [1.0, 0.9, 0.7], 0.5, null, null, null, null, 6.0, 0.5, null],
+["MiniMax H3 Max 768p", [1.2, 1.08, 0.84], 0.8, null, null, null, null, 9.0, 0.8, null],
+["MiniMax H3 标准 768p", null, 0.3, 0.3, null, null, null, 8.0, null, 70.0],
+["MAGI-2 1080p", [8.0, 7.2, 5.6], null, null, null, null, null, 8.0, 0.8, 60.0]
+];
+const catalog={
+ migoo:['Migoo','https://migoo.ai/pricing','$',1,'美元设计基准，Flash 2.6 等新增规格的线上实扣待核。',[
+ ['Basic',10,96,1000],['Plus',18,168,2000],['Pro',43,408,5000],['Max',94,840,12500],['Ultra',216,1980,30000]]],
+ higgsfield:['Higgsfield','https://higgsfield.ai/zh/pricing','$',1,'登录页 Starter 为 $15 / 200 分。Plus 首月 $39，续费 $49。Ultra 最高年付选 9000 分。活动页提示 12/24，模型优惠结束时间待核。',[
+ ['Starter',15,180,200],['Plus',39,300,1000],['Ultra 3000',null,540,3000],['Ultra 6000',null,960,6000],['Ultra 9000',225,1428,9000]]],
+ creatify:['Creatify','https://creatify.ai/pricing','$',1,'登录页年付月均 $10 / $38 / $66。官网新订阅活动为 $10 / $27 / $47，至 12 月 31 日太平洋时间，未计入排名。PRO 模型排除 Standard。',[
+ ['Standard',15,120,55],['Pro',55,456,280],['Ultra',95,792,730]]],
+ topview:['Topview','https://www.topview.ai/pricing','$',1,'Basic 活动 $8，原价 $18。Ultra 活动按 $600 / 14 个月摊销，假定赠月正常发分。对比表另列 $599.9 / 12 个月，待核。',[
+ ['Basic',8,null,50],['Plus',24,216,100],['Business',58,528,250,12,'年付预发 3000 分'],['Ultra',112,600,500,14]]],
+ libtv:['LibTV','https://www.libtv.com/','¥',7.1,'月付按续费价。至尊按 15 个月各发 92000 分估算，首三个月每月额外 67000 分未计。无视频输入，未套用有参折扣或未确认的 Prime 优惠。',[
+ ['标准版',66,569,1500],['进阶版',199,1199,4600],['高级版',669,3899,16300],['豪华版',1299,6699,32800],['至尊版',3569,16999,92000,15]]],
+ pippit:['Pippit','https://www.pippit.ai/home','S$',1.30,'新加坡元。按登录账号 10 秒预报价估算，其他模型提示升级。每日 80 分未计入。',[
+ ['Starter',19,215,1575],['Plus',46,525,3885],['Pro 最高额度',666,7679,59000]]],
+ oiioii:['OiiOii','https://oiioii.ai/price','¥',7.1,'登录页与无痕页均为人民币。美元 BASE 有 $3 与 $19 两条冲突记录，均不参评。Super 系列按页面原名展示。下列方案仅作地区参考。',[
+ ['BASE',88,999,1000,12,'另有签到 310 分'],['STAR',null,2868,3000,12,'另有签到 930 分'],['PRO',null,8388,12000,12,'另有签到 1550 分'],['APEX 2',2069,17988,30000,15,'另有签到 1860 分']]]
+};
+const sources={};
+for(const key of Object.keys(PLATFORMS)) delete PLATFORMS[key];
+for(const [id,[name,site,cur,fx,planNote,plans]] of Object.entries(catalog)){
+ const src=sources[id]={label:id==='migoo'?'Migoo 定价基准':name+' 套餐',url:site};
+ const pay=n=>n==null?'—':cur+Number(n.toFixed(2)).toLocaleString('en-US');
+ PLATFORMS[id]={name,site,planNote,region:cur==='¥'?'人民币':cur==='S$'?'新加坡元':'美元',meta:'2026.12.23 · '+(id==='migoo'?'设计价':'报价快照'),rules:[],free:[],
+ plans:plans.map(([name,m,y,credits,months=12,note])=>({name,m:pay(m),y:y?pay(y)+' / '+pay(y/months)+' × '+months:'—',credits:credits.toLocaleString('en-US')+' / 月',note,refill:'待核',expiry:id==='oiioii'?'订阅分 31 天（12/16）':'待核',roll:id==='migoo'?'订阅分不结转':'待核',date,src}))};
+}
+const generator={higgsfield:'https://higgsfield.ai/zh/ai/video',creatify:'https://app.creatify.ai/tool/ai-tools',topview:'https://www.topview.ai/home'};
+function rule(id,model,res,dur,cond,cost,publicRate=false){
+ const src=generator[id]&&!publicRate?{label:catalog[id][0]+' 生成页',url:generator[id]}:sources[id];
+ PLATFORMS[id].rules.push({model,res,dur,cond,cost,type:'视频',src,date});
+ return src;
+}
+SERIES.length=0;
+for(const k in SPECS) delete SPECS[k];
+const series=[['seedance','Seedance','2.6 / 2.5 · 含 Flash'],['happywan','HappyWan','标准 / Prime'],['magi2','MAGI-2','Sand.ai'],['h3','MiniMax H3','版本待核'],['pix','PixVerse','V7'],['kling','Kling','4.5 Preview'],['muse','Muse Video','2']];
+for(const [id,name,vendor] of series) SERIES.push({id,name,vendor,specs:[]});
+rates.forEach(([name,mg,tm,ty,hm,hy,p,o,c,l],index)=>{
+ const key='s'+index, res=name.split(' ').pop(),model=name.slice(0,-res.length-1);
+ const se=SERIES.find(s=>name.startsWith(s.name));se.specs.push(key);
+ const groups=[],h3=se.id==='h3',draft=name==='Kling 4.5 Preview 480p',sd=se.id==='seedance';
+ SPECS[key]={name,res,version:model,groups,series:se.id};
+ function group(id,m,y,note,ref=false,src=sources[id]){
+  const [platform,site,cur,fx,info,plans]=catalog[id],tiers=[];
+  let base=null,top=null;
+  plans.forEach(([title,monthly,annual,credits,months=12],i)=>{
+   for(const cycle of [M,Y]){
+    const year=cycle===Y,total=year?annual:monthly,count=year?months:1;
+    const rate=id==='migoo'?mg?.[i<2?0:i<4?1:2]:year?y:m;
+    if(total==null||rate==null)continue;
+    if(id==='topview'&&i!==(year?plans.length-1:0))continue;
+    if(id==='creatify'&&sd&&i===0)continue;
+    if(id==='higgsfield'&&hm==null&&i===0)continue;
+    if(id==='higgsfield'&&!year&&hm==null&&hy==null)continue;
+    const label=title+(year?' 年付':' 月付');
+    const promo=(id==='topview'||(id==='libtv'&&year)||(id==='higgsfield'&&(year||i>0||model.includes('2.6')||se.id==='happywan')))?{label:'12/23 活动快照 · '+info}:null;
+    tiers.push(T(label,cycle,total/count,total*rate/(count*credits*fx),{priceCur:cur==='$'?null:cur,credits,crs:rate,annualTotal:year?annual:null,months:count>12?count:null,date,src,promo,note:info}));
+    if(!year&&i===0)base=label;
+    if(year&&i===plans.length-1)top=label;
+   }
+  });
+  groups.push({id,name:platform,tiers,base:ref?null:base,top:ref?null:top,note,src,role:ref?'ref':'judge',tags:ref?['仅参考']:id==='migoo'?['设计基准']:['预估']});
+ }
+ const rateText=mg?'Basic / Plus '+mg[0]+' · Pro / Max '+mg[1]+' · Ultra '+mg[2]+' 分/秒':'暂无对应定价';
+ group('migoo',null,null,(h3?'H3 版本映射待确认。':'')+rateText,h3);
+ if(mg)rule('migoo',h3?'MiniMax H3（未区分版本）':model,res,'按秒','设计基准 · 线上待核',rateText);
+ const unit=q=>q+' 分/秒';
+ const five=q=>Number((5*q).toFixed(3))+' 分 / 5 秒';
+ if(hy!=null){
+  const pub=model==='HappyWan Prime',note=(pub?'公开表，档内待核':model==='Seedance 2.6 Flash'||model==='Seedance 2.6'?'活动预报价':'生成前预报价')+' · '+five(hy)+(hm==null?' · 不计入门月付':'');
+  group('higgsfield',hm,hy,note,false,rule('higgsfield',model,res,'5 秒',note,unit(hy),pub));
+ }
+ if(c!=null){
+  const note=(sd?'PRO · 按秒预报价，Standard 不参评':five(c))+' · '+unit(c);
+  group('creatify',c,c,note,h3,rule('creatify',model,res,sd?'按秒':'5 秒',sd?'PRO · 自动时长':'文生视频',note));
+ }
+ if(l!=null){
+  const note=l+' 分 / 5 秒 · '+unit(l/5)+(draft?' · 样片':model==='HappyWan Prime'&&res==='4K'?' · SDR':'')+' · 未套有参折扣';
+  group('libtv',l/5,l/5,note,h3||draft,rule('libtv',model,res,'5 秒',draft?'样片':'文生视频 · 无视频参考',note));
+ }
+ if(tm!=null){
+  const note=(ty==null?'生成器预估 · 套餐待核':draft?'样片':h3?'版本待核':'套餐报价')+' · 月 '+unit(tm)+(ty!=null?' · 年 '+unit(ty):'');
+  group('topview',tm,ty,note,ty==null||draft||h3,rule('topview',model,res,ty!=null?'按秒折算':model==='HappyWan Prime'?'45 秒':model==='Seedance 2.6'?'30 秒':h3?'5 秒':'10 秒',ty==null?'套餐适用性待核':'按档位折算',note,ty!=null));
+ }
+ if(p!=null){
+  const note=p*10+' 分 / 10 秒 · '+unit(p)+' · 新加坡元';
+  group('pippit',p,p,note,false,rule('pippit',model,res,'10 秒','登录预报价',note));
+ }
+ if(!p && (model.startsWith('Seedance 2.6')||model==='Seedance 2.5 Flash'||model==='HappyWan')){
+  group('pippit',null,null,'当前账号无可用报价，会员权限待核。',true);
+ }
+ if(o!=null){
+  const orig=model.replace('Seedance','Super');
+  rule('oiioii',orig,res,'按秒','会员基础价 · 未计活动折扣',unit(o));
+  group('oiioii',null,null,orig+' · '+unit(o)+' · 人民币页，仅供查询。美区套餐待核。',true);
+ }
+});
+for(const [id,model,res,q,cond] of [
+ ['libtv','HappyWan Prime','4K HDR',635,'HDR 开启，Migoo 上线待核'],
+ ['libtv','Seedance 2.5','4K',900,'无参考输入'],
+ ['libtv','H3-Highspeed','768p',35,'与 Max 的映射待核'],
+ ['higgsfield','Happy Wan','4K',56.25,'SDR，未标 Prime'],
+ ['higgsfield','Happy Wan','4K HDR',66.25,'HDR，未标 Prime'],
+ ['higgsfield','Seedance 2.5','4K',140,'无参考输入']
+])rule(id,model,res,'5 秒',cond,q+' 分 / 5 秒 · '+q/5+' 分/秒');
+PLATFORMS.pippit.free.push({t:'每日积分',d:'该账号显示每日 80 分，未计入比价。',channel:'登录页',src:sources.pippit,date});
+PLATFORMS.libtv.free.push({t:'至尊活动',d:'首三个月各赠 67000 分，另送 60 条 HappyWan，均未计入。',channel:'年卡',src:sources.libtv,date});
+}
+
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt3 = v => v==null ? '—' : v.toFixed(3);
 const fmt6 = v => v==null ? '—' : v.toFixed(6);
@@ -1034,7 +1176,7 @@ function computeStatus(specId, col){
     if (jt && (best==null || jt.usd < best)){ best = jt.usd; bestG = g; bestTier = jt; }
   });
   if (best==null) return {st:'na', reason: expired.length ? '有效竞品报价缺失（活动已到期）' : '缺竞品报价'};
-  const delta = mt.usd - best;
+  const delta = Math.round((mt.usd - best)*1e12)/1e12;
   const st = delta < -0.001 ? 'lead' : (Math.abs(delta) <= 0.001 ? 'tie' : 'lose');
   return {st, delta, min:best, minName:bestG.name, promo: !!(bestTier.promo && !promoExpired(bestTier.promo)), expired};
 }
@@ -1047,7 +1189,7 @@ const state = {spec:'h3-max-480', col:'base', expanded:{}, platform:'higgsfield'
 function renderMatrix(){
   const tb = document.getElementById('matrix');
   let html = `<thead><tr><th style="min-width:250px">模型系列／规格</th>
-    <th class="colh">基础月付档<small>各平台最低月付套餐（仅年付平台取最低年付档）</small></th>
+    <th class="colh">基础月付档<small>各平台个人入门月付套餐</small></th>
     <th class="colh">最高年付档<small>各平台最高年付套餐（年价 ÷ 12，赠月按实发摊）</small></th></tr></thead><tbody>`;
   SERIES.forEach(se=>{
     const open = !!state.expanded[se.id];
@@ -1102,14 +1244,21 @@ function renderDetail(){
   const el = document.getElementById('detail');
   const colName = state.col==='base'?'基础月付档':'最高年付档';
   const status = computeStatus(state.spec, state.col);
-  let bench = `<div class="dh-bench"><div class="lab">模型厂商官方 API 价</div><div class="val">${sp.official.usd!=null?'$'+sp.official.usd.toFixed(3):'待补'} <small>$/秒</small></div><div class="src">${esc(sp.official.label)} · ${fmtDay(sp.official.date)}${sp.official.note?' · '+esc(sp.official.note):''}</div></div>
-  <div class="dh-bench migoo"><div class="lab">Migoo 接入价</div><div class="val">${sp.access.usd!=null?'$'+sp.access.usd.toFixed(3):'按分辨率'} <small>$/秒</small></div><div class="src">${esc(sp.access.label)} · ${fmtDay(sp.access.date)}${sp.access.note?' · '+esc(sp.access.note):''}</div></div>`;
+  let bench = historical ? `<div class="dh-bench"><div class="lab">模型厂商官方 API 价</div><div class="val">${sp.official.usd!=null?'$'+sp.official.usd.toFixed(3):'待补'} <small>$/秒</small></div><div class="src">${esc(sp.official.label)} · ${fmtDay(sp.official.date)}${sp.official.note?' · '+esc(sp.official.note):''}</div></div>
+  <div class="dh-bench migoo"><div class="lab">Migoo 接入价</div><div class="val">${sp.access.usd!=null?'$'+sp.access.usd.toFixed(3):'按分辨率'} <small>$/秒</small></div><div class="src">${esc(sp.access.label)} · ${fmtDay(sp.access.date)}${sp.access.note?' · '+esc(sp.access.note):''}</div></div>` : '';
   const statusText = status.st==='na' ? '暂不判定（'+esc(status.reason||'')+'）' : ST_LABEL[status.st];
   let head = `<div class="detail-head">
     <div class="dh-spec"><div class="t">${esc(sp.name)}</div><div class="s">当前查看：${colName} · ${statusText}</div></div>
     ${bench}
     <div class="col-switch"><button class="col-btn ${state.col==='base'?'on':''}" onclick="setCol('base')">基础月付档</button><button class="col-btn ${state.col==='top'?'on':''}" onclick="setCol('top')">最高年付档</button></div>
   </div>`;
+  if(!historical){
+    const quote=judgeTier(sp.groups[0],state.col);
+    const box=(title,value,label)=>`<div class="dh-bench"><div class="lab">${title}</div><div class="val">${value}</div><div class="src">${esc(label)}</div></div>`;
+    bench=box('Migoo · 美元/秒',quote?'$'+fmt6(quote.usd):'—',quote?quote.crs+' 分/秒 · '+quote.name:'版本或报价待核')+
+      box('最低竞品 · 美元/秒',status.min?'$'+fmt6(status.min):'—',status.minName||'暂无同档可比报价');
+    head=head.replace('<div class="col-switch">',bench+'<div class="col-switch">');
+  }
   const cards = sp.groups.map(g=>{
       const isMigoo = g.id==='migoo';
       const hlKey = state.col==='base' ? g.base : g.top;
@@ -1124,7 +1273,7 @@ function renderDetail(){
             const exp = promoExpired(t.promo);
             const cur = t.priceCur || '$';
             const priceTxt = t.price==null ? '—' : cur+(+t.price).toLocaleString('en-US',{maximumFractionDigits:2});
-            const annual = t.cycle===Y && t.annualTotal!=null ? `<small>年总额 ${cur}${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}</small>` : (t.cycle===Q?'<small>季付月均折算</small>':t.cycle===P?'<small>一次性充值额</small>':t.cycle===A?'<small>按量·无档位</small>':'');
+            const annual = t.cycle===Y && t.annualTotal!=null ? `<small>合计 ${cur}${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}</small>` : (t.cycle===Q?'<small>季付月均折算</small>':t.cycle===P?'<small>一次性充值额</small>':t.cycle===A?'<small>按量·无档位</small>':'');
             const mini = exp?'<span class="mini-tag expired">已到期</span>':(t.promo?'<span class="mini-tag promo">活动</span>':'') + (t.months?'<span class="mini-tag gift">赠月</span>':'');
             const cyc = /月付|年付|季付/.test(t.name) ? '' : cycTag(t.cycle);
             return `<tr class="tier ${hl?'hl':''} ${exp?'expired':''}" onclick="showPop(event,'${state.spec}','${g.id}',${i})">
@@ -1138,7 +1287,7 @@ function renderDetail(){
         <div class="pc-head"><span class="pc-name">${esc(g.name)}</span>${tags}</div>${note}${rows}</div>`;
     }).join('');
   const body = `<div class="plat-scroll">${cards}</div>
-      <div class="detail-foot">高亮行 = 当前「${colName}」对应的各平台档位。单价默认显示三位小数；点击任意行查看精确值、来源与核价日期。虚线卡片为口径不同或版本不可比的参考报价，不参与总览判定。Migoo 固定在左侧，平台较多时可横向滚动。</div>`;
+      <div class="detail-foot">高亮行 = 当前「${colName}」对应的各平台档位。未列出的档位未取得可核报价。单价默认显示三位小数；点击任意行查看精确值、来源与核价日期。虚线卡片为口径不同或版本不可比的参考报价，不参与总览判定。Migoo 固定在左侧，平台较多时可横向滚动。</div>`;
   el.innerHTML = head + body;
 }
 
@@ -1153,7 +1302,7 @@ function showPop(ev, specId, gid, idx){
     <div class="p-t">${esc(g.name)} · ${esc(t.name)}</div>
     <div class="p-v">$${fmt6(t.usd)} <small>$/秒（原始值）</small></div>
     <div class="p-row"><b>显示值：</b>$${fmt3(t.usd)} /秒${t.usd!=null && +t.usd.toFixed(3)!==+t.usd.toFixed(6)?'（与原始值不同，判定按原始值）':''}</div>
-    ${t.price!=null?`<div class="p-row"><b>套餐售价：</b>${t.priceCur||'$'}${(+t.price).toLocaleString('en-US',{maximumFractionDigits:2})}/月${t.annualTotal!=null?` · 年付总额 ${t.priceCur||'$'}${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}`:''}${t.months?` · 实发 ${t.months} 个月`:''}${t.priceCur?` · 折算 $/秒按隐含汇率`:''}</div>`:''}
+    ${t.price!=null?`<div class="p-row"><b>套餐售价：</b>${t.priceCur||'$'}${(+t.price).toLocaleString('en-US',{maximumFractionDigits:2})}/月${t.annualTotal!=null?` · 年付总额 ${t.priceCur||'$'}${(+t.annualTotal).toLocaleString('en-US',{maximumFractionDigits:2})}`:''}${t.months?` · 按 ${t.months} 个月摊销`:''}${t.priceCur?` · 折算 $/秒按页面汇率`:''}</div>`:''}
     ${t.credits!=null?`<div class="p-row"><b>月积分：</b>${t.credits.toLocaleString('en-US')}${t.crs!=null?` · ${t.crs} 积分/秒`:''}</div>`:''}
     ${t.promo?`<div class="p-row"><b>活动：</b>${esc(t.promo.label)}${exp?' · 已到期且未复核，不参与最低价':''}</div>`:''}
     ${t.note?`<div class="p-row"><b>备注：</b>${esc(t.note)}</div>`:''}
@@ -1179,7 +1328,7 @@ function renderQuery(){
   const p = PLATFORMS[state.platform];
   document.getElementById('platMeta').innerHTML = `${esc(p.region)} · ${esc(p.meta)} · <a href="${esc(p.site)}" target="_blank" rel="noopener noreferrer">官网 ↗</a>`;
   const f = state.modelFilter.trim().toLowerCase();
-  const rules = p.rules.filter(r=>!f || r.model.toLowerCase().includes(f));
+  const rules = p.rules.filter(r=>!f || (r.model+' '+r.res).toLowerCase().includes(f) || (state.platform==='oiioii' && r.model.replace('Super','Seedance').toLowerCase().includes(f)));
   const planRows = p.plans.map(pl=>`<tr>
     <td><b style="color:#fff">${esc(pl.name)}</b>${pl.note?`<div style="font-size:10.5px;color:var(--text-faint);margin-top:2px">${esc(pl.note)}</div>`:''}</td>
     <td class="mono">${esc(pl.m)}</td><td class="mono dim">${esc(pl.y)}</td>
@@ -1198,7 +1347,7 @@ function renderQuery(){
     <div class="q-section"><div class="q-title"><span class="n">2.1</span>套餐与积分规则</div>
       <div class="q-note">${esc(p.planNote||'')}</div>
       <div class="tbl-scroll"><table class="q"><thead><tr><th>套餐</th><th>月付价格</th><th>年付总额 / 月均折算</th><th>每周期积分</th><th>额外充值方式及价格</th><th>积分有效期</th><th>结转规则</th><th>来源 / 核价</th></tr></thead><tbody>${planRows}</tbody></table></div>
-      <details class="free"><summary>指定模型免费次数 / 限时免分权益（${p.free.length} 项）</summary><div class="free-body">${freeItems}</div></details>
+      ${p.free.length?`<details class="free"><summary>免费与限时权益记录（${p.free.length} 项）</summary><div class="free-body">${freeItems}</div></details>`:''}
     </div>
     <div class="q-section"><div class="q-title"><span class="n">2.2</span>各模型计费规则</div>
       <div class="q-note" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
@@ -1206,7 +1355,7 @@ function renderQuery(){
         <span class="model-filter"><input type="text" id="modelFilter" placeholder="如 MAGI-2 / H3 / HappyWan" value="${esc(state.modelFilter)}"><button class="col-btn" style="padding:5px 12px" onclick="clearModelFilter()">清除</button></span>
         <span style="margin-left:auto">${rules.length} / ${p.rules.length} 条</span>
       </div>
-      <div class="tbl-scroll"><table class="q"><thead><tr><th>模型版本</th><th>类型</th><th>分辨率</th><th>时长</th><th>音频 / 参考等条件</th><th>实际扣分单位</th><th>来源 / 核价</th></tr></thead><tbody>${ruleRows}</tbody></table></div>
+      <div class="tbl-scroll"><table class="q"><thead><tr><th>模型版本</th><th>类型</th><th>分辨率</th><th>时长</th><th>音频 / 参考等条件</th><th>报价与扣分单位</th><th>来源 / 核价</th></tr></thead><tbody>${ruleRows}</tbody></table></div>
     </div>`;
   const inp = document.getElementById('modelFilter');
   inp.oninput = ()=>{ state.modelFilter = inp.value; renderQuery(); const ni=document.getElementById('modelFilter'); ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); };
@@ -1223,7 +1372,19 @@ function renderMeta(){
     替换数据：修改本页 &lt;script&gt; 顶部 SPECS / PLATFORMS 数据对象即可日更或周更；总览状态由明细原始值实时计算，无需人工维护两份结论。`;
 }
 
-renderMeta(); renderMatrix(); renderDetail(); renderPlatformSelect(); renderQuery();
+if (historical) {
+  document.getElementById('update').innerHTML='<b>历史数据 · 2026-12-19</b>　不代表最新报价。<a href="?">返回最新版本</a>';
+  renderMeta();
+} else {
+  const coverage = col => {
+    const values=SERIES.flatMap(s=>s.specs.map(id=>computeStatus(id,col).st));
+    return ['lead','tie','lose','na'].map(k=>(ST_CHIP[k]||'待核')+' '+values.filter(x=>x===k).length).join(' · ');
+  };
+  document.getElementById('coverage').textContent='基础月付　'+coverage('base')+'　｜　最高年付　'+coverage('top');
+  document.getElementById('foot').textContent='12 月 23 日报价快照。美元/秒 = 当期售价 ÷ 当期积分 × 每秒扣分。人民币除以 7.1，新加坡元除以 1.30。年付按发分月数摊销，不计签到、额外赠分或无限权益。未披露到期时间的活动仅代表核价当日。';
+  Object.assign(state,{spec:'s0',expanded:{seedance:true}});
+}
+renderMatrix(); renderDetail(); renderPlatformSelect(); renderQuery();
 </script>
 </body>
 </html>
