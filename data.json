@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T01:41:08.056Z",
+    "generated_at": "2026-12-23T02:58:06.605Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 262,
-      "current": 252,
+      "events": 266,
+      "current": 254,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -9780,6 +9780,154 @@
           "url": "https://www.genspark.ai/helpcenter/media-studio"
         }
       ]
+    },
+    {
+      "id": "e1a8ee020880e120",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-23",
+      "date": "2026-12-23",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "截至2026年12月18日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月17日更新的价表将 Ultra 9000 积分档年付优惠价从1428美元调回1380美元，月付首月及续费报价未变。税费另计。",
+      "fact": "截至2026年12月23日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/119美元/月、540/960/1428美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月23日查看的价表将Ultra 9000积分档年付优惠价从1380美元调至1428美元，月付首月及续费报价未变。税费另计。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "官网pricing.md"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付与年付分列"
+        },
+        {
+          "label": "促销",
+          "value": "页面列优惠价与原价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "31470e65edf7f91b",
+      "product_id": "libtv",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-23",
+      "date": "2026-12-23",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "LibTV公开创作页活动横幅列出Seedance 2.6为人民币0.16元/秒起、2.6 Flash为0.05元/秒起、Kling 4.5为0.07元/秒起；另有Kling 4.5 Preview每秒18积分展示。横幅未给出各起价对应的分辨率、套餐和完整领取条件，不作统一实付报价。",
+      "fact": "截至2026年12月23日，LibTV公开创作页活动横幅列出Seedance 2.6为人民币0.16元/秒起、2.6 Flash为0.05元/秒起、Kling 4.5为0.09元/秒起；另有Kling 4.5 Preview每秒18积分展示。横幅未给出各起价对应的分辨率、套餐和完整领取条件，不作统一实付报价。",
+      "context": [
+        {
+          "label": "币种",
+          "value": "页面人民币及积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "每秒起价"
+        },
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        },
+        {
+          "label": "促销",
+          "value": "限时活动横幅"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        }
+      ]
+    },
+    {
+      "id": "3c12c0ed42518e05",
+      "product_id": "genspark",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-23",
+      "date": "2026-12-16",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Genspark于12月16日在官方更新日志宣布，Marketing Studio与Motion Studio面向所有账号开放，可从Media Studio侧栏进入；Marketing Studio在提示框下增加精选工具入口。账号可进入工作室不等于生成免费，具体生成仍适用模型积分与免费额度规则。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Media Studio / Marketing Studio / Motion Studio"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Genspark官方更新日志",
+          "url": "https://www.genspark.ai/helpcenter/changelog"
+        }
+      ]
+    },
+    {
+      "id": "afeb279a2d7e92bc",
+      "product_id": "jogg",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-23",
+      "date": "2026-12-23",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "JoggAI公开提供AI Avatar Video API，支持脚本或自有录音生成数字人视频，并复用同一工作空间内的Instant Avatar与Photo Avatar；Web App、API与MCP共用工作空间积分。官网列数字人视频每15秒250积分、向上取整、最低30秒500积分；照片生成、动作生成与视频制作分开计费。该入口首次收录，未标注首发日期。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网 / Avatar Video API"
+        },
+        {
+          "label": "计费方式",
+          "value": "工作空间共享积分"
+        }
+      ],
+      "sources": [
+        {
+          "title": "JoggAI数字人视频API",
+          "url": "https://www.jogg.ai/api/ai-avatar-video/"
+        },
+        {
+          "title": "JoggAI API积分定价",
+          "url": "https://docs.jogg.ai/api-reference/v2/QuickStart/Pricing"
+        }
+      ]
     }
   ],
   "current": [
@@ -14337,7 +14485,7 @@
       "product_id": "higgsfield",
       "field": "pricing",
       "field_label": "定价",
-      "value": "截至2026年12月18日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月17日更新的价表将 Ultra 9000 积分档年付优惠价从1428美元调回1380美元，月付首月及续费报价未变。税费另计。",
+      "value": "截至2026年12月23日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/119美元/月、540/960/1428美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月23日查看的价表将Ultra 9000积分档年付优惠价从1380美元调至1428美元，月付首月及续费报价未变。税费另计。",
       "context": [
         {
           "label": "地区",
@@ -14361,7 +14509,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-23",
       "sources": [
         {
           "title": "Higgsfield官方美国美元Markdown价格页",
@@ -16421,7 +16569,7 @@
       "product_id": "libtv",
       "field": "pricing",
       "field_label": "定价",
-      "value": "LibTV公开创作页活动横幅列出Seedance 2.6为人民币0.16元/秒起、2.6 Flash为0.05元/秒起、Kling 4.5为0.07元/秒起；另有Kling 4.5 Preview每秒18积分展示。横幅未给出各起价对应的分辨率、套餐和完整领取条件，不作统一实付报价。",
+      "value": "截至2026年12月23日，LibTV公开创作页活动横幅列出Seedance 2.6为人民币0.16元/秒起、2.6 Flash为0.05元/秒起、Kling 4.5为0.09元/秒起；另有Kling 4.5 Preview每秒18积分展示。横幅未给出各起价对应的分辨率、套餐和完整领取条件，不作统一实付报价。",
       "context": [
         {
           "label": "币种",
@@ -16441,7 +16589,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-23",
       "sources": [
         {
           "title": "LibTV公开创作页、模型和活动",
@@ -16614,6 +16762,54 @@
         {
           "title": "Genspark Media Studio",
           "url": "https://www.genspark.ai/helpcenter/media-studio"
+        }
+      ]
+    },
+    {
+      "product_id": "genspark",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Genspark于12月16日在官方更新日志宣布，Marketing Studio与Motion Studio面向所有账号开放，可从Media Studio侧栏进入；Marketing Studio在提示框下增加精选工具入口。账号可进入工作室不等于生成免费，具体生成仍适用模型积分与免费额度规则。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Media Studio / Marketing Studio / Motion Studio"
+        }
+      ],
+      "published_at": "2026-12-16",
+      "last_verified": "2026-12-23",
+      "sources": [
+        {
+          "title": "Genspark官方更新日志",
+          "url": "https://www.genspark.ai/helpcenter/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "jogg",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "JoggAI公开提供AI Avatar Video API，支持脚本或自有录音生成数字人视频，并复用同一工作空间内的Instant Avatar与Photo Avatar；Web App、API与MCP共用工作空间积分。官网列数字人视频每15秒250积分、向上取整、最低30秒500积分；照片生成、动作生成与视频制作分开计费。该入口首次收录，未标注首发日期。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网 / Avatar Video API"
+        },
+        {
+          "label": "计费方式",
+          "value": "工作空间共享积分"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-23",
+      "sources": [
+        {
+          "title": "JoggAI数字人视频API",
+          "url": "https://www.jogg.ai/api/ai-avatar-video/"
+        },
+        {
+          "title": "JoggAI API积分定价",
+          "url": "https://docs.jogg.ai/api-reference/v2/QuickStart/Pricing"
         }
       ]
     }
