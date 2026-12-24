@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T02:58:06.605Z",
+    "generated_at": "2026-12-24T00:05:08.075Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 266,
-      "current": 254,
+      "events": 267,
+      "current": 255,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -9928,6 +9928,54 @@
           "url": "https://docs.jogg.ai/api-reference/v2/QuickStart/Pricing"
         }
       ]
+    },
+    {
+      "id": "206fe21ddbb16527",
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-24",
+      "date": "2026-12-24",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OiiOii英文官网个人套餐限时活动新增Kling 4.5赠分。PRO、APEX季付分别赠1000、5000积分，年付分别赠8000、20000积分，各档另赠等量HappyWan积分。APEX年付卡列买一年得15个月、Kling 4.5每秒0.016美元起。首页标80% OFF，套餐卡另列Kling 4.5 Preview优惠60%，未注明起价对应分辨率，折扣不叠算。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网个人套餐"
+        },
+        {
+          "label": "计费方式",
+          "value": "季付 / 年付"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "促销",
+          "value": "限时赠分及年付优惠"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        },
+        {
+          "title": "OiiOii 官网",
+          "url": "https://www.oiioii.ai/"
+        }
+      ]
     }
   ],
   "current": [
@@ -16810,6 +16858,46 @@
         {
           "title": "JoggAI API积分定价",
           "url": "https://docs.jogg.ai/api-reference/v2/QuickStart/Pricing"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "OiiOii英文官网个人套餐限时活动新增Kling 4.5赠分。PRO、APEX季付分别赠1000、5000积分，年付分别赠8000、20000积分，各档另赠等量HappyWan积分。APEX年付卡列买一年得15个月、Kling 4.5每秒0.016美元起。首页标80% OFF，套餐卡另列Kling 4.5 Preview优惠60%，未注明起价对应分辨率，折扣不叠算。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网个人套餐"
+        },
+        {
+          "label": "计费方式",
+          "value": "季付 / 年付"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "促销",
+          "value": "限时赠分及年付优惠"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-24",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        },
+        {
+          "title": "OiiOii 官网",
+          "url": "https://www.oiioii.ai/"
         }
       ]
     }
