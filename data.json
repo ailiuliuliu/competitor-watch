@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T00:05:08.075Z",
+    "generated_at": "2026-12-25T00:00:45.804Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 267,
-      "current": 255,
+      "events": 273,
+      "current": 261,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -9976,6 +9976,198 @@
           "url": "https://www.oiioii.ai/"
         }
       ]
+    },
+    {
+      "id": "d46ffb801fe964cb",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-25",
+      "date": "2026-12-21",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12月21日更新日志列出 /sfx，支持在Supercomputer或接入Higgsfield MCP的对话中给成片添加环境声和动作音效。系统匹配Epidemic Sound素材或生成音效，保留原音轨，在对白处降低音效音量，输出成片和带时间戳的音效清单。修改会消耗下载额度。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Supercomputer / MCP"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        },
+        {
+          "title": "Higgsfield MCP工作流及技能",
+          "url": "https://higgsfield.ai/mcp"
+        }
+      ]
+    },
+    {
+      "id": "881915d4dc241723",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-25",
+      "date": "2026-12-21",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12月21日更新日志显示，FLUX.3 Upscaler视频上限由20秒增至60秒，源视频支持最高2560×1440的MP4，输出帧率上限30fps。Creative最高放大5倍，Precise支持1.5至3倍并接受提示词。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Higgsfield视频超分"
+        },
+        {
+          "label": "模型",
+          "value": "FLUX.3 Upscaler"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "661878788e83f774",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-25",
+      "date": "2026-12-20",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12月20日更新日志显示Arena新增代码生成视频分类，登录后可对两份隐藏模型名的结果投票，覆盖Code Motion、Code Films和Blender Recreation。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Arena / Code to Video"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "id": "4d378880720728ad",
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-25",
+      "date": "2026-12-25",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield英文帮助页说明，自动充值默认关闭，入门套餐不可用。启用后余额低于套餐阈值时，按预选金额从已保存支付方式扣款，支付失败不加分。自动充值积分自购买起90天有效，转免费档后自动充值停止，剩余积分可在有效期内用于免费档支持的模型。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网自动充值"
+        },
+        {
+          "label": "计费方式",
+          "value": "余额低于套餐阈值"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield自动充值说明",
+          "url": "https://higgsfield.ai/creator-hub/help-center/credits/how-does-auto-refill-work"
+        }
+      ]
+    },
+    {
+      "id": "633ace4f1baa0565",
+      "product_id": "libtv",
+      "field": "credits",
+      "field_label": "积分",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-25",
+      "date": "2026-12-25",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "LibTV中文创作页的SD 2.6 Flash入口标注480P每秒7积分。页面另列2.6 Flash活动起价人民币0.05元/秒，未指明该起价对应的分辨率与套餐。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        },
+        {
+          "label": "模型",
+          "value": "SD 2.6 Flash"
+        },
+        {
+          "label": "币种",
+          "value": "积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "每秒"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        }
+      ]
+    },
+    {
+      "id": "51acc05b53cc4478",
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-25",
+      "date": "2026-12-25",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OpenAI Business Hub帮助页说明，符合条件的Shopify商家可从Shopify后台的ChatGPT应用或ChatGPT内的商家验证入口连接店铺、认领档案。是否可用取决于商家类型、所在地和验证方式。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Business Hub / Shopify商家认证"
+        }
+      ],
+      "sources": [
+        {
+          "title": "ChatGPT商家及Business Agent接入帮助",
+          "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
+        }
+      ]
     }
   ],
   "current": [
@@ -16898,6 +17090,150 @@
         {
           "title": "OiiOii 官网",
           "url": "https://www.oiioii.ai/"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield 12月21日更新日志列出 /sfx，支持在Supercomputer或接入Higgsfield MCP的对话中给成片添加环境声和动作音效。系统匹配Epidemic Sound素材或生成音效，保留原音轨，在对白处降低音效音量，输出成片和带时间戳的音效清单。修改会消耗下载额度。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Supercomputer / MCP"
+        }
+      ],
+      "published_at": "2026-12-21",
+      "last_verified": "2026-12-25",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        },
+        {
+          "title": "Higgsfield MCP工作流及技能",
+          "url": "https://higgsfield.ai/mcp"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield 12月21日更新日志显示，FLUX.3 Upscaler视频上限由20秒增至60秒，源视频支持最高2560×1440的MP4，输出帧率上限30fps。Creative最高放大5倍，Precise支持1.5至3倍并接受提示词。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Higgsfield视频超分"
+        },
+        {
+          "label": "模型",
+          "value": "FLUX.3 Upscaler"
+        }
+      ],
+      "published_at": "2026-12-21",
+      "last_verified": "2026-12-25",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield 12月20日更新日志显示Arena新增代码生成视频分类，登录后可对两份隐藏模型名的结果投票，覆盖Code Motion、Code Films和Blender Recreation。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Arena / Code to Video"
+        }
+      ],
+      "published_at": "2026-12-20",
+      "last_verified": "2026-12-25",
+      "sources": [
+        {
+          "title": "Higgsfield 官方更新日志",
+          "url": "https://higgsfield.ai/creator-hub/changelog"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "Higgsfield英文帮助页说明，自动充值默认关闭，入门套餐不可用。启用后余额低于套餐阈值时，按预选金额从已保存支付方式扣款，支付失败不加分。自动充值积分自购买起90天有效，转免费档后自动充值停止，剩余积分可在有效期内用于免费档支持的模型。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网自动充值"
+        },
+        {
+          "label": "计费方式",
+          "value": "余额低于套餐阈值"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-25",
+      "sources": [
+        {
+          "title": "Higgsfield自动充值说明",
+          "url": "https://higgsfield.ai/creator-hub/help-center/credits/how-does-auto-refill-work"
+        }
+      ]
+    },
+    {
+      "product_id": "libtv",
+      "field": "credits",
+      "field_label": "积分",
+      "value": "LibTV中文创作页的SD 2.6 Flash入口标注480P每秒7积分。页面另列2.6 Flash活动起价人民币0.05元/秒，未指明该起价对应的分辨率与套餐。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "中文公开创作页"
+        },
+        {
+          "label": "模型",
+          "value": "SD 2.6 Flash"
+        },
+        {
+          "label": "币种",
+          "value": "积分"
+        },
+        {
+          "label": "计费方式",
+          "value": "每秒"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-25",
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        }
+      ]
+    },
+    {
+      "product_id": "chatgpt-shopping",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "OpenAI Business Hub帮助页说明，符合条件的Shopify商家可从Shopify后台的ChatGPT应用或ChatGPT内的商家验证入口连接店铺、认领档案。是否可用取决于商家类型、所在地和验证方式。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Business Hub / Shopify商家认证"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-25",
+      "sources": [
+        {
+          "title": "ChatGPT商家及Business Agent接入帮助",
+          "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
         }
       ]
     }
