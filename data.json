@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T00:00:45.804Z",
+    "generated_at": "2026-12-26T01:31:22.024Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 273,
-      "current": 261,
+      "events": 276,
+      "current": 263,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -10168,6 +10168,118 @@
           "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
         }
       ]
+    },
+    {
+      "id": "ede7a7cbf7f219a4",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-26",
+      "date": "2026-12-26",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "截至2026年12月23日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/119美元/月、540/960/1428美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月23日查看的价表将Ultra 9000积分档年付优惠价从1380美元调至1428美元，月付首月及续费报价未变。税费另计。",
+      "fact": "截至2026年12月26日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月26日查看的价表将Ultra 9000积分档年付优惠价从1428美元调至1380美元，月付首月及续费报价未变。税费另计。",
+      "context": [
+        {
+          "label": "地区",
+          "value": "美国"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "渠道",
+          "value": "官网pricing.md"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付与年付分列"
+        },
+        {
+          "label": "促销",
+          "value": "页面列优惠价与原价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "a89872da6052fb0f",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-26",
+      "date": "2026-12-26",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OiiOii英文站个人套餐卡新增PixVerse V7限时折扣。季付PRO和APEX分别优惠20%和25%，年付STAR、PRO、APEX分别优惠20%、25%和40%。会员基础表仍列480p、720p、1080p和2K每秒4、8、16和29积分，未说明基础表是否已经包含折扣。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网个人套餐卡"
+        },
+        {
+          "label": "模型",
+          "value": "PixVerse V7"
+        },
+        {
+          "label": "计费方式",
+          "value": "季付及年付"
+        },
+        {
+          "label": "促销",
+          "value": "限时优惠"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "13bea8ff9281e0e5",
+      "product_id": "oiioii",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-26",
+      "date": "2026-12-26",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OiiOii英文官网介绍AI Lip Sync，可在支持视频和音频双输入的工作流中参考原片与替换录音调整说话人口型，也可用肖像和台词制作说话镜头。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网 AI Lip Sync"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii口型同步工具",
+          "url": "https://www.oiioii.ai/en/features/ai-lip-sync"
+        }
+      ]
     }
   ],
   "current": [
@@ -14725,7 +14837,7 @@
       "product_id": "higgsfield",
       "field": "pricing",
       "field_label": "定价",
-      "value": "截至2026年12月23日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/119美元/月、540/960/1428美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月23日查看的价表将Ultra 9000积分档年付优惠价从1380美元调至1428美元，月付首月及续费报价未变。税费另计。",
+      "value": "截至2026年12月26日，美国官网USD优惠报价：Plus年付折30美元/月、360美元/年（原价59美元/月），月付首月47美元、随后59美元/月；Ultra 3000/6000/9000积分年付分别折45/80/115美元/月、540/960/1380美元/年（原价129/258/387美元/月），月付分别首月79/150/225美元、随后129/250/375美元/月。Team每席月付优惠55美元（原价79）、年付539.98美元（折45美元/月，原价79美元/月）；Scale每席月付119.99美元（原价215）、年付960.02美元（折80美元/月，原价215美元/月）。12月26日查看的价表将Ultra 9000积分档年付优惠价从1428美元调至1380美元，月付首月及续费报价未变。税费另计。",
       "context": [
         {
           "label": "地区",
@@ -14749,7 +14861,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-23",
+      "last_verified": "2026-12-26",
       "sources": [
         {
           "title": "Higgsfield官方美国美元Markdown价格页",
@@ -17234,6 +17346,58 @@
         {
           "title": "ChatGPT商家及Business Agent接入帮助",
           "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "OiiOii英文站个人套餐卡新增PixVerse V7限时折扣。季付PRO和APEX分别优惠20%和25%，年付STAR、PRO、APEX分别优惠20%、25%和40%。会员基础表仍列480p、720p、1080p和2K每秒4、8、16和29积分，未说明基础表是否已经包含折扣。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网个人套餐卡"
+        },
+        {
+          "label": "模型",
+          "value": "PixVerse V7"
+        },
+        {
+          "label": "计费方式",
+          "value": "季付及年付"
+        },
+        {
+          "label": "促销",
+          "value": "限时优惠"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-26",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "OiiOii英文官网介绍AI Lip Sync，可在支持视频和音频双输入的工作流中参考原片与替换录音调整说话人口型，也可用肖像和台词制作说话镜头。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网 AI Lip Sync"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-26",
+      "sources": [
+        {
+          "title": "OiiOii口型同步工具",
+          "url": "https://www.oiioii.ai/en/features/ai-lip-sync"
         }
       ]
     }
