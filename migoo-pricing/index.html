@@ -255,6 +255,7 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
     </div>
     <div id="update" class="module-note" style="border-left:3px solid var(--orange-tx);padding-left:12px">
       <b>2026-12-23 核价</b>　按同档价格比较，点击规格查看每秒积分和套餐。<a href="?snapshot=1219">查看 12 月 19 日历史版</a><br>
+      <b>12 月 28 日补充</b>　Higgsfield Seedance 2.5 480p 草稿报价 3 分/秒，常规 480p 排名口径沿用。<br>
       <span id="coverage"></span><br>
       <b>仅供估算</b>　生成前预报价按套餐积分折算。OiiOii 美元套餐存在冲突，人民币基础扣率仅供查询。Pippit 未解锁的模型留空。H3 版本待核。
     </div>
@@ -1061,9 +1062,9 @@ for(const [id,[name,site,cur,fx,planNote,plans]] of Object.entries(catalog)){
  plans:plans.map(([name,m,y,credits,months=12,note])=>({name,m:pay(m),y:y?pay(y)+' / '+pay(y/months)+' × '+months:'—',credits:credits.toLocaleString('en-US')+' / 月',note,refill:'待核',expiry:id==='oiioii'?'订阅分 31 天（12/16）':'待核',roll:id==='migoo'?'订阅分不结转':'待核',date,src}))};
 }
 const generator={higgsfield:'https://higgsfield.ai/zh/ai/video',creatify:'https://app.creatify.ai/tool/ai-tools',topview:'https://www.topview.ai/home'};
-function rule(id,model,res,dur,cond,cost,publicRate=false){
+function rule(id,model,res,dur,cond,cost,publicRate=false,verifiedDate=date){
  const src=generator[id]&&!publicRate?{label:catalog[id][0]+' 生成页',url:generator[id]}:sources[id];
- PLATFORMS[id].rules.push({model,res,dur,cond,cost,type:'视频',src,date});
+ PLATFORMS[id].rules.push({model,res,dur,cond,cost,type:'视频',src,date:verifiedDate});
  return src;
 }
 SERIES.length=0;
@@ -1101,6 +1102,12 @@ rates.forEach(([name,mg,tm,ty,hm,hy,p,o,c,l],index)=>{
  if(mg)rule('migoo',h3?'MiniMax H3（未区分版本）':model,res,'按秒','设计基准 · 线上待核',rateText);
  const unit=q=>q+' 分/秒';
  const five=q=>Number((5*q).toFixed(3))+' 分 / 5 秒';
+ if(name==='Seedance 2.5 480p'){
+  const cond='480p 草稿 · 16:9、音频开、无参考素材 · 账号权限按页面提示';
+  const quote='3 分/秒 · 15 分 / 5 秒 · 30 分 / 10 秒';
+  const src=rule('higgsfield',model,res,'5 秒 / 10 秒',cond,quote,false,'2026-12-28');
+  group('higgsfield',null,null,'480p 草稿 · '+quote+' · 12/28 生成前报价 · 不参与常规 480p 排名。',true,src);
+ }
  if(hy!=null){
   const pub=model==='HappyWan Prime',note=(pub?'公开表，档内待核':model==='Seedance 2.6 Flash'||model==='Seedance 2.6'?'活动预报价':'生成前预报价')+' · '+five(hy)+(hm==null?' · 不计入门月付':'');
   group('higgsfield',hm,hy,note,false,rule('higgsfield',model,res,'5 秒',note,unit(hy),pub));
@@ -1381,7 +1388,7 @@ if (historical) {
     return ['lead','tie','lose','na'].map(k=>(ST_CHIP[k]||'待核')+' '+values.filter(x=>x===k).length).join(' · ');
   };
   document.getElementById('coverage').textContent='基础月付　'+coverage('base')+'　｜　最高年付　'+coverage('top');
-  document.getElementById('foot').textContent='12 月 23 日报价快照。美元/秒 = 当期售价 ÷ 当期积分 × 每秒扣分。人民币除以 7.1，新加坡元除以 1.30。年付按发分月数摊销，不计签到、额外赠分或无限权益。未披露到期时间的活动仅代表核价当日。';
+  document.getElementById('foot').textContent='报价以 12 月 23 日扫描为基准，Higgsfield Seedance 2.5 480p 草稿为 12 月 28 日补充。美元/秒 = 当期售价 ÷ 当期积分 × 每秒扣分。人民币除以 7.1，新加坡元除以 1.30。年付按发分月数摊销，不计签到、额外赠分或无限权益。未披露到期时间的活动仅代表核价当日。';
   Object.assign(state,{spec:'s0',expanded:{seedance:true}});
 }
 renderMatrix(); renderDetail(); renderPlatformSelect(); renderQuery();
