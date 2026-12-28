@@ -255,7 +255,7 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
     </div>
     <div id="update" class="module-note" style="border-left:3px solid var(--orange-tx);padding-left:12px">
       <b>2026-12-23 核价</b>　按同档价格比较，点击规格查看每秒积分和套餐。<a href="?snapshot=1219">查看 12 月 19 日历史版</a><br>
-      <b>12 月 28 日补充</b>　Higgsfield Seedance 2.5 480p 草稿报价 3 分/秒，常规 480p 排名口径沿用。<br>
+      <b>12 月 28 日补充</b>　更新 Higgsfield 月付与年付档明细，补充 Seedance 2.5 480p 草稿报价。<br>
       <span id="coverage"></span><br>
       <b>仅供估算</b>　生成前预报价按套餐积分折算。OiiOii 美元套餐存在冲突，人民币基础扣率仅供查询。Pippit 未解锁的模型留空。H3 版本待核。
     </div>
@@ -1040,8 +1040,8 @@ const date='2026-12-23', rates=[
 const catalog={
  migoo:['Migoo','https://migoo.ai/pricing','$',1,'美元设计基准，Flash 2.6 等新增规格的线上实扣待核。',[
  ['Basic',10,96,1000],['Plus',18,168,2000],['Pro',43,408,5000],['Max',94,840,12500],['Ultra',216,1980,30000]]],
- higgsfield:['Higgsfield','https://higgsfield.ai/zh/pricing','$',1,'登录页 Starter 为 $15 / 200 分。Plus 首月 $39，续费 $49。Ultra 最高年付选 9000 分。活动页提示 12/24，模型优惠结束时间待核。',[
- ['Starter',15,180,200],['Plus',39,300,1000],['Ultra 3000',null,540,3000],['Ultra 6000',null,960,6000],['Ultra 9000',225,1428,9000]]],
+ higgsfield:['Higgsfield','https://higgsfield.ai/zh/pricing','$',1,'12/28 中文官网美元套餐。月付按续费价，Plus / Ultra 3000 / 6000 / 9000 页面首月价分别为 $39 / $79 / $150 / $225。年付按页面总额及 12 个月积分折算。不同套餐的模型扣分仍以账号报价为准。',[
+ ['Starter',15,180,200],['Plus',49,300,1000],['Ultra 3000',129,540,3000],['Ultra 6000',250,960,6000],['Ultra 9000',375,1428,9000]]],
  creatify:['Creatify','https://creatify.ai/pricing','$',1,'登录页年付月均 $10 / $38 / $66。官网新订阅活动为 $10 / $27 / $47，至 12 月 31 日太平洋时间，未计入排名。PRO 模型排除 Standard。',[
  ['Standard',15,120,55],['Pro',55,456,280],['Ultra',95,792,730]]],
  topview:['Topview','https://www.topview.ai/pricing','$',1,'Basic 活动 $8，原价 $18。Ultra 活动按 $600 / 14 个月摊销，假定赠月正常发分。对比表另列 $599.9 / 12 个月，待核。',[
@@ -1058,8 +1058,9 @@ for(const key of Object.keys(PLATFORMS)) delete PLATFORMS[key];
 for(const [id,[name,site,cur,fx,planNote,plans]] of Object.entries(catalog)){
  const src=sources[id]={label:id==='migoo'?'Migoo 定价基准':name+' 套餐',url:site};
  const pay=n=>n==null?'—':cur+Number(n.toFixed(2)).toLocaleString('en-US');
- PLATFORMS[id]={name,site,planNote,region:cur==='¥'?'人民币':cur==='S$'?'新加坡元':'美元',meta:'2026.12.23 · '+(id==='migoo'?'设计价':'报价快照'),rules:[],free:[],
- plans:plans.map(([name,m,y,credits,months=12,note])=>({name,m:pay(m),y:y?pay(y)+' / '+pay(y/months)+' × '+months:'—',credits:credits.toLocaleString('en-US')+' / 月',note,refill:'待核',expiry:id==='oiioii'?'订阅分 31 天（12/16）':'待核',roll:id==='migoo'?'订阅分不结转':'待核',date,src}))};
+ const planDate=id==='higgsfield'?'2026-12-28':date;
+ PLATFORMS[id]={name,site,planNote,region:cur==='¥'?'人民币':cur==='S$'?'新加坡元':'美元',meta:planDate.replace(/-/g,'.')+' · '+(id==='migoo'?'设计价':'套餐快照'),rules:[],free:[],
+ plans:plans.map(([name,m,y,credits,months=12,note])=>({name,m:pay(m),y:y?pay(y)+' / '+pay(y/months)+' × '+months:'—',credits:credits.toLocaleString('en-US')+' / 月',note,refill:'待核',expiry:id==='oiioii'?'订阅分 31 天（12/16）':'待核',roll:id==='migoo'?'订阅分不结转':'待核',date:planDate,src}))};
 }
 const generator={higgsfield:'https://higgsfield.ai/zh/ai/video',creatify:'https://app.creatify.ai/tool/ai-tools',topview:'https://www.topview.ai/home'};
 function rule(id,model,res,dur,cond,cost,publicRate=false,verifiedDate=date){
@@ -1076,21 +1077,21 @@ rates.forEach(([name,mg,tm,ty,hm,hy,p,o,c,l],index)=>{
  const se=SERIES.find(s=>name.startsWith(s.name));se.specs.push(key);
  const groups=[],h3=se.id==='h3',draft=name==='Kling 4.5 Preview 480p',sd=se.id==='seedance';
  SPECS[key]={name,res,version:model,groups,series:se.id};
- function group(id,m,y,note,ref=false,src=sources[id]){
+ function group(id,m,y,note,ref=false,src=sources[id],verifiedDate=date){
   const [platform,site,cur,fx,info,plans]=catalog[id],tiers=[];
   let base=null,top=null;
   plans.forEach(([title,monthly,annual,credits,months=12],i)=>{
    for(const cycle of [M,Y]){
     const year=cycle===Y,total=year?annual:monthly,count=year?months:1;
-    const rate=id==='migoo'?mg?.[i<2?0:i<4?1:2]:year?y:m;
+    const rate=id==='migoo'?mg?.[i<2?0:i<4?1:2]:year?y:id==='higgsfield'&&i>0?(m??y):m;
     if(total==null||rate==null)continue;
     if(id==='topview'&&i!==(year?plans.length-1:0))continue;
     if(id==='creatify'&&sd&&i===0)continue;
-    if(id==='higgsfield'&&hm==null&&i===0)continue;
-    if(id==='higgsfield'&&!year&&hm==null&&hy==null)continue;
+    if(id==='higgsfield'&&m==null&&i===0)continue;
     const label=title+(year?' 年付':' 月付');
-    const promo=(id==='topview'||(id==='libtv'&&year)||(id==='higgsfield'&&(year||i>0||model.includes('2.6')||se.id==='happywan')))?{label:'12/23 活动快照 · '+info}:null;
-    tiers.push(T(label,cycle,total/count,total*rate/(count*credits*fx),{priceCur:cur==='$'?null:cur,credits,crs:rate,annualTotal:year?annual:null,months:count>12?count:null,date,src,promo,note:info}));
+    const promo=id==='higgsfield'&&year&&i>0?{label:'12/28 年付套餐页面价'}:
+      (id==='topview'||(id==='libtv'&&year))?{label:'12/23 活动快照 · '+info}:null;
+    tiers.push(T(label,cycle,total/count,total*rate/(count*credits*fx),{priceCur:cur==='$'?null:cur,credits,crs:rate,annualTotal:year?annual:null,months:count>12?count:null,date:verifiedDate,src,promo,note:info}));
     if(!year&&i===0)base=label;
     if(year&&i===plans.length-1)top=label;
    }
@@ -1106,10 +1107,10 @@ rates.forEach(([name,mg,tm,ty,hm,hy,p,o,c,l],index)=>{
   const cond='480p 草稿 · 16:9、音频开、无参考素材 · 账号权限按页面提示';
   const quote='3 分/秒 · 15 分 / 5 秒 · 30 分 / 10 秒';
   const src=rule('higgsfield',model,res,'5 秒 / 10 秒',cond,quote,false,'2026-12-28');
-  group('higgsfield',null,null,'480p 草稿 · '+quote+' · 12/28 生成前报价 · 不参与常规 480p 排名。',true,src);
+  group('higgsfield',null,3,'480p 草稿 · '+quote+' · 12/28 生成前报价 · 月付按续费价。不参与常规 480p 排名。',true,src,'2026-12-28');
  }
  if(hy!=null){
-  const pub=model==='HappyWan Prime',note=(pub?'公开表，档内待核':model==='Seedance 2.6 Flash'||model==='Seedance 2.6'?'活动预报价':'生成前预报价')+' · '+five(hy)+(hm==null?' · 不计入门月付':'');
+  const pub=model==='HappyWan Prime',note=(pub?'公开表，档内待核':model==='Seedance 2.6 Flash'||model==='Seedance 2.6'?'活动预报价':'生成前预报价')+' · '+five(hy)+' · 月付按续费价'+(hm==null?' · Starter 暂无可用报价，Plus / Ultra 月付按已见扣分折算':'');
   group('higgsfield',hm,hy,note,false,rule('higgsfield',model,res,'5 秒',note,unit(hy),pub));
  }
  if(c!=null){
@@ -1388,7 +1389,7 @@ if (historical) {
     return ['lead','tie','lose','na'].map(k=>(ST_CHIP[k]||'待核')+' '+values.filter(x=>x===k).length).join(' · ');
   };
   document.getElementById('coverage').textContent='基础月付　'+coverage('base')+'　｜　最高年付　'+coverage('top');
-  document.getElementById('foot').textContent='报价以 12 月 23 日扫描为基准，Higgsfield Seedance 2.5 480p 草稿为 12 月 28 日补充。美元/秒 = 当期售价 ÷ 当期积分 × 每秒扣分。人民币除以 7.1，新加坡元除以 1.30。年付按发分月数摊销，不计签到、额外赠分或无限权益。未披露到期时间的活动仅代表核价当日。';
+  document.getElementById('foot').textContent='模型报价以 12 月 23 日扫描为基准。Higgsfield 套餐价和 Seedance 2.5 480p 草稿核对于 12 月 28 日。美元/秒 = 当期售价 ÷ 当期积分 × 每秒扣分。人民币除以 7.1，新加坡元除以 1.30。年付按发分月数摊销，不计签到、额外赠分或无限权益。未披露到期时间的活动仅代表核价当日。';
   Object.assign(state,{spec:'s0',expanded:{seedance:true}});
 }
 renderMatrix(); renderDetail(); renderPlatformSelect(); renderQuery();
