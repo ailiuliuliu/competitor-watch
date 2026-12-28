@@ -255,9 +255,9 @@ details.free .free-body{padding:4px 16px 14px;border-top:1px solid var(--border)
     </div>
     <div id="update" class="module-note" style="border-left:3px solid var(--orange-tx);padding-left:12px">
       <b>2026-12-23 核价</b>　按同档价格比较，点击规格查看每秒积分和套餐。<a href="?snapshot=1219">查看 12 月 19 日历史版</a><br>
-      <b>12 月 28 日补充</b>　更新 Higgsfield 月付与年付档明细，补充 Seedance 2.5 480p 草稿报价。<br>
+      <b>12 月 28 日补充</b>　更新 Higgsfield 套餐明细。OiiOii 中国区按 ¥7.10 = $1 折算，已对齐规格纳入排名。<br>
       <span id="coverage"></span><br>
-      <b>仅供估算</b>　生成前预报价按套餐积分折算。OiiOii 美元套餐存在冲突，人民币基础扣率仅供查询。Pippit 未解锁的模型留空。H3 版本待核。
+      <b>仅供估算</b>　生成前预报价按套餐积分折算。OiiOii 的 Super 系列按原名列出换算价，模型映射待确认。Pippit 未解锁的模型留空。H3 版本待核。
     </div>
     <div class="legend">
       <span class="lg"><span class="dot dot-lead"></span>完全领先</span>
@@ -1050,16 +1050,17 @@ const catalog={
  ['标准版',66,569,1500],['进阶版',199,1199,4600],['高级版',669,3899,16300],['豪华版',1299,6699,32800],['至尊版',3569,16999,92000,15]]],
  pippit:['Pippit','https://www.pippit.ai/home','S$',1.30,'新加坡元。按登录账号 10 秒预报价估算，其他模型提示升级。每日 80 分未计入。',[
  ['Starter',19,215,1575],['Plus',46,525,3885],['Pro 最高额度',666,7679,59000]]],
- oiioii:['OiiOii','https://oiioii.ai/price','¥',7.1,'登录页与无痕页均为人民币。美元 BASE 有 $3 与 $19 两条冲突记录，均不参评。Super 系列按页面原名展示。下列方案仅作地区参考。',[
+ oiioii:['OiiOii','https://oiioii.ai/price','¥',7.1,'中国区套餐，按 ¥7.10 = $1 折算。只计即发积分，APEX 2 年付按 15 个月发分摊销。模型扣分按会员基础价，未计签到、专属分或活动优惠。',[
  ['BASE',88,999,1000,12,'另有签到 310 分'],['STAR',null,2868,3000,12,'另有签到 930 分'],['PRO',null,8388,12000,12,'另有签到 1550 分'],['APEX 2',2069,17988,30000,15,'另有签到 1860 分']]]
 };
 const sources={};
 for(const key of Object.keys(PLATFORMS)) delete PLATFORMS[key];
 for(const [id,[name,site,cur,fx,planNote,plans]] of Object.entries(catalog)){
  const src=sources[id]={label:id==='migoo'?'Migoo 定价基准':name+' 套餐',url:site};
- const pay=n=>n==null?'—':cur+Number(n.toFixed(2)).toLocaleString('en-US');
+ const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US');
+ const pay=n=>n==null?'—':id==='oiioii'?'$'+fmt(n/fx)+'（¥'+fmt(n)+'）':cur+fmt(n);
  const planDate=id==='higgsfield'?'2026-12-28':date;
- PLATFORMS[id]={name,site,planNote,region:cur==='¥'?'人民币':cur==='S$'?'新加坡元':'美元',meta:planDate.replace(/-/g,'.')+' · '+(id==='migoo'?'设计价':'套餐快照'),rules:[],free:[],
+ PLATFORMS[id]={name,site,planNote,region:id==='oiioii'?'中国区 · 人民币折美元':cur==='¥'?'人民币':cur==='S$'?'新加坡元':'美元',meta:planDate.replace(/-/g,'.')+' · '+(id==='migoo'?'设计价':'套餐快照'),rules:[],free:[],
  plans:plans.map(([name,m,y,credits,months=12,note])=>({name,m:pay(m),y:y?pay(y)+' / '+pay(y/months)+' × '+months:'—',credits:credits.toLocaleString('en-US')+' / 月',note,refill:'待核',expiry:id==='oiioii'?'订阅分 31 天（12/16）':'待核',roll:id==='migoo'?'订阅分不结转':'待核',date:planDate,src}))};
 }
 const generator={higgsfield:'https://higgsfield.ai/zh/ai/video',creatify:'https://app.creatify.ai/tool/ai-tools',topview:'https://www.topview.ai/home'};
@@ -1091,7 +1092,9 @@ rates.forEach(([name,mg,tm,ty,hm,hy,p,o,c,l],index)=>{
     const label=title+(year?' 年付':' 月付');
     const promo=id==='higgsfield'&&year&&i>0?{label:'12/28 年付套餐页面价'}:
       (id==='topview'||(id==='libtv'&&year))?{label:'12/23 活动快照 · '+info}:null;
-    tiers.push(T(label,cycle,total/count,total*rate/(count*credits*fx),{priceCur:cur==='$'?null:cur,credits,crs:rate,annualTotal:year?annual:null,months:count>12?count:null,date:verifiedDate,src,promo,note:info}));
+    const convertPlan=id==='oiioii', displayTotal=convertPlan?total/fx:total;
+    const tierNote=convertPlan?'中国区原价 ¥'+total.toLocaleString('en-US')+(year?' / 年付周期':' / 月')+'。'+info:info;
+    tiers.push(T(label,cycle,displayTotal/count,total*rate/(count*credits*fx),{priceCur:cur==='$'||convertPlan?null:cur,credits,crs:rate,annualTotal:year?displayTotal:null,months:count>12?count:null,date:verifiedDate,src,promo,note:tierNote}));
     if(!year&&i===0)base=label;
     if(year&&i===plans.length-1)top=label;
    }
@@ -1134,8 +1137,10 @@ rates.forEach(([name,mg,tm,ty,hm,hy,p,o,c,l],index)=>{
  }
  if(o!=null){
   const orig=model.replace('Seedance','Super');
-  rule('oiioii',orig,res,'按秒','会员基础价 · 未计活动折扣',unit(o));
-  group('oiioii',null,null,orig+' · '+unit(o)+' · 人民币页，仅供查询。美区套餐待核。',true);
+  const needsMapping=sd||h3||draft;
+  const note=orig+' · '+unit(o)+' · 中国区，按 ¥7.10 = $1 折算'+(needsMapping?' · 版本或模式待对齐，列出各档折算价供比较':' · 会员基础扣率');
+  const src=rule('oiioii',orig,res,'按秒','中国区 · 未计活动折扣',unit(o));
+  group('oiioii',o,o,note,needsMapping,src);
  }
 });
 for(const [id,model,res,q,cond] of [
