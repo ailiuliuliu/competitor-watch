@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T01:31:22.024Z",
+    "generated_at": "2026-12-28T00:01:03.761Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 276,
-      "current": 263,
+      "events": 279,
+      "current": 266,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -10280,6 +10280,110 @@
           "url": "https://www.oiioii.ai/en/features/ai-lip-sync"
         }
       ]
+    },
+    {
+      "id": "78d1eac636ff6861",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-28",
+      "date": "2026-12-28",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 官网与 Claude、Cowork、ChatGPT 中的 MCP 可共享套餐指定模型和设置的 Unlimited 权益。通过 MCP 使用免费生成次数须明确提出，否则按积分计费。免费次数不适用于 Marketing Studio、预设和 MiniMax Hailuo，Viral Hub 和 AI Influencer 的 MCP 免费次数仅限 ChatGPT。Claude Code、CLI、Canvas 和 Supercomputer 仍扣积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "官网及 Claude、Cowork、ChatGPT 的 MCP"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MCP与网页计费差异",
+          "url": "https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp"
+        },
+        {
+          "title": "Unlimited适用渠道",
+          "url": "https://higgsfield.ai/creator-hub/help-center/credits/what-are-unlimited-models-and-which-plans-include-them"
+        },
+        {
+          "title": "Higgsfield 积分规则",
+          "url": "https://higgsfield.ai/creator-hub/help-center/credits/how-credits-work"
+        },
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "id": "f8c17fee85ac7de9",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-28",
+      "date": "2026-12-28",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield Genkai 支持把 3 至 44 秒视频重制为动漫场景，可重新设计镜头、加入速度线等效果，保留原声或生成新音频，也可通过 MCP 调用 /genkai。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "官网和 MCP"
+        },
+        {
+          "label": "模型",
+          "value": "Genkai"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield Genkai视频转动画",
+          "url": "https://higgsfield.ai/genkai"
+        },
+        {
+          "title": "Higgsfield MCP工作流及技能",
+          "url": "https://higgsfield.ai/mcp"
+        }
+      ]
+    },
+    {
+      "id": "b08a00b447d8598c",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-28",
+      "date": "2026-12-28",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 的 ChatGPT 技能页列出 /3d，可根据文字或照片制作带纹理的 3D 角色，按用途选择骨骼和动画，示例提示词要求生成前展示预计积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "ChatGPT MCP /3d"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield MCP工作流及技能",
+          "url": "https://higgsfield.ai/mcp"
+        }
+      ]
     }
   ],
   "current": [
@@ -17398,6 +17502,86 @@
         {
           "title": "OiiOii口型同步工具",
           "url": "https://www.oiioii.ai/en/features/ai-lip-sync"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "Higgsfield 官网与 Claude、Cowork、ChatGPT 中的 MCP 可共享套餐指定模型和设置的 Unlimited 权益。通过 MCP 使用免费生成次数须明确提出，否则按积分计费。免费次数不适用于 Marketing Studio、预设和 MiniMax Hailuo，Viral Hub 和 AI Influencer 的 MCP 免费次数仅限 ChatGPT。Claude Code、CLI、Canvas 和 Supercomputer 仍扣积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "官网及 Claude、Cowork、ChatGPT 的 MCP"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-28",
+      "sources": [
+        {
+          "title": "MCP与网页计费差异",
+          "url": "https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp"
+        },
+        {
+          "title": "Unlimited适用渠道",
+          "url": "https://higgsfield.ai/creator-hub/help-center/credits/what-are-unlimited-models-and-which-plans-include-them"
+        },
+        {
+          "title": "Higgsfield 积分规则",
+          "url": "https://higgsfield.ai/creator-hub/help-center/credits/how-credits-work"
+        },
+        {
+          "title": "Higgsfield官方美国美元Markdown价格页",
+          "url": "https://higgsfield.ai/pricing.md"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield Genkai 支持把 3 至 44 秒视频重制为动漫场景，可重新设计镜头、加入速度线等效果，保留原声或生成新音频，也可通过 MCP 调用 /genkai。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "官网和 MCP"
+        },
+        {
+          "label": "模型",
+          "value": "Genkai"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-28",
+      "sources": [
+        {
+          "title": "Higgsfield Genkai视频转动画",
+          "url": "https://higgsfield.ai/genkai"
+        },
+        {
+          "title": "Higgsfield MCP工作流及技能",
+          "url": "https://higgsfield.ai/mcp"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield 的 ChatGPT 技能页列出 /3d，可根据文字或照片制作带纹理的 3D 角色，按用途选择骨骼和动画，示例提示词要求生成前展示预计积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "ChatGPT MCP /3d"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-28",
+      "sources": [
+        {
+          "title": "Higgsfield MCP工作流及技能",
+          "url": "https://higgsfield.ai/mcp"
         }
       ]
     }
