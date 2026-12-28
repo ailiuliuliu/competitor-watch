@@ -1057,10 +1057,9 @@ const sources={};
 for(const key of Object.keys(PLATFORMS)) delete PLATFORMS[key];
 for(const [id,[name,site,cur,fx,planNote,plans]] of Object.entries(catalog)){
  const src=sources[id]={label:id==='migoo'?'Migoo 定价基准':name+' 套餐',url:site};
- const fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US');
- const pay=n=>n==null?'—':id==='oiioii'?'$'+fmt(n/fx)+'（¥'+fmt(n)+'）':cur+fmt(n);
+ const pay=n=>n==null?'—':cur+Number(n.toFixed(2)).toLocaleString('en-US');
  const planDate=id==='higgsfield'?'2026-12-28':date;
- PLATFORMS[id]={name,site,planNote,region:id==='oiioii'?'中国区 · 人民币折美元':cur==='¥'?'人民币':cur==='S$'?'新加坡元':'美元',meta:planDate.replace(/-/g,'.')+' · '+(id==='migoo'?'设计价':'套餐快照'),rules:[],free:[],
+ PLATFORMS[id]={name,site,planNote,region:cur==='¥'?'中国区 · 人民币':cur==='S$'?'新加坡元':'美元',meta:planDate.replace(/-/g,'.')+' · '+(id==='migoo'?'设计价':'套餐快照'),rules:[],free:[],
  plans:plans.map(([name,m,y,credits,months=12,note])=>({name,m:pay(m),y:y?pay(y)+' / '+pay(y/months)+' × '+months:'—',credits:credits.toLocaleString('en-US')+' / 月',note,refill:'待核',expiry:id==='oiioii'?'订阅分 31 天（12/16）':'待核',roll:id==='migoo'?'订阅分不结转':'待核',date:planDate,src}))};
 }
 const generator={higgsfield:'https://higgsfield.ai/zh/ai/video',creatify:'https://app.creatify.ai/tool/ai-tools',topview:'https://www.topview.ai/home'};
@@ -1092,9 +1091,7 @@ rates.forEach(([name,mg,tm,ty,hm,hy,p,o,c,l],index)=>{
     const label=title+(year?' 年付':' 月付');
     const promo=id==='higgsfield'&&year&&i>0?{label:'12/28 年付套餐页面价'}:
       (id==='topview'||(id==='libtv'&&year))?{label:'12/23 活动快照 · '+info}:null;
-    const convertPlan=id==='oiioii', displayTotal=convertPlan?total/fx:total;
-    const tierNote=convertPlan?'中国区原价 ¥'+total.toLocaleString('en-US')+(year?' / 年付周期':' / 月')+'。'+info:info;
-    tiers.push(T(label,cycle,displayTotal/count,total*rate/(count*credits*fx),{priceCur:cur==='$'||convertPlan?null:cur,credits,crs:rate,annualTotal:year?displayTotal:null,months:count>12?count:null,date:verifiedDate,src,promo,note:tierNote}));
+    tiers.push(T(label,cycle,total/count,total*rate/(count*credits*fx),{priceCur:cur==='$'?null:cur,credits,crs:rate,annualTotal:year?total:null,months:count>12?count:null,date:verifiedDate,src,promo,note:info}));
     if(!year&&i===0)base=label;
     if(year&&i===plans.length-1)top=label;
    }
