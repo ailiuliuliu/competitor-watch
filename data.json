@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T01:20:39.721Z",
+    "generated_at": "2026-12-30T00:08:40.490Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 288,
-      "current": 275,
+      "events": 294,
+      "current": 280,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -10716,6 +10716,226 @@
           "url": "https://www.pippit.ai/pricing"
         }
       ]
+    },
+    {
+      "id": "21cd87f275bd9b56",
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": true,
+      "top_eligible": true,
+      "featured_rank": 1,
+      "recorded_at": "2026-12-30",
+      "date": "2026-12-28",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 12 月 28 日公布 MAGI-2.5 网页端积分示例。1080p、16:9、References 模式开启音频，生成一条 5 秒视频消耗 80 积分，30 秒消耗 480 积分。按 Plus 月付原价 59 美元含 1200 积分折算，分别约 3.93 和 23.60 美元，使用的是套餐内积分。该模式最多可同时参考 50 张图片、10 段视频和 10 段音频。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网 References 开启音频"
+        },
+        {
+          "label": "模型",
+          "value": "MAGI-2.5"
+        },
+        {
+          "label": "套餐",
+          "value": "Plus"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付原价"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        }
+      ],
+      "sources": [
+        {
+          "title": "MAGI-2.5 参数与积分",
+          "url": "https://higgsfield.ai/blog/magi-2-5-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "id": "b940952aacb36af2",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-30",
+      "date": "2026-12-30",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OiiOii 英文官网基础计费表列出 Magi 2.5，1080p 会员价为每秒 8 积分，仅限会员。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "模型",
+          "value": "Magi 2.5"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "2dd26687fc385d62",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-30",
+      "date": "2026-12-30",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "OiiOii 英文官网 Vidu Q4 会员价表中，540p、720p 和 1080p 从每秒 2、6 和 8 积分改列为 0 积分，2K 仍为每秒 12 积分。页面未列出零积分的适用期限。",
+      "fact": "OiiOii 英文官网 Vidu Q4 会员价表中，1080p 从每秒 0 积分恢复至 8 积分，540p 和 720p 仍列每秒 0 积分，2K 为每秒 12 积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        },
+        {
+          "label": "模型",
+          "value": "Vidu Q4"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "96fc4deaccde38ab",
+      "product_id": "libtv",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-30",
+      "date": "2026-12-30",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "LibTV 中文创作页限时抢购横幅列出 MAGI-2.5 每秒 0.06 元人民币起，横幅未说明对应分辨率、音频设置或续费价格。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "中文创作页"
+        },
+        {
+          "label": "币种",
+          "value": "CNY"
+        },
+        {
+          "label": "模型",
+          "value": "MAGI-2.5"
+        },
+        {
+          "label": "促销",
+          "value": "限时起售价"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        }
+      ]
+    },
+    {
+      "id": "a21b9b24fc81a45d",
+      "product_id": "manus",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-30",
+      "date": "2026-12-28",
+      "date_role": "announced",
+      "effective_at": null,
+      "old": null,
+      "fact": "Manus 披露按任务阶段选择模型。视频评测覆盖生成、剪辑、代码和混合工作流，分别评估指令遵循、素材还原、内容与叙事、画面及音频质量，并对相同提示词的结果进行两两盲评。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文工程博客"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Manus 模型路由与视频评测",
+          "url": "https://manus.im/blog/how-manus-evaluates-models-across-tasks"
+        }
+      ]
+    },
+    {
+      "id": "d2c3e2ea020b79c6",
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-30",
+      "date": "2026-12-30",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 英文图片生成指南列明，免费套餐注册时赠送积分，无按日或按月重复发放的积分，同一时间可生成一个任务，图片生成每张 0.5 积分起。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文图片生成指南"
+        },
+        {
+          "label": "套餐",
+          "value": "Free"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Higgsfield 免费图片生成权益",
+          "url": "https://higgsfield.ai/blog/best-free-ai-image-generators"
+        }
+      ]
     }
   ],
   "current": [
@@ -18117,7 +18337,7 @@
       "product_id": "oiioii",
       "field": "pricing",
       "field_label": "定价",
-      "value": "OiiOii 英文官网 Vidu Q4 会员价表中，540p、720p 和 1080p 从每秒 2、6 和 8 积分改列为 0 积分，2K 仍为每秒 12 积分。页面未列出零积分的适用期限。",
+      "value": "OiiOii 英文官网 Vidu Q4 会员价表中，1080p 从每秒 0 积分恢复至 8 积分，540p 和 720p 仍列每秒 0 积分，2K 为每秒 12 积分。",
       "context": [
         {
           "label": "渠道",
@@ -18137,7 +18357,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "sources": [
         {
           "title": "OiiOii 价格与积分 FAQ",
@@ -18174,6 +18394,146 @@
         {
           "title": "Pippit 套餐与积分",
           "url": "https://www.pippit.ai/pricing"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "Higgsfield 12 月 28 日公布 MAGI-2.5 网页端积分示例。1080p、16:9、References 模式开启音频，生成一条 5 秒视频消耗 80 积分，30 秒消耗 480 积分。按 Plus 月付原价 59 美元含 1200 积分折算，分别约 3.93 和 23.60 美元，使用的是套餐内积分。该模式最多可同时参考 50 张图片、10 段视频和 10 段音频。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网 References 开启音频"
+        },
+        {
+          "label": "模型",
+          "value": "MAGI-2.5"
+        },
+        {
+          "label": "套餐",
+          "value": "Plus"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付原价"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        }
+      ],
+      "published_at": "2026-12-28",
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "title": "MAGI-2.5 参数与积分",
+          "url": "https://higgsfield.ai/blog/magi-2-5-on-higgsfield"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "OiiOii 英文官网基础计费表列出 Magi 2.5，1080p 会员价为每秒 8 积分，仅限会员。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "模型",
+          "value": "Magi 2.5"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "libtv",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "LibTV 中文创作页限时抢购横幅列出 MAGI-2.5 每秒 0.06 元人民币起，横幅未说明对应分辨率、音频设置或续费价格。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "中文创作页"
+        },
+        {
+          "label": "币种",
+          "value": "CNY"
+        },
+        {
+          "label": "模型",
+          "value": "MAGI-2.5"
+        },
+        {
+          "label": "促销",
+          "value": "限时起售价"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "title": "LibTV公开创作页、模型和活动",
+          "url": "https://www.libtv.com/"
+        }
+      ]
+    },
+    {
+      "product_id": "manus",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Manus 披露按任务阶段选择模型。视频评测覆盖生成、剪辑、代码和混合工作流，分别评估指令遵循、素材还原、内容与叙事、画面及音频质量，并对相同提示词的结果进行两两盲评。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文工程博客"
+        }
+      ],
+      "published_at": "2026-12-28",
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "title": "Manus 模型路由与视频评测",
+          "url": "https://manus.im/blog/how-manus-evaluates-models-across-tasks"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "free",
+      "field_label": "免费额度",
+      "value": "Higgsfield 英文图片生成指南列明，免费套餐注册时赠送积分，无按日或按月重复发放的积分，同一时间可生成一个任务，图片生成每张 0.5 积分起。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文图片生成指南"
+        },
+        {
+          "label": "套餐",
+          "value": "Free"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "title": "Higgsfield 免费图片生成权益",
+          "url": "https://higgsfield.ai/blog/best-free-ai-image-generators"
         }
       ]
     }
