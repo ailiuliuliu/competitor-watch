@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-30T00:08:40.490Z",
+    "generated_at": "2026-12-31T00:02:48.291Z",
     "baseline_date": "2026-10-31",
     "date_role_labels": {
       "announced": "公告日",
@@ -26,8 +26,8 @@
     },
     "counts": {
       "products": 17,
-      "events": 294,
-      "current": 280,
+      "events": 299,
+      "current": 283,
       "anchors": 46
     },
     "disclaimer": "本页仅收录可从公开来源核对的产品事实。每条给出来源链接与日期口径：公告日为官方公布该事的日期，生效日为对用户实际生效的日期，收录日为我们首次读到该信息的日期（不代表事情发生在当天）。首次收录不等于当天新发生。"
@@ -10936,6 +10936,202 @@
           "url": "https://higgsfield.ai/blog/best-free-ai-image-generators"
         }
       ]
+    },
+    {
+      "id": "2c8b2d608b2d3487",
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-31",
+      "date": "2026-12-31",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "Higgsfield 指南列出 12 月 29 日核对的广告报价，Ads Studio 单次可生成最多 100 张同一比例的静态广告，每张 3.5 积分。基于成稿按语言、受众、卖点或行动号召制作变体，每张 4 积分。Ad Multiplier 可保留视频动作、节奏和音频，替换人物、商品或背景。官方测试中，20 秒视频每个版本 720p 消耗 147 积分，1080p 消耗 336 积分，实际随原片而变。连接 Meta 广告账户后可直接发起投放并设置预算和暂停规则。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Ads Studio 与 Meta Ads"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ads Studio 广告批量生成、变体与投放",
+          "url": "https://higgsfield.ai/blog/higgsfield-ads-studio"
+        }
+      ]
+    },
+    {
+      "id": "aef9a66f99bb7962",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-31",
+      "date": "2026-12-31",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "OiiOii 英文官网 Vidu Q4 会员价表中，1080p 从每秒 0 积分恢复至 8 积分，540p 和 720p 仍列每秒 0 积分，2K 为每秒 12 积分。",
+      "fact": "OiiOii 英文官网 Vidu Q4 会员价表中，540p 和 720p 从每秒 0 积分恢复为每秒 2 和 6 积分，1080p 和 2K 仍为每秒 8 和 12 积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        },
+        {
+          "label": "模型",
+          "value": "Vidu Q4"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "4c9dbb0b188103c4",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "字段变化",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-31",
+      "date": "2026-12-31",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": "截至2026年12月29日，OiiOii 英文官网 Midjourney v9 Default 会员价由每张 7 积分变为 13 积分，非会员栏由每张 11 积分变为仅会员可用。",
+      "fact": "OiiOii 英文官网 Midjourney v9 Default 会员仍为每张 13 积分，非会员栏由仅会员可用改列每张 15 积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        },
+        {
+          "label": "模型",
+          "value": "Midjourney v9"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "d22ff926e8378a31",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-31",
+      "date": "2026-12-31",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OiiOii 英文官网基础计费表列出 Qwen-Image 3.5，会员与非会员同价，1K 每张 4 积分，2K 每张 6 积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        },
+        {
+          "label": "模型",
+          "value": "Qwen-Image 3.5"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "id": "02f09dc9e5a75e28",
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "kind": "新发现",
+      "important": false,
+      "top_eligible": true,
+      "featured_rank": null,
+      "recorded_at": "2026-12-31",
+      "date": "2026-12-31",
+      "date_role": "recorded",
+      "effective_at": null,
+      "old": null,
+      "fact": "OiiOii 英文官网个人套餐限时赠送 Kling 4.5 专用积分。PRO 和 APEX 月付分别赠 500 和 1000 积分，季付分别赠 1000 和 5000 积分，年付分别赠 8000 和 20000 积分。APEX 年付卡标示 Kling 4.5 每秒 0.011 美元起，Kling 4.5 Preview 优惠 70%，起售价未标分辨率。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网个人套餐"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付 / 季付 / 年付"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "促销",
+          "value": "限时专用积分和模型优惠"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
     }
   ],
   "current": [
@@ -18273,7 +18469,7 @@
       "product_id": "oiioii",
       "field": "pricing",
       "field_label": "定价",
-      "value": "截至2026年12月29日，OiiOii 英文官网 Midjourney v9 Default 会员价由每张 7 积分变为 13 积分，非会员栏由每张 11 积分变为仅会员可用。",
+      "value": "OiiOii 英文官网 Midjourney v9 Default 会员仍为每张 13 积分，非会员栏由仅会员可用改列每张 15 积分。",
       "context": [
         {
           "label": "渠道",
@@ -18293,7 +18489,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-31",
       "sources": [
         {
           "title": "OiiOii 价格与积分 FAQ",
@@ -18337,7 +18533,7 @@
       "product_id": "oiioii",
       "field": "pricing",
       "field_label": "定价",
-      "value": "OiiOii 英文官网 Vidu Q4 会员价表中，1080p 从每秒 0 积分恢复至 8 积分，540p 和 720p 仍列每秒 0 积分，2K 为每秒 12 积分。",
+      "value": "OiiOii 英文官网 Vidu Q4 会员价表中，540p 和 720p 从每秒 0 积分恢复为每秒 2 和 6 积分，1080p 和 2K 仍为每秒 8 和 12 积分。",
       "context": [
         {
           "label": "渠道",
@@ -18357,7 +18553,7 @@
         }
       ],
       "published_at": null,
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "sources": [
         {
           "title": "OiiOii 价格与积分 FAQ",
@@ -18534,6 +18730,98 @@
         {
           "title": "Higgsfield 免费图片生成权益",
           "url": "https://higgsfield.ai/blog/best-free-ai-image-generators"
+        }
+      ]
+    },
+    {
+      "product_id": "higgsfield",
+      "field": "capabilities",
+      "field_label": "功能",
+      "value": "Higgsfield 指南列出 12 月 29 日核对的广告报价，Ads Studio 单次可生成最多 100 张同一比例的静态广告，每张 3.5 积分。基于成稿按语言、受众、卖点或行动号召制作变体，每张 4 积分。Ad Multiplier 可保留视频动作、节奏和音频，替换人物、商品或背景。官方测试中，20 秒视频每个版本 720p 消耗 147 积分，1080p 消耗 336 积分，实际随原片而变。连接 Meta 广告账户后可直接发起投放并设置预算和暂停规则。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "Ads Studio 与 Meta Ads"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-31",
+      "sources": [
+        {
+          "title": "Ads Studio 广告批量生成、变体与投放",
+          "url": "https://higgsfield.ai/blog/higgsfield-ads-studio"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "OiiOii 英文官网基础计费表列出 Qwen-Image 3.5，会员与非会员同价，1K 每张 4 积分，2K 每张 6 积分。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文版官网基础计费表"
+        },
+        {
+          "label": "币种",
+          "value": "credits"
+        },
+        {
+          "label": "地区",
+          "value": "页面未细分"
+        },
+        {
+          "label": "模型",
+          "value": "Qwen-Image 3.5"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-31",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
+        }
+      ]
+    },
+    {
+      "product_id": "oiioii",
+      "field": "pricing",
+      "field_label": "定价",
+      "value": "OiiOii 英文官网个人套餐限时赠送 Kling 4.5 专用积分。PRO 和 APEX 月付分别赠 500 和 1000 积分，季付分别赠 1000 和 5000 积分，年付分别赠 8000 和 20000 积分。APEX 年付卡标示 Kling 4.5 每秒 0.011 美元起，Kling 4.5 Preview 优惠 70%，起售价未标分辨率。",
+      "context": [
+        {
+          "label": "渠道",
+          "value": "英文官网个人套餐"
+        },
+        {
+          "label": "计费方式",
+          "value": "月付 / 季付 / 年付"
+        },
+        {
+          "label": "币种",
+          "value": "USD"
+        },
+        {
+          "label": "模型",
+          "value": "Kling 4.5"
+        },
+        {
+          "label": "促销",
+          "value": "限时专用积分和模型优惠"
+        }
+      ],
+      "published_at": null,
+      "last_verified": "2026-12-31",
+      "sources": [
+        {
+          "title": "OiiOii 价格与积分 FAQ",
+          "url": "https://www.oiioii.ai/price"
         }
       ]
     }
